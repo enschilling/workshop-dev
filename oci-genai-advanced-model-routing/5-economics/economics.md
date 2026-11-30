@@ -19,7 +19,11 @@ Compare complete tasks and preserve their quality outcomes. Keep model inference
 
 ## Task 1: Check cost coverage
 
-1. Select a bridge run in **Recent runs**. Read **Model cost · this run**, **Inference attempts** and the coverage line beneath the cost.
+1. Select a bridge run in **Recent runs**. Read the run cost and coverage on the **Cost by model call** card. The **Live trace** card shows the attempt count and elapsed time.
+
+1. In **Cost by model call**, choose **Replay costs**. Watch the staircase rise as each priced call adds to the known subtotal. Select a numbered call to inspect its charge, input and output token counts, latency and corresponding routing decision. Which call added the most cost? Close the cost panel and open **Model flight path** at the same decision. Check **After this selection** to see what the task accomplished at that step. A diamond marks a call with pending or unavailable cost.
+
+    ![Cumulative model cost across the eight calls in the recorded Switchyard recovery run](images/cost-by-call.png)
 
 1. In **Live trace**, open **Inspect event** on each **Usage finalized** entry. Inspect `input_tokens`, `output_tokens`, `cost`, `usage_source` and `price_source`. Use the export in Lab 6 for the full run/attempt ledger.
 
@@ -29,7 +33,11 @@ Compare complete tasks and preserve their quality outcomes. Keep model inference
 
 ## Task 2: Read the matched comparison
 
-1. Select **Delayed shipment · SH-204**, then scroll to **Policy economics**. This section automatically aggregates the selected case's latest compatible configuration/data cohort; there is no manual run-picker.
+1. Select **Delayed shipment · SH-204**, then open the **Policy economics** card. This section automatically aggregates the selected case's latest compatible configuration/data cohort; there is no manual run-picker.
+
+1. Read the three **Monthly outlook** cards. Each shows the measured total for its sample, projected monthly model spend and the difference from the fixed baseline when the samples are comparable. The bars use the same monthly scale.
+
+    ![Recovery example at 1,000 tasks per month with the fixed baseline, trained routing savings and Switchyard cost increase](images/monthly-outlook.png)
 
 1. Check **Runs / passes**, **Model cost**, **Cost / success**, **Mean latency** and **Difference vs baseline**. On a narrow display, scroll the table horizontally to reach the right-hand columns.
 
@@ -51,7 +59,11 @@ Compare complete tasks and preserve their quality outcomes. Keep model inference
 
 ## Task 3: Adjust the monthly projection
 
-1. Change **Assumed tasks / month** to a representative volume. Read **Projected monthly** and the projected difference below the table.
+1. Change **Assumed tasks / month** to a representative volume. Commit the new volume by pressing Tab. Compare **saved / month** or **more / month** on the cards. Verify that the measured totals stayed fixed as the projections changed.
+
+    ![Fixed baseline, trained routing and Switchyard at 1,000 and 2,000 tasks per month. Trained routing's projected monthly savings double from $0.97243 to $1.94486. Switchyard's projected extra cost doubles from $0.41716 to $0.83432. The three measured totals stay fixed.](images/monthly-volume-comparison.gif)
+
+    The recording uses one completed recovery run per policy. Compare **Measured total** before and after the volume change, then read **saved / month** or **more / month** relative to the fixed baseline.
 
 1. Verify:
 

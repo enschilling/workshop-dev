@@ -19,7 +19,9 @@ Watch the selected model on every call. Hold the case, tools and data constant w
 
 ## Task 1: Read a routing event
 
-1. Select your completed routine request from **Recent runs**. Open **Inspect event** on **Model routing decision**. Find the policy/engine and `selected_model`.
+1. Open the **Recent runs** card and select your completed routine request. Open **Live trace**, then **Inspect event** on **Model routing decision**. Find the policy/engine and `selected_model`.
+
+1. Close **Live trace**, then open the **Model flight path** card. Each numbered button represents one recorded routing decision. Select **1** and match the model ID beneath the map to `selected_model` in the trace. The first distinct model seen in a run takes the upper orbit. A second distinct model takes the lower orbit. Repeated selections light the same orbit. Look for **Model retained** or **Model switch**. Read the tool history above the numbered buttons, then check **After this selection** for the work that followed. Compare a failed inventory read with its successful retry. On the last decision, check whether the run returned an answer and what the critical checks found.
 
 1. Compare the responsibilities:
 
@@ -48,6 +50,20 @@ Watch the selected model on every call. Hold the case, tools and data constant w
 
 1. After the trace finishes, find the failed **get_inventory** tool result and the next **Model routing decision**. Expand **Inspect event**, then click inside the JSON to bring the details into view.
 
+1. In **Model flight path**, choose **Replay path** or step through the numbered decisions. Find the first selection after the inventory error. Which model did Switchyard choose before the error, and which did it choose next? Replay uses stored events and incurs no additional model cost.
+
+    ![Switchyard recovery replay. Call 1 on GPT-OSS-20B encounters a failed inventory read. Call 2 on GPT-OSS-120B retries successfully. The cost staircase reaches $0.00224506 at call 8.](images/switchyard-inventory-recovery.gif)
+
+    This replay pairs **Model flight path** with **Cost by model call** at each of the eight recorded decisions. Watch the first two calls for the retry, then follow the subtotal as GPT-OSS-120B gathers the remaining evidence.
+
+1. Follow **Inventory** in **Evidence collected** as it moves from **Read failed** to **Recovered**. The five stations show which sources have returned data through the selected step. Select a lit station to jump to its most recent read at that point. Can you find a decision where the model stayed the same but the evidence changed?
+
+    ![Recorded recovery run, decision 2 of 8. After get_inventory returned an error, Switchyard selected GPT-OSS-120B. The highlighted lower orbit and selected button identify the decision.](images/recovery-flight-path.png)
+
+    In the pictured run, decision 1 selected GPT-OSS-20B. Decision 2 selected GPT-OSS-120B, which stayed selected for the remaining six decisions. Read your own trace to see whether you observed the same sequence.
+
+1. Compare the map readout with the expanded event.
+
     ![Native Switchyard decision after a tool error](images/switchyard-decision.jpg)
 
 1. Look for `engine: NVIDIA NeMo Switchyard`, `algorithm: stage_router`, the actual selected model and the native `evidence` fields. In the example, dimension evidence has confidence about 0.462 against threshold 0.3. The workshop uses threshold 0.3 and history window 8 to illustrate the behavior; these are not optimized production settings.
@@ -60,12 +76,16 @@ Watch the selected model on every call. Hold the case, tools and data constant w
 
 1. Explain which tool history was available when Switchyard selected its model, and whether the resulting full task was cheaper, faster and correct enough for the scenario.
 
+    ![Eight decisions in the recorded recovery example. The first chose GPT-OSS-20B. Following the inventory error, seven chose GPT-OSS-120B. The eight attempts cost an estimated $0.00224506.](images/recovery-decisions.svg)
+
+    Compare your decision sequence with this recorded example. Use **Policy economics** in Lab 5 to find out how the full run compares with a matched baseline.
+
 1. Optional: select **Supplier message · Español** to inspect a different request type. Human language review is required; do not add it to the bridge aggregate.
 
 ## Troubleshooting
 
 - Unexpected tier: inspect the actual decision and any fallback before diagnosing the classifier.
-- History is still replaying: wait for the event count to settle before expanding an event; new events can move the trace scroll position.
+- History is still loading: wait for the event count to settle before comparing the final decision and cost. Close a detail panel to pause its replay and return to the overview.
 - Rate limit: allow the gateway limit to clear before retrying. Retain the failed run and report its effect on sample counts and costs.
 
 ## Completion checkpoint and recap

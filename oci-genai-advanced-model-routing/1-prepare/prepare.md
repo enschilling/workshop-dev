@@ -65,7 +65,7 @@ Confirm your assigned environment and deployment paths before calling a model. Y
 
 1. Locate **Scenario**, **Routing policy**, **Use approved retail tools** and **Run request →**. Confirm the three routing choices are available.
 
-1. Scroll to **Environment**. Read the evidence origin, retrieval backend, identity type and revision. This workshop's prepared data backend is `fixture-lexical`.
+1. Choose **Environment** in the header. Read the evidence origin, retrieval backend, identity type and revision. This workshop's prepared data backend is `fixture-lexical`.
 
     ![Example application environment panel](images/environment-panel.jpg)
 

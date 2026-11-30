@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 395" width="1040" height="395" role="img" aria-labelledby="title desc">
+  <title id="title">Eight decisions in a recorded Switchyard recovery run</title>
+  <desc id="desc">Decision 1 selected GPT-OSS-20B. An inventory read returned an error before decision 2. Decisions 2 through 8 selected GPT-OSS-120B. Total calculated model cost was 0.00224506 US dollars.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2="0.65" gradientUnits="objectBoundingBox">
+      <stop stop-color="#102d3c"/><stop offset=".46" stop-color="#121e35"/><stop offset="1" stop-color="#281c37"/>
+    </linearGradient>
+    <linearGradient id="transition"><stop stop-color="#8feaf2"/><stop offset=".48" stop-color="#efd4aa"/><stop offset="1" stop-color="#ffad8e"/></linearGradient>
+    <pattern id="sky" width="137" height="99" patternUnits="userSpaceOnUse"><g fill="#a8c8e2">
+      <circle cx="11" cy="16" r=".8"/><circle cx="80" cy="37" r=".6"/><circle cx="119" cy="9" r="1.1"/><circle cx="52" cy="89" r=".85"/>
+    </g></pattern>
+    <filter id="glow" x="-20%" y="-120%" width="140%" height="340%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <rect width="1040" height="395" rx="16" fill="url(#night)"/>
+  <rect width="1040" height="395" rx="16" fill="url(#sky)" opacity=".45"/>
+  <g fill="none" stroke="#abc8e8" opacity=".10" transform="rotate(-16 720 170)">
+    <ellipse cx="720" cy="170" rx="267" ry="104"/><ellipse cx="720" cy="170" rx="327" ry="132"/><ellipse cx="720" cy="170" rx="412" ry="173"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="37" y="40" fill="#92dce5" font-size="14" font-weight="600" letter-spacing="1.8">NVIDIA SWITCHYARD   /   RECORDED RECOVERY RUN</text>
+    <text x="35" y="89" fill="#f5f5eb" font-family="Georgia,serif" font-size="38">One inventory error. Eight model decisions.</text>
+    <g fill="none" stroke="#aac1d6" stroke-opacity=".37" stroke-dasharray="3 6">
+      <path d="M192 168H978 M192 256H978"/>
+    </g>
+    <g fill="#e1ecf1" font-size="17" font-weight="600">
+      <text x="37" y="174">GPT-OSS-20B</text><text x="37" y="262">GPT-OSS-120B</text>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path d="M212 168 C263 168 264 256 318 256 H954" stroke="#eda687" stroke-width="9" opacity=".5" filter="url(#glow)"/>
+      <path d="M212 168 C263 168 264 256 318 256" stroke="url(#transition)" stroke-width="3.5"/>
+      <path d="M318 256H954" stroke="#ffb394" stroke-width="3.5"/>
+      <path d="M263 200V140H307" stroke="#e2d4b7" stroke-dasharray="2 3"/>
+    </g>
+    <text x="317" y="145" fill="#fbe5c0" font-size="16">Inventory read returned an error</text>
+    <circle cx="212" cy="168" r="11" fill="#132632" stroke="#98eef4" stroke-width="2.5"/>
+    <circle cx="212" cy="168" r="5" fill="#aff8ff"/>
+    <circle cx="318" cy="256" r="18" fill="none" stroke="#ffc1a2" stroke-dasharray="2 4"/>
+    <g fill="#341e2c" stroke="#ffc1a2" stroke-width="2.7">
+      <circle cx="318" cy="256" r="8"/><circle cx="424" cy="256" r="7"/><circle cx="530" cy="256" r="7"/>
+      <circle cx="636" cy="256" r="7"/><circle cx="742" cy="256" r="7"/><circle cx="848" cy="256" r="7"/><circle cx="954" cy="256" r="7"/>
+    </g>
+    <path d="M37 291H1000" stroke="#536078" opacity=".55"/>
+    <g fill="#c3d3e0" font-size="15" font-family="Consolas,monospace">
+      <text x="37" y="316">Decision</text><g text-anchor="middle">
+      <text x="212" y="316">01</text><text x="318" y="316">02</text><text x="424" y="316">03</text><text x="530" y="316">04</text>
+      <text x="636" y="316">05</text><text x="742" y="316">06</text><text x="848" y="316">07</text><text x="954" y="316">08</text></g>
+    </g>
+    <text x="37" y="369" fill="#e5ebed" font-size="16">8 inference attempts</text>
+    <circle cx="202" cy="364" r="2" fill="#95acbb"/>
+    <text x="218" y="369" fill="#e5ebed" font-size="16">$0.00224506 calculated model cost</text>
+  </g>
+</svg>

@@ -47,7 +47,9 @@ Keep a separate comparison for each case and hold tool access constant. Normal b
 | Cost per successful task | | | | |
 | Price-source date / region | | | | |
 | Projected monthly model cost | | | | |
+| Projected monthly savings or increase vs fixed baseline | | | | |
 
+- Largest single-call charge, its model, and what changed in the evidence after that call:
 - Difference and percentage, or why they are undefined/partial:
 - Monthly task volume and workload mix:
 - Included costs, excluded costs and extra experiment costs:

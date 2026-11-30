@@ -33,7 +33,7 @@ Defend a recommendation using business evidence and a complete routing trace, th
 
 ## Task 2: Verify a governance boundary
 
-1. Click **Verify model access boundary** once. This requests the prepared `retail-admin-test` model group, which is registered in the gateway but excluded from your participant credential.
+1. Open **Environment** in the header and click **Verify model access boundary** once. This requests the prepared `retail-admin-test` model group, which is registered in the gateway but excluded from your participant credential.
 
 1. Expect the app to report an authorization denial, with **HTTP 403**, **Expected denial verified** and **0 inference attempts**. A missing group, invalid credential or generic network failure does not establish model authorization. The app must enforce permissions server-side rather than trusting a disabled UI control.
 
@@ -43,7 +43,7 @@ Defend a recommendation using business evidence and a complete routing trace, th
 
 ## Task 3: Export evidence and stop your app
 
-1. Select the recommendation you will submit in **Recent runs**, then click **Export run JSON ↗** beside **Recommendation & evidence**. Open the downloaded `retail-run.json`; inspect its `run` and `events` sections. Keep fictional facts, model names, timings and usage; exclude secret values, private endpoint names, resource identifiers and identifying session details. Exports must be scoped to your participant.
+1. Select the recommendation you will submit in **Recent runs**, open **Recommendation & evidence**, then click **Export run JSON ↗**. Open the downloaded `retail-run.json`; inspect its `run` and `events` sections. Keep fictional facts, model names, timings and usage; exclude secret values, private endpoint names, resource identifiers and identifying session details. Exports must be scoped to your participant.
 
 1. If the event handoff explicitly assigns you ownership of this VM's participant stack, stop it with the same bundle and environment file used for startup:
 

@@ -1,0 +1,79 @@
+.flight {
+  --ice: #8be1ee;
+  --ember: #ffb39a;
+  border: 1px solid #233750;
+  border-radius: 13px;
+  margin: 0 0 23px;
+  overflow: hidden;
+  color: #eff5ff;
+  background: #0d172a;
+  box-shadow: 0 8px 24px #10243418;
+}
+.flight-head, .flight-deck {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 24px;
+}
+.flight-head { background: linear-gradient(105deg,#162840,#101a2f); }
+.flight h2 { margin: 0 0 3px; color: #f8fbff; font: 500 clamp(21px,2.3vw,30px)/1.2 Georgia,serif; }
+.flight-head p, .flight-readout p { color: #c3d1e3; font-size: 12px; margin: 0; }
+.flight button { background: #1e3048; border: 1px solid #536981; color: #edf7ff; border-radius: 6px; }
+.flight button:hover:enabled { background: #304863; }
+.flight button:focus-visible { outline: 2px solid #a2e8ff; outline-offset: 2px; }
+.flight button:disabled { opacity: .5; cursor: default; }
+#flight-replay { font-size: 12px; padding: 8px 12px; white-space: nowrap; }
+.flight-field {
+  position: relative;
+  aspect-ratio: 800/290;
+  max-width: 960px;
+  margin: auto;
+  background: radial-gradient(ellipse at 15% 4%,#1b495b6e,transparent 50%),
+              radial-gradient(ellipse at 81% 70%,#642e5955,transparent 56%),
+              linear-gradient(135deg,#0d192c,#11172c 51%,#151a32);
+}
+.flight-sky { display: block; width: 100%; height: 100%; }
+.sky-label {
+  position: absolute; transform: translateX(-50%); text-align: center;
+  font: 600 clamp(10px,1.2vw,14px)/1.25 system-ui,sans-serif; color: #eef4ff;
+  text-shadow: 0 1px 5px #041022, 0 1px 8px #041022; overflow-wrap: anywhere; max-width: 30%;
+}
+.input-label { left: 11.75%; top: 55%; }
+.core-label { left: 40.375%; top: 72%; }
+.first-label { left: 78.125%; top: 33.5%; }
+.second-label { left: 78.125%; top: 85.5%; }
+.orbit-label { color: #b8c6d9; }
+.flight[data-lane="0"] .first-label, .flight[data-lane="1"] .second-label { color: #fff; }
+.destination { opacity: .42; }
+.dest-0, .orbit-0 { color: var(--ice); }
+.dest-1, .orbit-1 { color: var(--ember); }
+.selection-ring, .halo, .packet, .incoming { opacity: 0; }
+.orbit path, .incoming path { fill: none; stroke: currentColor; }
+.orbit .track { stroke-width: 1.2; opacity: .32; stroke-dasharray: 4 5; }
+.orbit .halo { filter: url(#beam-halo); stroke-width: 7; }
+.orbit .packet, .incoming path { stroke: #fff9da; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 6 104; stroke-dashoffset: 6; }
+.flight[data-lane="0"] .dest-0, .flight[data-lane="1"] .dest-1,
+.flight[data-lane="0"] .dest-0 .selection-ring, .flight[data-lane="1"] .dest-1 .selection-ring { opacity: 1; }
+.flight[data-lane="0"] .orbit-0 .track, .flight[data-lane="1"] .orbit-1 .track { opacity: 1; stroke-width: 2.5; stroke-dasharray: none; }
+.flight[data-lane="0"] .orbit-0 .halo, .flight[data-lane="1"] .orbit-1 .halo { opacity: .58; }
+@media (prefers-reduced-motion: no-preference) {
+  .flight.pulse .incoming { opacity: 1; }
+  .flight.pulse .incoming path { animation: flight-packet .45s ease-in forwards; }
+  .flight.pulse[data-lane="0"] .orbit-0 .packet, .flight.pulse[data-lane="1"] .orbit-1 .packet {
+    opacity: 1; animation: flight-packet .95s .4s ease-out both;
+  }
+}
+@keyframes flight-packet { from { stroke-dashoffset: 6; } to { stroke-dashoffset: -101; } }
+.flight-deck { border-top: 1px solid #334057; background: #111e31; flex-wrap: wrap; }
+.flight-readout { flex: 1 1 220px; min-width: 0; }
+.flight-readout span { display: block; font: 600 10px/1.4 ui-monospace,Consolas,monospace; letter-spacing: 1.1px; color: #a5d9e3; text-transform: uppercase; }
+.flight-readout strong { display: block; font-size: 15px; margin: 3px 0; overflow-wrap: anywhere; }
+.flight-navigation { display: flex; gap: 5px; flex-wrap: wrap; max-width: 100%; }
+.flight-navigation button { font: 600 12px ui-monospace,Consolas,monospace; min-width: 32px; min-height: 32px; padding: 5px; }
+.flight-navigation button[aria-pressed="true"] { background: #d5f5fa; color: #102238; border-color: #9fe7f2; }
+.flight[data-lane="1"] button[aria-pressed="true"] { background: #ffe1d1; border-color: #ffc3a8; }
+@media (max-width: 850px) {
+  .flight-head, .flight-deck { padding: 13px 15px; }
+  .flight-navigation { gap: 6px; }
+}

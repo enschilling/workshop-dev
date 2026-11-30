@@ -36,15 +36,19 @@ Start your assigned app stack and make a real OCI model call. Verify inference s
 
     **Expected result:** Both services show running and healthy. On a shared stack, inspect the running services with your instructor instead of restarting them.
 
-1. Open the app and sign in. Select **Routine supplier question** and **Trained routing**. Do not click **Run request →** until you have located **Live trace** and the cost/attempt counters.
+1. Open the app and sign in. Select **Routine supplier question** and **Trained routing**. The overview has six cards. Open **Live trace** or **Cost by model call** for detail, then choose **Close** or press Escape to return. Signing in reopens the latest available model run. The scenario and routing controls configure your next request.
 
-    ![Application controls before starting a request](images/app-ready.jpg)
+    ![Compact control room with run controls and six expandable cards displaying a saved run](images/app-ready.jpg)
 
     The screenshot illustrates the controls; select the scenario and policy specified in this step. The app submits a stored case when you click the button; it has no free-text prompt box.
 
 ## Task 3: Verify a signed model call
 
-1. Click **Run request →**. Watch **Live trace** while it runs: **Model routing decision**, **Model call started**, **Usage finalized** and **Task completed** should appear.
+1. Click **Run request →**. Open the **Live trace** card while it runs: **Model routing decision**, **Model call started**, **Usage finalized** and **Task completed** should appear.
+
+    ![Live request in the compact dashboard, showing the running state, GPT-OSS-20B selection, calculated cost and six trace events](images/routine-request-live.gif)
+
+    This recording slows down a live **Routine supplier question** request under **Trained routing**. Watch the cost change from unavailable to a calculated amount when usage arrives. Your selected model, timing and cost can vary.
 
 1. Expand **Inspect event** on a routing decision and a usage event. Record the actual model, input/output tokens, cost source and final coverage. Model cost remains pending until usage is known.
 
