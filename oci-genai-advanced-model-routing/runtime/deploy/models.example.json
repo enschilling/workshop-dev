@@ -1,0 +1,17 @@
+{
+  "evidence_origin": "live",
+  "oci_auth": "instance_principal",
+  "max_daily_model_usd": 2,
+  "models": {
+    "capable": {
+      "litellm_params": {"model": "oci/openai.gpt-oss-120b", "oci_region": "us-chicago-1", "oci_compartment_id": "REPLACE_WITH_APPROVED_COMPARTMENT"},
+      "price_per_million": {"input": 0.15, "output": 0.6},
+      "price_source": {"date": "2026-11-01", "currency": "USD", "url": "https://www.oracle.com/apac/a/ocom/docs/corporate/pricing/oracle-paas-and-iaas-global-price-list.pdf#page=13"}
+    },
+    "efficient": {
+      "litellm_params": {"model": "oci/openai.gpt-oss-20b", "oci_region": "us-chicago-1", "oci_compartment_id": "REPLACE_WITH_APPROVED_COMPARTMENT"},
+      "price_per_million": {"input": 0.07, "output": 0.3},
+      "price_source": {"date": "2026-11-01", "currency": "USD", "url": "https://www.oracle.com/apac/a/ocom/docs/corporate/pricing/oracle-paas-and-iaas-global-price-list.pdf#page=13"}
+    }
+  }
+}

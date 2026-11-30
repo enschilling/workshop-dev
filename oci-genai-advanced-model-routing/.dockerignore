@@ -1,0 +1,12 @@
+.git
+**/private*
+**/.env
+**/event.env
+**/access.json
+**/users.json
+**/gateway-keys.json
+**/*sdk*.json
+**/*.sqlite*
+**/__pycache__
+**/.venv
+**/.bootstrap-venv

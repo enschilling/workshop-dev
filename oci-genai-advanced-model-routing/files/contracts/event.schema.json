@@ -33,7 +33,9 @@
         "usage_finalized",
         "run_completed",
         "run_failed",
-        "run_cancelled"
+        "run_cancelled",
+        "fallback_started",
+        "evidence_gate_requested"
       ]
     },
     "occurred_at": {

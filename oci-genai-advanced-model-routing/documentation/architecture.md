@@ -1,5 +1,8 @@
 # Architecture and Technology Decisions
 
+> Current implementation: see [runtime status](../runtime/README.md). The source implements app/dashboard, embedded LiteLLM and native Switchyard. Database/vector retrieval and VM identity qualification remain open. Architectural requirements below describe the full event target; they are not evidence of completed cloud deployment.
+
+
 ## Purpose and status
 
 This is the implementation target for the standalone retail workshop. It is distinct from the AIEL race-readiness curriculum. Application and cloud acceptance gates remain open; this page does not claim a deployed retail system.

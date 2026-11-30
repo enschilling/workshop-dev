@@ -3,3 +3,8 @@ __pycache__/
 .env
 out/
 private/
+
+runtime/private*/
+**/__pycache__/
+**/*.sqlite*
+**/.bootstrap-venv/

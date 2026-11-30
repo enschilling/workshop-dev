@@ -31,7 +31,7 @@ Confirm the prepared environment, deployment artifacts and permissions before st
     | Source revision and image digests | Identify exactly what you deploy |
     | Model-call allowance and cleanup owner | Bound cost and resource responsibility |
 
-1. Confirm the image and bundle exist in the released event package. This documentation draft does not ship them. If missing, stop the live path and record the release gate rather than substituting the upstream Northwind application.
+1. Confirm the image and bundle exist in the released event package. This repository ships build source and Compose under `runtime/deploy`; the facilitator must build and qualify the image before class. If missing, stop the live path and record the release gate rather than substituting the upstream Northwind application.
 
 1. Confirm the host is the assigned workshop VM. Do not paste its address, access token or private deployment output into shared worksheets.
 
@@ -44,10 +44,12 @@ Confirm the prepared environment, deployment artifacts and permissions before st
     uname -m
     podman --version
     podman compose version
+command -v ufw
+sudo ufw status
     </copy>
     ```
 
-    **Expected result:** The machine architecture matches the released image, and Podman plus its Compose provider are installed. Do not install or upgrade host packages during class to compensate for incomplete preparation.
+    **Expected result:** The machine architecture matches the released image, and Podman plus its Compose provider are installed, and the host firewall shows the approved operator SSH rules. The tested Ubuntu image required an explicit `ufw` package; absence is a facilitator setup failure, not an attendee install step. Do not install or upgrade host packages during class to compensate for incomplete preparation.
 
 1. Set paths interactively. The environment file may contain resource references but must not contain a user OCI private key or raw gateway/master credential:
 
@@ -60,13 +62,13 @@ Confirm the prepared environment, deployment artifacts and permissions before st
     </copy>
     ```
 
-1. Inspect the bundle's release summary, image digests, services and configuration references without dumping protected secret files. The minimum services are the retail backend/UI, LiteLLM, trained classifier and persistent usage storage. The data retrieval service can be separately prepared.
+1. Inspect the bundle's release summary, image digests, services and configuration references without dumping protected secret files. The minimum services are the retail backend/UI and embedded LiteLLM gateway; the classifier loads in the gateway and both services use the persistent SQLite directory. The data retrieval service can be separately prepared.
 
 ## Task 3: Establish the baseline and boundaries
 
-1. Confirm all three required application modes: **Fixed baseline**, **Trained routing** and **Switchyard comparison**. The facilitator must qualify the pinned Switchyard integration before event release; if it is missing, the core environment is not ready.
+1. Confirm all three required application modes: **Fixed capable baseline**, **Trained routing** and **NVIDIA Switchyard**. The facilitator must qualify the pinned Switchyard integration before event release; if it is missing, the core environment is not ready.
 
-1. Confirm the gateway signs OCI requests using the VM instance principal. The app's scoped LiteLLM credential is resolved server-side through the approved secret mechanism. Workload identity removes user OCI signing keys; it does not eliminate application user authentication or gateway authorization.
+1. Confirm the gateway signs OCI requests using the VM instance principal. The app's scoped LiteLLM credential is resolved server-side through protected server-side files. Workload identity removes user OCI signing keys; it does not eliminate application user authentication or gateway authorization.
 
 1. Review the Harbor Retail fixture summary: SKU `TRAIL-750`, shipment `SH-204`, stores East/West, and a distribution center. All data is fictional and read-only. Your participant identity determines which evidence/results are visible.
 

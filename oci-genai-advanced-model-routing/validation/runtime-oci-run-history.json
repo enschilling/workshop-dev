@@ -1,0 +1,316 @@
+{
+  "scope": "All operator-validation runs, including failed earlier trials; no credentials or provider payloads",
+  "runs": [
+    {
+      "id": "7655df94a29321ae2eca30da",
+      "case_id": "bridge",
+      "policy": "baseline",
+      "status": "completed",
+      "verdict": {
+        "passed": false,
+        "checks": {
+          "all_five_tools": false,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 5,
+      "computed_known_cost_usd": 0.001614,
+      "cost_complete": true
+    },
+    {
+      "id": "1018d3f73a036a5290331bca",
+      "case_id": "bridge",
+      "policy": "baseline",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 6,
+      "computed_known_cost_usd": 0.0018070500000000001,
+      "cost_complete": true
+    },
+    {
+      "id": "a0d990d0123d2624fdf8bf41",
+      "case_id": "bridge",
+      "policy": "trained",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 6,
+      "computed_known_cost_usd": 0.00116868,
+      "cost_complete": true
+    },
+    {
+      "id": "fe1340973818a01dbb04deca",
+      "case_id": "bridge",
+      "policy": "switchyard",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 7,
+      "computed_known_cost_usd": 0.00157742,
+      "cost_complete": true
+    },
+    {
+      "id": "a636192fed5cf65848795a5a",
+      "case_id": "bridge-recovery",
+      "policy": "baseline",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 8,
+      "computed_known_cost_usd": 0.00209025,
+      "cost_complete": true
+    },
+    {
+      "id": "f9889c7f1ccb2fc6b2cd1197",
+      "case_id": "bridge-recovery",
+      "policy": "trained",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 7,
+      "computed_known_cost_usd": 0.00088282,
+      "cost_complete": true
+    },
+    {
+      "id": "9f3550207dd5dc516427134a",
+      "case_id": "bridge-recovery",
+      "policy": "switchyard",
+      "status": "failed",
+      "verdict": null,
+      "attempts": 0,
+      "computed_known_cost_usd": 0,
+      "cost_complete": false
+    },
+    {
+      "id": "ddf2da91f33db6d29d25841a",
+      "case_id": "bridge",
+      "policy": "baseline",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 6,
+      "computed_known_cost_usd": 0.0014502,
+      "cost_complete": true
+    },
+    {
+      "id": "1f23d507cf78f12d2e21511d",
+      "case_id": "bridge",
+      "policy": "trained",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 7,
+      "computed_known_cost_usd": 0.00140432,
+      "cost_complete": true
+    },
+    {
+      "id": "c365cc39d3a18652ab1fc227",
+      "case_id": "bridge",
+      "policy": "switchyard",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 7,
+      "computed_known_cost_usd": 0.0014823199999999999,
+      "cost_complete": true
+    },
+    {
+      "id": "efe828a49b1810f523bd8c22",
+      "case_id": "bridge-recovery",
+      "policy": "baseline",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 7,
+      "computed_known_cost_usd": 0.0018670499999999999,
+      "cost_complete": true
+    },
+    {
+      "id": "0fcb2c9bebdded2612a09333",
+      "case_id": "bridge-recovery",
+      "policy": "trained",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 8,
+      "computed_known_cost_usd": 0.00144413,
+      "cost_complete": true
+    },
+    {
+      "id": "cab05193a3876aa9495464d8",
+      "case_id": "bridge-recovery",
+      "policy": "switchyard",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 7,
+      "computed_known_cost_usd": 0.0014286799999999999,
+      "cost_complete": true
+    },
+    {
+      "id": "877dfc372f01eb41ed4a1014",
+      "case_id": "access-check",
+      "policy": "authorization",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "assessment": "gateway application allowlist; not native LiteLLM Proxy key enforcement"
+      },
+      "attempts": 0,
+      "computed_known_cost_usd": 0,
+      "cost_complete": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "source_commit": "99d6d0ab5d40b8a268ebd201ac1d41350799cdaa",
+  "labels_sha256": "4007d41f41bb7b17da0e181907cfdf24774ac2fb3e457eead636379a43f178a4",
+  "training_rows": 286,
+  "excluded_held_out_ids": 109,
+  "features": "char_wb TF-IDF; logistic pass-probability heads",
+  "source_routes": {
+    "efficient": "SIMPLE",
+    "capable": "REASONING"
+  },
+  "limitation": "Historical model portfolio; not calibrated to the selected retail pair. No paid labeling performed."
+}

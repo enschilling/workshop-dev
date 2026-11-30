@@ -16,7 +16,7 @@ Start the reviewed application stack on your prepared VM. Prove that a real mode
 
 - Lab 1 complete; remain on the assigned VM with `RETAIL_BUNDLE` and `RETAIL_EVENT_ENV` set.
 - Images are prefetched; networking, instance-principal IAM and protected secret references are prepared.
-- The approved Compose artifact must declare distinct participant service/container names and persistent usage storage. Its release is a pending authoring gate in this draft.
+- The approved Compose artifact must declare distinct participant service/container names and persistent usage storage. The source is in `runtime/deploy/compose.yaml`; VM/ARM qualification remains pending.
 
 ## Task 1: Inspect the deployment plan
 
@@ -39,17 +39,15 @@ Start the reviewed application stack on your prepared VM. Prove that a real mode
     </copy>
     ```
 
-    **Expected result:** Required services become healthy using the released artifacts. The command is for a facilitator-supplied tested bundle; the guide does not provide a substitute Compose implementation.
+    **Expected result:** Required services become healthy using the released artifacts. Use the source Compose file from `runtime/deploy` after the facilitator has built and qualified the event image.
 
 1. If readiness exceeds two minutes, save the failing service name and ask a helper. Avoid repeated restarts, which can obscure the first failure and lose in-memory evidence. Keep using the known-good reference deployment for observation if necessary, labeled as such.
 
 ## Task 3: Verify inference, not just startup
 
-1. Open the supplied HTTPS application URL and authenticate as your participant. The proposed **Environment** panel must show source revision, app/gateway version, region, identity type and configuration fingerprint without credential values.
+1. Open the supplied HTTPS application URL and authenticate as your participant. The **Environment** panel shows source revision, evidence origin, identity type and retrieval backend. Inspect the run-start event for configuration/data fingerprints and the environment API for pinned package versions. Identity labels are configuration, not proof.
 
-1. Choose **Trained routing** and submit:
-
-    > In two sentences, explain why a retailer should check available stock before expediting a delayed shipment.
+1. Choose **Routine supplier question** and **Trained routing**, then click **Run request**. The app uses approved server-defined prompts; it has no free-text prompt box.
 
 1. Open **Live trace**. Record a completed model call with status, route, actual deployment, latency, usage coverage and a correlation identifier. The system must label synthetic/demo events if any are used; they cannot pass this checkpoint.
 

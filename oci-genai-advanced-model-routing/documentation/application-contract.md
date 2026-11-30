@@ -1,5 +1,8 @@
 # Dashboard and Application Contract
 
+> Current implementation: see [runtime status](../runtime/README.md). The source implements app/dashboard, embedded LiteLLM and native Switchyard. Database/vector retrieval and VM identity qualification remain open. Architectural requirements below describe the full event target; they are not evidence of completed cloud deployment.
+
+
 ## Status
 
 This contract defines what must be implemented before a live pilot. UI labels and API paths below are workshop-specific requirements, not observed product features. A generic LiteLLM dashboard or the upstream Northwind UI does not automatically satisfy them.

@@ -1,32 +1,13 @@
-# Authoring Checkpoint — November 29, 2026
+# Workshop runtime checkpoint
 
-## Scope
+Standalone Harbor Retail workshop in `oci-genai-advanced-model-routing`; one Sandbox variant, 90-minute planned guided session. Preserve both LiteLLM and native Switchyard, with the trained classifier as a separate comparison policy. AIEL Builder Advanced content remains separate.
 
-Standalone retail workshop, separate from AIEL Builder Advanced race-readiness content. Title: Keep Shelves Stocked: Build an Intelligent Retail Supply Chain Assistant. One Sandbox variant and a 90-minute planned allocation.
+Implemented under `runtime/`: app/UI, real routing engines, native OCI provider, read-only fixture tools, authentication/authorization, durable SSE/attempt ledger, cost projections, tests, dependency lock and VM source artifacts. [Execution evidence](validation/RUNTIME.md) records local and live operator-auth results, including failures and honest cost limits.
 
-## Decisions preserved
+Target discovery matched the helper assets' existing training tenancy/compartment/host region, with OCI inference in Chicago. User authorized $25/day. Private target IDs, keys, operator config, access files and raw runtime databases remain outside this public package. Existing helper assets were untouched.
 
-- Containers on a prepared VM are the default; gateway signs OCI inference with the VM instance principal.
-- Container Instances resource principals and OKE workload identity are documented alternate qualification paths.
-- LiteLLM gateway with required fixed, trained and Switchyard comparison modes. Both technologies have distinct business-case acceptance requirements; integration/benefit remain to be proven.
-- Prepared Oracle AI Database retrieval plus read-only inventory/demand tools; no core memory or autonomous stock movement.
-- Live trace/ledger/economics are required implementation contracts, not an already built retail runtime.
-- Cost coverage, measured differences and projections remain distinct; missing usage is unknown.
+User subsequently approved the exact VM/NSG/SSH-key/dynamic-group/GenAI-policy scope. Resources are now created, the VM is RUNNING, and the exact single-VM rule and compartment GenAI statement are verified. Private IDs/host/keys remain in the operator ledger. Existing helper resources were untouched.
 
-## Artifacts
+Guest deployment is blocked by SSH reachability from the operator machine. Boot console proves SSH listening; WSL reports refused and native Windows times out. No ingress was broadened. The operator was asked for the approved SSH network/proxy. Run Command has no existing execution policy; its unexecuted read-only probe was canceled, with no new IAM added. Cloud-init shutdown is scheduled November 30, 2026, 8:22 PM PST. Firewall setup failed because `ufw` was missing; template corrected, running host correction pending access. App bundle remains local; no VM inference occurred. Resume on this same VM, do not create a duplicate.
 
-LiveLabs launcher/manifest, introduction, six lab guides, architecture/application/deployment/cost references, facilitator preparation, worksheet/help/sources, fictional scenario data, event schema and static/arithmetic checks.
-
-## Resume
-
-Review the guide on GitHub Pages after the maintainer pushes it. Implement the runtime contracts and release artifacts before attempting a live learner run. Follow AUTHORING.md and facilitator/preparation.md for the remaining gates. Do not reuse Northwind live evidence as if it were Harbor Retail validation.
-
-No private endpoints, resource identifiers or secrets are recorded here. No OCI provisioning or Git publication was performed.
-
-## Scope update
-
-Folder renamed to `oci-genai-advanced-model-routing` to describe the technology scope. The retail workshop title and scenario remain unchanged. Switchyard promoted from optional to required; added business-value hypotheses, matched benchmarks, gateway-control evidence and explicit no-benefit/release-blocker outcomes. Existing browser observations below predate this scope update and are not evidence of runtime integration.
-
-## Local evidence
-
-Static checks and retail/cost fixture arithmetic passed. All 16 manifest entries returned HTTP 200 locally. In-app browser verified introduction/task expansion and deployment/economics navigation; no warning/error logs observed. agent-browser CLI launch failed, so it was not used as the proof of rendering. Runtime gates remain open.
+Remaining: VM principal/refresh, Linux/ARM build/Compose (Docker Hub timeout blocked local build), immutable release image, Oracle 26ai vector retrieval (current retrieval is fixture-lexical), HTTPS/restart/cleanup qualification, repeated quality benchmark and timed human pilot. No commits or pushes are authorized by this checkpoint.

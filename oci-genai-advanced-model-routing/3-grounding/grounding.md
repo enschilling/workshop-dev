@@ -14,12 +14,12 @@ Use the same business question with and without retrieved facts. Grounding requi
 
 ### Prerequisites
 
-- Deployed app with the prepared fixture dataset and retrieval index.
+- Deployed app with the prepared fixture dataset; this runtime uses lexical policy retrieval, not a vector index.
 - The backend exposes only the approved read-only retail tools in the application contract.
 
 ## Task 1: Ask before retrieving
 
-1. In the app's **Evidence check** exercise, inspect the ungrounded response for:
+1. Select **Delayed shipment**, keep the routing policy fixed, clear **Use approved retail tools**, and click **Run request**. Inspect the response to the stored case:
 
     > Shipment SH-204 is delayed. Should Harbor Retail expedite the entire shipment?
 
@@ -27,13 +27,13 @@ Use the same business question with and without retrieved facts. Grounding requi
 
 ## Task 2: Run the grounded question
 
-1. Enable the prepared retail tools and submit:
+1. Enable **Use approved retail tools**, select **Delayed shipment** and **Trained routing**, and click **Run request**. The stored case asks:
 
     > Shipment SH-204 for SKU TRAIL-750 is delayed until day 6. Identify stockout risk at East and West, retrieve the approved supplier disruption policy, and show the least-cost feasible bridge plan with incremental freight no more than $100. State every quantity and assumption.
 
 1. Expand the tool events in **Live trace**. Expect successful `get_shipment`, `get_inventory` and `get_demand` results; `search_policy` should return document chunks with source/version and the relevant freight constraint. `evaluate_bridge_options` provides checked arithmetic from approved options.
 
-1. Open the policy citation. Verify the cited text actually supports the claim. The retriever must apply participant scope before returning results. An LLM instruction saying “only show my data” is not access enforcement.
+1. Expand the `search_policy` tool result and compare its source/version/chunk text with `files/scenario/supplier-policy.md`. The current fixture is shared public fictional data, while private run/export scope is enforced server-side. This is not a demonstration of multi-tenant database row authorization.
 
 ## Task 3: Check the arithmetic
 
@@ -64,7 +64,7 @@ Use the same business question with and without retrieved facts. Grounding requi
 
 ## Troubleshooting
 
-- No policy chunks: check index readiness, embedding model/dimension compatibility and scope, not just whether the database is reachable.
+- No policy chunks: check the fixture file and lexical query. This release does not use embeddings or a database; do not troubleshoot a nonexistent vector index.
 - Incorrect timing: distinguish start-of-day arrival from end-of-day stock depletion.
 - Correct arithmetic but no tool events: this is not evidence of grounded execution; inspect the actual trace.
 

@@ -1,0 +1,15 @@
+{
+  "name": "advanced-model-routing-pilot",
+  "profile": "REPLACE_WITH_OPERATOR_PROFILE",
+  "region": "us-ashburn-1",
+  "compartment_id": "REPLACE_WITH_APPROVED_COMPARTMENT",
+  "subnet_id": "REPLACE_WITH_APPROVED_SUBNET",
+  "availability_domain": "REPLACE_WITH_AD",
+  "image_id": "REPLACE_WITH_UBUNTU_ARM_IMAGE",
+  "operator_cidrs": ["192.0.2.1/32"],
+  "ssh_public_key": "/private/operator/id_ed25519.pub",
+  "cloud_init": "/private/operator/cloud-init.yaml",
+  "ocpus": 1,
+  "memory_gbs": 8,
+  "max_daily_usd": 25
+}

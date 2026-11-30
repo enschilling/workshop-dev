@@ -1,0 +1,7 @@
+#cloud-config
+package_update: true
+packages: [python3-venv, python3-pip, unzip, podman, podman-compose, ufw, git, ca-certificates]
+runcmd:
+  - [bash, -lc, "shutdown -P +1440"]
+# Before applying, add reviewed operator-only SSH firewall rules and an SSH public key.
+# This file contains no application source, OCI signing key, login password or API token.

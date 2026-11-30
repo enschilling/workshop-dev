@@ -6,7 +6,7 @@ Harbor Retail operates several stores and a distribution center. A delayed shipm
 
 **Estimated Workshop Time:** 90 minutes, including five minutes of recovery reserve.
 
-**Authoring draft:** This guide describes the target retail application. A released application image, deployed retrieval layer, dashboard and cloud rehearsal are pending. Proposed UI labels such as **Run request**, **Live trace** and **Economics** are implementation contracts, not screenshots of an existing retail product. For documentation review, follow the complete guide; for a live event, require the facilitator's release checklist first.
+**Implementation status:** The app and live trace are implemented in `runtime/`. Current runnable grounding uses explicitly labeled lexical fixture retrieval. Oracle 26ai vector retrieval, VM instance-principal qualification and the 90-minute human pilot remain release gates. See the [runtime evidence](../validation/RUNTIME.md); operator-auth OCI validation is not VM identity proof.
 
 ### Objectives
 

@@ -1,5 +1,8 @@
 # Deployment Alternatives and OCI Identity
 
+> Current implementation: see [runtime status](../runtime/README.md). The source implements app/dashboard, embedded LiteLLM and native Switchyard. Database/vector retrieval and VM identity qualification remain open. Architectural requirements below describe the full event target; they are not evidence of completed cloud deployment.
+
+
 ## Core choice: containers on a prepared VM
 
 The Sandbox guide uses one assigned VM with a released Compose bundle. Images are built, scanned, pinned and prefetched before class. Learners inspect/start the stack and verify signed inference. IAM, network creation, database provisioning and registry bootstrap are organizer work.
@@ -37,7 +40,7 @@ Verify workload/service-account scoping, namespace isolation, secret resolution,
 
 ## Deployment artifact handoff
 
-The release package must include a reviewed `compose.yaml`, nonsecret configuration template, digest-pinned images, participant paths, schema migration/bootstrap inputs, service readiness probes, policy/model mapping and cleanup instructions. These are pending runtime implementation gates. The guide intentionally avoids download links to nonexistent application artifacts.
+The release package must include a reviewed `compose.yaml`, nonsecret configuration template, digest-pinned images, participant paths, schema migration/bootstrap inputs, service readiness probes, policy/model mapping and cleanup instructions. Source artifacts are now in `runtime/deploy`; immutable image release and VM qualification remain open gates. The guide intentionally avoids download links to nonexistent application artifacts.
 
 ## Cleanup responsibility
 

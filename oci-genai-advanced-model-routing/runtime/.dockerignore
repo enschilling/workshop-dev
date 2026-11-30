@@ -1,0 +1,10 @@
+**/__pycache__
+**/*.pyc
+**/private*
+**/*.sqlite*
+**/.env
+**/access.json
+**/gateway-keys.json
+**/users.json
+**/operator-sdk.json
+.git

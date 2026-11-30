@@ -1,0 +1,231 @@
+{
+  "scope": "actual HTTP app + real LiteLLM Router + real Switchyard; provider origin labeled below",
+  "evidence_origin": "synthetic",
+  "retrieval_backend": "fixture-lexical",
+  "identity_type": "no OCI identity; synthetic provider",
+  "checks": {
+    "unauthenticated_denied": true,
+    "unknown_properties_denied": true,
+    "arbitrary_model_denied": true,
+    "registered_disallowed_group_denied": true,
+    "cross_participant_run_denied": true,
+    "cross_participant_export_denied": true
+  },
+  "runs": [
+    {
+      "case_id": "bridge",
+      "policy": "baseline",
+      "run_id": "84dfaa2015068687554ec26b",
+      "passed": true,
+      "economics": {
+        "attempts": 2,
+        "known_cost_attempts": 2,
+        "unknown_cost_attempts": 0,
+        "known_subtotal_usd": 0.00433,
+        "total_model_cost_usd": 0.00433,
+        "coverage": "complete",
+        "latency_ms": 3719
+      },
+      "selected_models": [
+        "openai/retail-capable",
+        "openai/retail-capable"
+      ],
+      "routing_evidence": []
+    },
+    {
+      "case_id": "bridge",
+      "policy": "trained",
+      "run_id": "e5be625b907d03e569eadc4b",
+      "passed": true,
+      "economics": {
+        "attempts": 2,
+        "known_cost_attempts": 2,
+        "unknown_cost_attempts": 0,
+        "known_subtotal_usd": 0.000433,
+        "total_model_cost_usd": 0.000433,
+        "coverage": "complete",
+        "latency_ms": 750
+      },
+      "selected_models": [
+        "openai/retail-efficient",
+        "openai/retail-efficient"
+      ],
+      "routing_evidence": []
+    },
+    {
+      "case_id": "bridge",
+      "policy": "switchyard",
+      "run_id": "ca25676a45be8003ee2551f3",
+      "passed": true,
+      "economics": {
+        "attempts": 2,
+        "known_cost_attempts": 2,
+        "unknown_cost_attempts": 0,
+        "known_subtotal_usd": 0.0033112,
+        "total_model_cost_usd": 0.0033112,
+        "coverage": "complete",
+        "latency_ms": 719
+      },
+      "selected_models": [
+        "openai/retail-efficient",
+        "openai/retail-capable"
+      ],
+      "routing_evidence": [
+        {
+          "source": "fall_open"
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.46211715726000974,
+          "threshold": 0.3
+        }
+      ]
+    },
+    {
+      "case_id": "bridge-recovery",
+      "policy": "baseline",
+      "run_id": "07ccfd44c5d1bbf1a668fcc9",
+      "passed": true,
+      "economics": {
+        "attempts": 3,
+        "known_cost_attempts": 3,
+        "unknown_cost_attempts": 0,
+        "known_subtotal_usd": 0.007598,
+        "total_model_cost_usd": 0.007598,
+        "coverage": "complete",
+        "latency_ms": 1031
+      },
+      "selected_models": [
+        "openai/retail-capable",
+        "openai/retail-capable",
+        "openai/retail-capable"
+      ],
+      "routing_evidence": []
+    },
+    {
+      "case_id": "bridge-recovery",
+      "policy": "trained",
+      "run_id": "15ada5db152a96680ab46bef",
+      "passed": true,
+      "economics": {
+        "attempts": 3,
+        "known_cost_attempts": 3,
+        "unknown_cost_attempts": 0,
+        "known_subtotal_usd": 0.0007598,
+        "total_model_cost_usd": 0.0007598,
+        "coverage": "complete",
+        "latency_ms": 1063
+      },
+      "selected_models": [
+        "openai/retail-efficient",
+        "openai/retail-efficient",
+        "openai/retail-efficient"
+      ],
+      "routing_evidence": []
+    },
+    {
+      "case_id": "bridge-recovery",
+      "policy": "switchyard",
+      "run_id": "150e58e49d495a4aebaaf959",
+      "passed": true,
+      "economics": {
+        "attempts": 3,
+        "known_cost_attempts": 3,
+        "unknown_cost_attempts": 0,
+        "known_subtotal_usd": 0.0065792,
+        "total_model_cost_usd": 0.0065792,
+        "coverage": "complete",
+        "latency_ms": 1063
+      },
+      "selected_models": [
+        "openai/retail-efficient",
+        "openai/retail-capable",
+        "openai/retail-capable"
+      ],
+      "routing_evidence": [
+        {
+          "source": "fall_open"
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.7615941523797047,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.7615941523797047,
+          "threshold": 0.3
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "case_id": "bridge",
+    "cohort": [
+      "0f655fb2077c780b5a37ab53d881c0b7730879706e8dd093ed86c92fbc7c57a8",
+      "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87"
+    ],
+    "excluded_incompatible_runs": 3,
+    "monthly_tasks_assumed": 1000,
+    "evidence_origin": "synthetic",
+    "policies": [
+      {
+        "policy": "baseline",
+        "runs": 1,
+        "successes": 1,
+        "quality_assessment": "deterministic constraints only; human review required",
+        "total_model_cost_usd": 0.00433,
+        "cost_per_success_usd": 0.00433,
+        "mean_latency_ms": 5912.0,
+        "projected_monthly_model_usd": 4.33,
+        "coverage": "complete",
+        "matched_configuration": true,
+        "equal_critical_quality": true,
+        "model_cost_difference_usd": 0.0,
+        "difference_percent": 0.0,
+        "projected_monthly_difference_usd": 0.0
+      },
+      {
+        "policy": "trained",
+        "runs": 1,
+        "successes": 1,
+        "quality_assessment": "deterministic constraints only; human review required",
+        "total_model_cost_usd": 0.000433,
+        "cost_per_success_usd": 0.000433,
+        "mean_latency_ms": 912.0,
+        "projected_monthly_model_usd": 0.433,
+        "coverage": "complete",
+        "matched_configuration": true,
+        "equal_critical_quality": true,
+        "model_cost_difference_usd": 0.0038969999999999994,
+        "difference_percent": 89.99999999999999,
+        "projected_monthly_difference_usd": 3.8969999999999994
+      },
+      {
+        "policy": "switchyard",
+        "runs": 1,
+        "successes": 1,
+        "quality_assessment": "deterministic constraints only; human review required",
+        "total_model_cost_usd": 0.0033112,
+        "cost_per_success_usd": 0.0033112,
+        "mean_latency_ms": 902.0,
+        "projected_monthly_model_usd": 3.3112,
+        "coverage": "complete",
+        "matched_configuration": true,
+        "equal_critical_quality": true,
+        "model_cost_difference_usd": 0.0010187999999999998,
+        "difference_percent": 23.528868360277134,
+        "projected_monthly_difference_usd": 1.0188
+      }
+    ],
+    "limitations": [
+      "Same configured case; review source/config/version consistency before claiming matched results.",
+      "Projections exclude hosting, database, network and freight.",
+      "Routine/Spanish require human grading and have no automatic success claims."
+    ]
+  },
+  "limitations": [
+    "Synthetic provider does not validate OCI or answer quality from a real LLM.",
+    "Gateway scopes are application enforcement, not LiteLLM Proxy virtual keys."
+  ]
+}

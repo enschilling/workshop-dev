@@ -2,7 +2,7 @@
 
 A standalone, 90-minute guided workshop for developers and solution architects. Use fictional retail data, RAG, inventory tools and OCI Generative AI to evaluate a supplier disruption. Deploy the application on a prepared OCI VM, inspect model routing live, and compare quality, latency and model cost.
 
-**Documentation draft — November 29, 2026.** This repository contains the workshop guide, scenario fixtures, application/deployment contracts and review tooling. It does not yet contain a released retail application image, retail dashboard implementation or validated cloud deployment. Those are explicit release gates. The Oracle blog's reference application is a source to adapt, not a finished retail application.
+**Working implementation — November 29, 2026.** The retail app, dashboard, native LiteLLM/Switchyard policies and deployment source now live in [runtime](runtime/README.md). Local synthetic-provider and live OCI operator-auth evidence are tracked in the [runtime validation record](validation/RUNTIME.md). VM instance-principal deployment, Linux/ARM image release, Oracle 26ai vector retrieval and the timed human pilot remain open gates. The runnable release uses explicitly labeled fixture-lexical retrieval; it does not claim a database connection.
 
 ## Review the workshop
 
@@ -41,9 +41,9 @@ This is the expected URL for the current remote, not evidence that this revision
 
 - Default hosting: containers on a prepared OCI VM. The gateway uses its VM instance principal for OCI calls. No user OCI signing keys belong in the application, image or browser.
 - LiteLLM is the gateway. Fixed-model baseline, the blog-style trained router and Switchyard are the three required comparison modes, all served through LiteLLM.
-- Switchyard is a required core technology, with a pinned integration proof as a release gate. It supplies the trajectory-aware comparison policy through LiteLLM; it is not stacked behind the trained router for the same call.
-- A real-time trace and usage dashboard are required application capabilities. The guide defines them; implementation is pending.
-- RAG uses a prepared Oracle AI Database 26ai retrieval layer and read-only inventory tools. Autonomous AI Lakehouse is a hosting choice, not a separate ingestion curriculum in this workshop.
+- Switchyard is a required core technology, with a pinned native integration and recorded runtime evidence. It supplies the trajectory-aware comparison policy through LiteLLM; it is not stacked behind the trained router for the same call.
+- The implemented dashboard streams persisted routing/tool events, updates per-attempt costs, and compares matched runs with labeled projections.
+- The runnable app retrieves the fictional policy with lexical ranking and uses read-only fixture inventory tools. Oracle AI Database 26ai / Autonomous AI Lakehouse vector retrieval is the planned cohesive database path and remains unimplemented; it must pass a separate release gate before teaching it as live functionality.
 - Persistent agent memory, autonomous purchasing, classifier training and OKE operations are extensions rather than core exercises.
 - The AIEL race-readiness journey is separate. No racing data or prerequisite AIEL workshop is required.
 
@@ -63,6 +63,7 @@ oci-genai-advanced-model-routing/
   facilitator/
   files/{scenario,contracts}/
   validation/
+  runtime/{retail,scripts,artifacts,deploy,tests}/
 ```
 
-The Sandbox manifest targets an administrator-prepared environment. It does not require sandbox attendees to create tenancy IAM, a VCN or a cluster. Author checks: `python validation/check_workshop.py`. Offline economics example: `python validation/cost_example.py`. These do not call OCI or certify the future application.
+The Sandbox manifest targets an administrator-prepared environment. It does not require sandbox attendees to create tenancy IAM, a VCN or a cluster. Author checks: `python validation/check_workshop.py`. Offline economics example: `python validation/cost_example.py`. These documentation checks do not call OCI. Runtime HTTP tests and their limits are documented separately.

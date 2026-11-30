@@ -1,0 +1,59 @@
+name: ${RETAIL_PROJECT:-retail-routing}
+services:
+  gateway:
+    image: ${RETAIL_IMAGE:?Set a built image digest or immutable local image ID}
+    command: ["python", "-m", "retail.gateway"]
+    network_mode: host
+    userns_mode: keep-id
+    user: "${RETAIL_UID:?Set host uid}:${RETAIL_GID:?Set host gid}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    environment:
+      RETAIL_MODEL_CONFIG: /config/models.json
+      RETAIL_DB: /state/retail.sqlite
+      RETAIL_GATEWAY_KEYS: /state/gateway-keys.json
+      RETAIL_BIND: 127.0.0.1
+      RETAIL_GATEWAY_PORT: 4000
+    volumes:
+      - ${RETAIL_PRIVATE_DIR:?Set protected participant directory}:/state:rw
+      - ${RETAIL_MODEL_CONFIG:?Set protected workload-identity model config}:/config/models.json:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/live')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  app:
+    image: ${RETAIL_IMAGE:?Set a built image digest or immutable local image ID}
+    command: ["python", "-m", "retail.app"]
+    network_mode: host
+    userns_mode: keep-id
+    user: "${RETAIL_UID:?Set host uid}:${RETAIL_GID:?Set host gid}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    environment:
+      RETAIL_DB: /state/retail.sqlite
+      RETAIL_AUTH_FILE: /state/users.json
+      RETAIL_GATEWAY_KEYS: /state/gateway-keys.json
+      RETAIL_MODEL_CONFIG: /config/models.json
+      RETAIL_GATEWAY_URL: http://127.0.0.1:4000
+      RETAIL_BIND: 127.0.0.1
+      RETAIL_APP_PORT: 8080
+      RETAIL_SECURE_COOKIE: ${RETAIL_SECURE_COOKIE:-1}
+      RETAIL_RETRIEVAL: ${RETAIL_RETRIEVAL:-fixture-lexical}
+      RETAIL_IDENTITY: instance_principal-configured-not-yet-verified
+      RETAIL_REVISION: ${RETAIL_REVISION:-working-copy}
+    volumes:
+      - ${RETAIL_PRIVATE_DIR:?Set protected participant directory}:/state:rw
+      - ${RETAIL_MODEL_CONFIG:?Set model config}:/config/models.json:ro
+    depends_on: [gateway]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health/live')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped

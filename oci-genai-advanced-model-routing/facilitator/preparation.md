@@ -1,17 +1,20 @@
 # Facilitator Preparation and Answer Key
 
+> Current implementation: see [runtime status](../runtime/README.md). The source implements app/dashboard, embedded LiteLLM and native Switchyard. Database/vector retrieval and VM identity qualification remain open. Architectural requirements below describe the full event target; they are not evidence of completed cloud deployment.
+
+
 ## Delivery boundary
 
 Prepare and qualify the environment before inviting learners. This 90-minute workshop teaches deployment verification, grounded retail decisions and routing economics; it does not fit IAM/network/database creation, model downloads or a new application build into the slot. The documentation package is reviewable now; runtime release gates are open.
 
 ## Before the pilot
 
-1. Implement the retail application contract and publish source, dependency locks, immutable images, tested Compose bundle and bootstrap/deployment inputs. Do not substitute the upstream Northwind app while calling it Harbor Retail.
+1. Review the implemented runtime source and dependency lock; build, qualify and publish immutable images and the tested Compose event bundle. Do not substitute the upstream Northwind app while calling it Harbor Retail.
 2. Select a permitted OCI region and models; verify capabilities, capacity, current OCI prices and tool-compatible backups. Freeze source/config fingerprints and model aliases.
 3. Prepare isolated participant VMs or an explicitly shared reference environment. Approve shapes, storage, database/network costs and retention with the event owner. Do not assume Free Tier capacity.
 4. Configure narrow VM dynamic-group/IAM access and prove the gateway uses its instance principal, including refresh. No user API-key fallback may conceal identity failures.
 5. Prepare Oracle AI Database 26ai fixture views, scoped document/vector retrieval and DB authentication. Ingest the supplied policy, precompute embeddings and qualify the retrieval model/index. The app needs database authorization as well as GenAI permissions.
-6. Build the ledger and stream implementation. Test run/attempt correlation, SSE reconnect, persistence, partial usage and cancellation. Verify metadata endpoints/management routes are inaccessible from untrusted tools/browser paths.
+6. Qualify the implemented ledger and stream. Test run/attempt correlation, SSE reconnect, persistence, partial usage and cancellation. Verify metadata endpoints/management routes are inaccessible from untrusted tools/browser paths.
 7. Issue one scoped gateway credential per participant or pair through the approved private mechanism, resolved server-side. Keep the master credential with the operator. Create a known registered but forbidden group for the controlled access check.
 8. Qualify fixed baseline, trained routing and required Switchyard routing with identical tools/data. Record one pinned Switchyard integration proof including retail tool-trajectory recognition, routing overhead and OCI endpoint/tool support. If it fails, the agreed core is not ready for event release.
 9. Prefetch images and encoder assets, install Podman/Compose on the host, verify venue HTTPS and terminal access, and test the learner login/export boundary.

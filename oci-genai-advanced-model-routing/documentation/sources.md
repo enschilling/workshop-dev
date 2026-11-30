@@ -1,10 +1,13 @@
 # Sources and Evidence Boundaries
 
+> Current implementation: see [runtime status](../runtime/README.md). The source implements app/dashboard, embedded LiteLLM and native Switchyard. Database/vector retrieval and VM identity qualification remain open. Architectural requirements below describe the full event target; they are not evidence of completed cloud deployment.
+
+
 ## Inspiration
 
 Federico Kamelhar's user-supplied November 12, 2026 blog, *LiteLLM now routes every request to the right OCI Generative AI model with a trained classifier*, provides the gateway/routing/control-room pattern. No canonical blog URL was supplied, so none is invented here.
 
-The reviewed [reference implementation](https://github.com/fede-kamel/oci-litellm-routing) was inspected at commit `99d6d0ab5d40b8a268ebd201ac1d41350799cdaa`. It is a Northwind sample, not the Harbor Retail app defined in this workshop. Original code/dependencies retain their own terms; this package does not vendor its source or model artifacts.
+The reviewed [reference implementation](https://github.com/fede-kamel/oci-litellm-routing) was inspected at commit `99d6d0ab5d40b8a268ebd201ac1d41350799cdaa`. It is a Northwind sample, not the Harbor Retail app defined in this workshop. Original code/dependencies retain their own terms; the runtime includes a newly trained classifier derived from its historical outcome data, with source revision and UPL license retained in `runtime/artifacts/`.
 
 ## Technical sources
 
@@ -31,7 +34,7 @@ Identity and integration documentation was rechecked November 29, 2026. That sou
 - The source's evaluation metrics have distinct denominators for difficulty answer quality and code/language routing. Historical experimental totals are not current prices or retail savings.
 - Some streamed Responses paths in the sample have incomplete input-token usage. This is a release-critical accounting test, not a reason to display missing tokens as zero.
 - A scoped virtual key remains an application credential even when OCI calls use workload identity. It belongs only in the approved server-side secret path.
-- Real-time routing requires observed runtime events. The retail event stream/ledger/dashboard are new implementation requirements, not already provided by these Markdown files.
+- Real-time routing requires observed runtime events. The retail event stream/ledger/dashboard are implemented in `runtime/`; consult the validation record for execution evidence.
 - All Harbor Retail records, policy text, demand assumptions, freight options and cost-example numbers are fictional teaching data.
 
 The workshop is separate from the AIEL Builder Advanced race scenario. Useful validated components may be reused, but no shared live pipeline or common runtime is claimed.

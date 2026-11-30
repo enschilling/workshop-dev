@@ -1,5 +1,8 @@
 # Business Value and Verification
 
+> Current implementation: see [runtime status](../runtime/README.md). The source implements app/dashboard, embedded LiteLLM and native Switchyard. Database/vector retrieval and VM identity qualification remain open. Architectural requirements below describe the full event target; they are not evidence of completed cloud deployment.
+
+
 ## Required technology scope
 
 Both **LiteLLM** and **NVIDIA NeMo Switchyard** are core workshop technologies. The retail scenario demonstrates their roles; the directory name describes the technology scope. A successful install alone does not verify either business case. Runtime integration and measured outcomes remain release gates.
