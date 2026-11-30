@@ -1,0 +1,74 @@
+{
+  "workshoptitle": "Keep Shelves Stocked: Build an Intelligent Retail Supply Chain Assistant",
+  "help": "",
+  "tutorials": [
+    {
+      "title": "Introduction",
+      "filename": "../../0-introduction/introduction.md"
+    },
+    {
+      "title": "Lab 1: Prepare and Inspect the Environment",
+      "filename": "../../1-prepare/prepare.md"
+    },
+    {
+      "title": "Lab 2: Deploy and Verify Cloud Identity",
+      "filename": "../../2-deploy/deploy.md"
+    },
+    {
+      "title": "Lab 3: Ground Decisions in Retail Data",
+      "filename": "../../3-grounding/grounding.md"
+    },
+    {
+      "title": "Lab 4: Observe and Compare Model Routing",
+      "filename": "../../4-routing/routing.md"
+    },
+    {
+      "title": "Lab 5: Analyze Cost and Projected Savings",
+      "filename": "../../5-economics/economics.md"
+    },
+    {
+      "title": "Lab 6: Resolve the Disruption and Clean Up",
+      "filename": "../../6-capstone-cleanup/capstone-cleanup.md"
+    },
+    {
+      "title": "Reference: Architecture",
+      "filename": "../../documentation/architecture.md"
+    },
+    {
+      "title": "Reference: Dashboard and Application Contract",
+      "filename": "../../documentation/application-contract.md"
+    },
+    {
+      "title": "Reference: Business Value and Verification",
+      "filename": "../../documentation/business-value.md"
+    },
+    {
+      "title": "Reference: Cost Methodology",
+      "filename": "../../documentation/cost-methodology.md"
+    },
+    {
+      "title": "Reference: Deployment Alternatives",
+      "filename": "../../documentation/deployment-options.md"
+    },
+    {
+      "title": "Reference: Learner Worksheet",
+      "filename": "../../documentation/worksheet.md"
+    },
+    {
+      "title": "Help and Troubleshooting",
+      "filename": "../../documentation/troubleshooting.md"
+    },
+    {
+      "title": "Facilitator Preparation",
+      "filename": "../../facilitator/preparation.md"
+    },
+    {
+      "title": "Authoring and Release Gates",
+      "filename": "../../AUTHORING.md"
+    },
+    {
+      "title": "Sources and Evidence Boundaries",
+      "filename": "../../documentation/sources.md"
+    }
+  ]
+}

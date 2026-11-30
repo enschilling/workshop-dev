@@ -1,0 +1,53 @@
+{
+  "evidence": "SYNTHETIC TEACHING DATA; not OCI measured usage or current prices",
+  "successful_cases": [
+    "routine",
+    "spanish",
+    "bridge"
+  ],
+  "monthly_tasks": 1000,
+  "calls": [
+    {
+      "policy": "baseline",
+      "case_id": "routine",
+      "kind": "answer",
+      "cost_usd": 0.01
+    },
+    {
+      "policy": "baseline",
+      "case_id": "spanish",
+      "kind": "answer",
+      "cost_usd": 0.01
+    },
+    {
+      "policy": "baseline",
+      "case_id": "bridge",
+      "kind": "answer",
+      "cost_usd": 0.01
+    },
+    {
+      "policy": "routed",
+      "case_id": "routine",
+      "kind": "answer",
+      "cost_usd": 0.002
+    },
+    {
+      "policy": "routed",
+      "case_id": "spanish",
+      "kind": "answer",
+      "cost_usd": 0.003
+    },
+    {
+      "policy": "routed",
+      "case_id": "bridge",
+      "kind": "answer",
+      "cost_usd": 0.01
+    },
+    {
+      "policy": "routed",
+      "case_id": "bridge",
+      "kind": "routing-model",
+      "cost_usd": 0.003
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "shipment_id": "SH-204",
+  "sku": "TRAIL-750",
+  "units": 600,
+  "original_arrival_start_day": 2,
+  "revised_arrival_start_day": 6,
+  "status": "delayed",
+  "source_version": "2026-11-29",
+  "evidence": "fictional"
+}

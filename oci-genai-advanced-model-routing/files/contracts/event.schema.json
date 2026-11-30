@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed Retail Routing Event",
+  "type": "object",
+  "required": [
+    "event_id",
+    "run_id",
+    "sequence",
+    "type",
+    "occurred_at",
+    "evidence_origin"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "type": {
+      "enum": [
+        "run_started",
+        "retrieval_completed",
+        "tool_completed",
+        "routing_decided",
+        "model_started",
+        "model_completed",
+        "model_failed",
+        "usage_finalized",
+        "run_completed",
+        "run_failed",
+        "run_cancelled"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence_origin": {
+      "enum": [
+        "live",
+        "recorded-pilot",
+        "synthetic"
+      ]
+    },
+    "attempt_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "policy": {
+      "type": "string"
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "route": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "input_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "output_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "cost_usd": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "usage_source": {
+      "enum": [
+        "provider",
+        "gateway",
+        "computed",
+        "unknown"
+      ]
+    },
+    "cost_coverage": {
+      "enum": [
+        "complete",
+        "partial",
+        "unknown"
+      ]
+    },
+    "details": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

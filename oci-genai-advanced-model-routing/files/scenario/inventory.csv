@@ -1,0 +1,4 @@
+location,sku,on_hand_units,committed_units,snapshot
+EAST,TRAIL-750,60,0,day-0-start
+WEST,TRAIL-750,180,0,day-0-start
+DC,TRAIL-750,200,0,day-0-start

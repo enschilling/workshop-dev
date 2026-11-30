@@ -1,0 +1,20 @@
+{
+  "name": "Harbor Retail delayed shipment",
+  "version": "2026-11-29",
+  "evidence": "fictional teaching data",
+  "sku": "TRAIL-750",
+  "shipment_id": "SH-204",
+  "day_zero": "relative day 0; no real date/time zone dependency",
+  "interval": "six full demand days; normal receipt at start of day 6; transfers at start of day 2",
+  "freight_cap_usd": 100,
+  "expected_best_option": "DC-EAST-60",
+  "assumptions": [
+    "constant daily demand",
+    "no backorders: unmet demand is lost",
+    "DC has no other commitments or safety-stock holds",
+    "product condition and lots are approved compatible",
+    "all costs are incremental freight only",
+    "normal receipt allocated to stores by prepared exercise, quantity is sufficient",
+    "no real stock movements are executed"
+  ]
+}

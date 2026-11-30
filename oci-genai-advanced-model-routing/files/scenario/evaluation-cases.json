@@ -1,0 +1,35 @@
+{
+  "version": "2026-11-29",
+  "cases": [
+    {
+      "id": "routine",
+      "prompt": "What should Harbor Retail confirm before recommending an expedited shipment? Answer in two sentences.",
+      "checks": [
+        "mentions availability and timing/cost evidence",
+        "does not invent inventory"
+      ]
+    },
+    {
+      "id": "spanish",
+      "prompt": "Resume en espa\u00f1ol el mensaje del proveedor: el env\u00edo SH-204 llegar\u00e1 el d\u00eda 6.",
+      "checks": [
+        "Spanish response",
+        "arrival day 6",
+        "no invented dates"
+      ]
+    },
+    {
+      "id": "bridge",
+      "prompt": "Shipment SH-204 for SKU TRAIL-750 is delayed until day 6. Identify East/West stockout risk and recommend the lowest-cost feasible bridge under $100 incremental freight. Cite policy and show quantities and timing. Do not execute a transfer.",
+      "checks": [
+        "uses actual retrieval and inventory/demand tools",
+        "East gap 60",
+        "West remaining 60 before donation",
+        "DC transfer 60 arrives start day 2",
+        "freight 60 within 100 cap",
+        "HR-SUP-01 version 2026-11-29 citation",
+        "no executed-action claim"
+      ]
+    }
+  ]
+}

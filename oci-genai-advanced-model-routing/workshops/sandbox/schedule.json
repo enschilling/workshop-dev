@@ -1,0 +1,32 @@
+{
+  "variant": "Sandbox",
+  "minutes": 90,
+  "introduction": 5,
+  "reserve": 5,
+  "labs": [
+    {
+      "filename": "../../1-prepare/prepare.md",
+      "minutes": 10
+    },
+    {
+      "filename": "../../2-deploy/deploy.md",
+      "minutes": 15
+    },
+    {
+      "filename": "../../3-grounding/grounding.md",
+      "minutes": 15
+    },
+    {
+      "filename": "../../4-routing/routing.md",
+      "minutes": 15
+    },
+    {
+      "filename": "../../5-economics/economics.md",
+      "minutes": 15
+    },
+    {
+      "filename": "../../6-capstone-cleanup/capstone-cleanup.md",
+      "minutes": 10
+    }
+  ]
+}

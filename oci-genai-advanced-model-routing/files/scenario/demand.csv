@@ -1,0 +1,4 @@
+location,sku,units_per_day,interval_full_days
+EAST,TRAIL-750,20,6
+WEST,TRAIL-750,20,6
+DC,TRAIL-750,0,6

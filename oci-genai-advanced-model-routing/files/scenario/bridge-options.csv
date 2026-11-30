@@ -1,0 +1,4 @@
+option_id,source,destination,units,arrival_start_day,freight_usd
+DC-EAST-60,DC,EAST,60,2,60
+WEST-EAST-60,WEST,EAST,60,2,90
+SUPPLIER-EAST-60,SUPPLIER,EAST,60,2,140

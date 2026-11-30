@@ -1,0 +1,56 @@
+{
+  "status": "proposed verification workload; no measured results",
+  "version": "2026-11-29",
+  "required_technologies": [
+    "LiteLLM",
+    "NVIDIA NeMo Switchyard"
+  ],
+  "modes": [
+    "retail-baseline",
+    "retail-auto",
+    "retail-stage"
+  ],
+  "cases": [
+    {
+      "id": "routine",
+      "base_case": "routine",
+      "tool_failure_schedule": [],
+      "purpose": "measure ordinary/easy-work overhead and task quality"
+    },
+    {
+      "id": "bridge",
+      "base_case": "bridge",
+      "tool_failure_schedule": [],
+      "purpose": "compare a grounded, constrained multi-call decision"
+    },
+    {
+      "id": "bridge-recovery",
+      "base_case": "bridge",
+      "tool_failure_schedule": [
+        {
+          "tool": "get_inventory",
+          "invocation": 1,
+          "outcome": "controlled retriable read error"
+        },
+        {
+          "tool": "get_inventory",
+          "invocation": 2,
+          "outcome": "normal frozen inventory result"
+        }
+      ],
+      "purpose": "observe bounded recovery and actual trajectory-aware selection",
+      "qualification": "verify the pinned Switchyard integration recognizes the retail tool-result representation; do not simulate a routing success"
+    }
+  ],
+  "pilot_repetitions_per_mode_case": 3,
+  "required_measures": [
+    "critical_rubric_result",
+    "task_latency_ms",
+    "all_attempt_cost_usd",
+    "unknown_usage_count",
+    "model_and_tool_attempts",
+    "routing_reason",
+    "policy_and_model_pool_fingerprint"
+  ],
+  "claims": "No savings or integration success are established by this fixture."
+}
