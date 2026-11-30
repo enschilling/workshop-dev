@@ -21,13 +21,13 @@ Identify the facts needed for the decision, then retrieve and verify them. Groun
 
 1. Select **Delayed shipment · SH-204** and **Trained routing**. Keep **Use approved retail tools** selected.
 
-1. Before clicking **Run request to**, list the facts you need in **Learner Worksheet**: shipment timing, stock, demand, donor capacity, policy and freight. Discuss which claims would be unsupported without retrieval.
+1. Before clicking **Run request →**, list the facts you need in **Learner Worksheet**: shipment timing, stock, demand, donor capacity, policy and freight. Discuss which claims would be unsupported without retrieval.
 
 1. Keep tool access unchanged for the live comparison. Running an extra tools-off bridge request would mix a different experiment into the same dashboard cohort.
 
 ## Task 2: Run the grounded question
 
-1. Enable **Use approved retail tools**, select **Delayed shipment · SH-204** and **Trained routing**, and click **Run request**. The stored case asks:
+1. Enable **Use approved retail tools**, select **Delayed shipment · SH-204** and **Trained routing**, and click **Run request →**. The stored case asks:
 
     > Shipment SH-204 for SKU TRAIL-750 is delayed until day 6. Identify East/West stockout risk and recommend the lowest-cost feasible bridge under $100 incremental freight. Cite policy and show quantities and timing. Do not execute a transfer.
 
@@ -74,6 +74,7 @@ Identify the facts needed for the decision, then retrieve and verify them. Groun
 
 ## Troubleshooting
 
+- If the answer appears as raw text and the JSON check fails, record the failed check and keep the run and its costs for Lab 5. Compare the raw answer with the five tool results and the business arithmetic above.
 - No policy chunks: confirm tools are enabled and the supplied policy fixture is available; ask the instructor if it is missing.
 - Incorrect timing: distinguish start-of-day arrival from end-of-day stock depletion.
 - Correct arithmetic but no tool events: this is not evidence of grounded execution; inspect the actual trace.

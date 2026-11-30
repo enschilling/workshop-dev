@@ -36,11 +36,11 @@ Start your assigned app stack and make a real OCI model call. Verify inference s
 
     **Expected result:** Both services show running and healthy. On a shared stack, inspect the running services with your instructor instead of restarting them.
 
-1. Open the app and sign in. Select **Routine supplier question** and **Trained routing**. The overview has six cards. Open **Live trace** or **Cost by model call** for detail, then choose **Close** or press Escape to return. Signing in reopens the latest available model run. The scenario and routing controls configure your next request.
+1. Open the app and sign in. The overview has six cards. Open **Live trace** or **Cost by model call** for detail, then choose **Close** or press Escape to return. Signing in reopens the latest available model run. The scenario and routing controls configure your next request.
 
     ![Compact control room with run controls and six expandable cards displaying a saved run](images/app-ready.jpg)
 
-    The screenshot illustrates the controls; select the scenario and policy specified in this step. The app submits a stored case when you click the button; it has no free-text prompt box.
+    The screenshot shows a saved recovery run. For your first request, select **Routine supplier question** and **Trained routing**.
 
 ## Task 3: Verify a signed model call
 

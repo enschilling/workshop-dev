@@ -48,9 +48,9 @@ All retail data is fictional. The app uses lexical policy retrieval and read-onl
 
 ## Task 3: Open your worksheet
 
-1. Open **Learner Worksheet** in the navigation. Use it throughout the six labs to record business facts, run IDs, routing decisions, quality and costs.
+1. Open **Learner Worksheet** in the navigation. Choose **Expand All Tasks** and copy the tables into your own notes. Use your copy throughout the six labs to record business facts, run IDs, routing decisions, quality and costs.
 
-1. Label your evidence: **live observed** for your own requests, **supplied example** for screenshots/recordings, **synthetic** for teaching data and **projection** for estimated future workload cost. Screenshot values will differ from your runs.
+1. Label your evidence: **live observed** for your own requests, **supplied example** for screenshots/recordings, **synthetic** for teaching data and **projection** for estimated future workload cost. Mark any unfinished checkpoint **incomplete**. Screenshot values will differ from your runs.
 
 ## Completion checkpoint
 

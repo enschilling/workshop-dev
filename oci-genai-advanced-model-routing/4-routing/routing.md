@@ -21,7 +21,7 @@ Watch the selected model on every call. Hold the case, tools and data constant w
 
 1. Open the **Recent runs** card and select your completed routine request. Open **Live trace**, then **Inspect event** on **Model routing decision**. Find the policy/engine and `selected_model`.
 
-1. Close **Live trace**, then open the **Model flight path** card. Each numbered button represents one recorded routing decision. Select **1** and match the model ID beneath the map to `selected_model` in the trace. The first distinct model seen in a run takes the upper orbit. A second distinct model takes the lower orbit. Repeated selections light the same orbit. Look for **Model retained** or **Model switch**. Read the tool history above the numbered buttons, then check **After this selection** for the work that followed. Compare a failed inventory read with its successful retry. On the last decision, check whether the run returned an answer and what the critical checks found.
+1. Close **Live trace**, then open the **Model flight path** card. Each numbered button represents one recorded routing decision. Select **1** and match the model ID beneath the map to `selected_model` in the trace. The first distinct model seen in a run takes the upper orbit. A second distinct model takes the lower orbit. Repeated selections light the same orbit. Read **After this selection** and check the answer in **Recommendation & evidence**. The routine question needs no inventory lookup and requires human review. In Task 3 you will use the same controls to inspect a failed read and its retry.
 
 1. Compare the responsibilities:
 
@@ -38,7 +38,7 @@ Watch the selected model on every call. Hold the case, tools and data constant w
 
 1. Select **Delayed shipment · SH-204**, leave tools enabled and reuse your Lab 3 **Trained routing** run. Run the same case once under **Fixed capable baseline**, then once under **NVIDIA Switchyard**.
 
-1. Keep the settings and sample counts matched. The economics table abbreviates the policies as `baseline`, `trained` and `switchyard`. Retain all three run IDs in **Learner Worksheet**.
+1. Keep the settings and sample counts matched. The economics table abbreviates the policies as `baseline`, `trained` and `switchyard`. For each run, open **Recommendation & evidence** and choose **Export run JSON ↗**. Record the `id` from the `run` section in your worksheet.
 
 1. For each run, verify all five source tools completed and review the recommendation against the quantity, arrival, freight and citation checks from Lab 3. A cheaper incorrect answer is not a successful task.
 

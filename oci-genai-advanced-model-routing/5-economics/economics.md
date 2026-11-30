@@ -35,7 +35,7 @@ Compare complete tasks and preserve their quality outcomes. Keep model inference
 
 1. Select **Delayed shipment · SH-204**, then open the **Policy economics** card. This section automatically aggregates the selected case's latest compatible configuration/data cohort; there is no manual run-picker.
 
-1. Read the three **Monthly outlook** cards. Each shows the measured total for its sample, projected monthly model spend and the difference from the fixed baseline when the samples are comparable. The bars use the same monthly scale.
+1. Read the three **Monthly outlook** cards. Each shows the measured total for its sample, projected monthly model spend and the difference from the fixed baseline when the samples are comparable. The bars use the same monthly scale. The illustrations in this lab use the recorded recovery case. Use your normal SH-204 results for the worksheet.
 
     ![Recovery example at 1,000 tasks per month with the fixed baseline, trained routing savings and Switchyard cost increase](images/monthly-outlook.png)
 
@@ -59,7 +59,7 @@ Compare complete tasks and preserve their quality outcomes. Keep model inference
 
 ## Task 3: Adjust the monthly projection
 
-1. Change **Assumed tasks / month** to a representative volume. Commit the new volume by pressing Tab. Compare **saved / month** or **more / month** on the cards. Verify that the measured totals stayed fixed as the projections changed.
+1. Set **Assumed tasks / month** to **1,000** and note each policy’s measured total and monthly difference. Change the volume to **2,000**. Commit the new volume by pressing Tab. Compare **saved / month** or **more / month** on the cards. Verify that the measured totals stayed fixed as the projections changed.
 
     ![Fixed baseline, trained routing and Switchyard at 1,000 and 2,000 tasks per month. Trained routing's projected monthly savings double from $0.97243 to $1.94486. Switchyard's projected extra cost doubles from $0.41716 to $0.83432. The three measured totals stay fixed.](images/monthly-volume-comparison.gif)
 
@@ -84,7 +84,7 @@ Compare complete tasks and preserve their quality outcomes. Keep model inference
 
 ## Troubleshooting
 
-- **Not comparable**: verify the selected case, equal sample counts, matching configuration and complete usage. Do not treat an unmatched cohort as measured savings.
+- **Savings unavailable** or **Not comparable**: verify the selected case, equal sample counts, matching configuration and complete usage. Do not treat an unmatched cohort as measured savings.
 - **Unavailable** or partial coverage: retain the record and explain what is missing.
 - Totals differ: check task boundaries, failed attempts and rounding before changing the calculation.
 

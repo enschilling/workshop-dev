@@ -14,7 +14,7 @@ Defend a recommendation using business evidence and a complete routing trace, th
 
 ### Prerequisites
 
-- Labs 1â€“5 complete or explicitly labeled supplied evidence.
+- Labs 1 through 5 complete or explicitly labeled supplied evidence.
 - The facilitator has identified the registered forbidden model group and the participant cleanup scope.
 
 ## Task 1: Present the decision
@@ -54,13 +54,13 @@ Defend a recommendation using business evidence and a complete routing trace, th
     </copy>
     ```
 
-1. Confirm application containers stopped. Do not use `down -v`, remove shared volumes, delete the VM/database, or stop a shared reference stack. Stopping containers does not stop VM billing. The facilitator owns cloud teardown and event-key revocation under the retention plan.
+1. On a dedicated stack, verify that your containers stopped. On a shared stack, leave the services running and record the cleanup owner in your worksheet. Do not use `down -v`, remove shared volumes, delete the VM/database, or stop a shared reference stack. Stopping containers does not stop VM billing. The facilitator owns cloud teardown and event-key revocation under the retention plan.
 
 ## Task 4: Complete the learner worksheet
 
 1. Finish **Learner Worksheet**. Explain where the OCI identity resides, which evidence proves the business answer, and why a projection differs from measured savings.
 
-1. Mark each checkpoint **live observed**, **supplied pilot**, **synthetic**, or **incomplete**. Completed documentation reading is not the same as live execution.
+1. Mark each checkpoint **live observed**, **supplied example**, **synthetic**, or **incomplete**. Completed documentation reading is not the same as live execution.
 
 ## Troubleshooting
 

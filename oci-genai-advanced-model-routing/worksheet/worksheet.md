@@ -2,7 +2,7 @@
 
 Keep participant aliases only. Do not enter private URLs, keys, user names, cloud resource IDs or raw logs. Mark each result **live observed**, **supplied example**, **synthetic** or **incomplete**.
 
-Click **Expand All Tasks** to show all worksheet tables.
+Click **Expand All Tasks**, then copy the tables and prompts into your own notes so you can fill them in as you go. Label monthly estimates **projection**.
 
 ## Environment and deployment
 
@@ -32,10 +32,11 @@ Keep a separate comparison for each case and hold tool access constant. Normal b
 | Case/run | Policy | Decision source/tier | Actual model | Tool/model calls | Fallbacks | Latency | Quality pass? |
 | --- | --- | --- | --- | ---: | ---: | ---: | --- |
 | Routine | | | | | | | |
-| Spanish | | | | | | | |
+| Spanish (optional) | | | | | | | |
 | Bridge baseline | | | | | | | |
 | Bridge trained | | | | | | | |
-| Switchyard | | | | | | | |
+| Bridge Switchyard | | | | | | | |
+| Recovery Switchyard | | | | | | | |
 
 ## Cost and projection
 
