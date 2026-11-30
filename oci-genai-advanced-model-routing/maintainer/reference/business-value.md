@@ -1,11 +1,11 @@
 # Business Value and Verification
 
-> Current implementation: see [runtime status](../runtime/README.md). The source implements app/dashboard, embedded LiteLLM and native Switchyard. Database/vector retrieval and VM identity qualification remain open. Architectural requirements below describe the full event target; they are not evidence of completed cloud deployment.
+> Current implementation: see [runtime status](../../runtime/README.md). The source implements app/dashboard, embedded LiteLLM and native Switchyard. VM instance-principal inference and forced refresh passed on the pilot. Database/vector retrieval and full event-release gates remain open. The requirements below describe the full event target; the linked validation record identifies the completed pilot scope.
 
 
 ## Required technology scope
 
-Both **LiteLLM** and **NVIDIA NeMo Switchyard** are core workshop technologies. The retail scenario demonstrates their roles; the directory name describes the technology scope. A successful install alone does not verify either business case. Runtime integration and measured outcomes remain release gates.
+Both **LiteLLM** and **NVIDIA NeMo Switchyard** are core workshop technologies. The retail scenario demonstrates their roles; the directory name describes the technology scope. A successful install alone does not verify either business case. Pilot integration and small measured task samples are recorded; repeated quality/business-benefit evaluation remains an event gate.
 
 LiteLLM is the shared gateway for all modes. Switchyard is one model-selection policy used through the selected pinned gateway integration. The blog-style classifier is a separate comparison policy. Do not put two independent selection policies in sequence for one call or attribute gateway controls to Switchyard.
 

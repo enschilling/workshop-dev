@@ -20,7 +20,7 @@ services:
       - ${RETAIL_PRIVATE_DIR:?Set protected participant directory}:/state:rw
       - ${RETAIL_MODEL_CONFIG:?Set protected workload-identity model config}:/config/models.json:ro
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/live')"]
+      test: ["CMD", "retail-healthcheck"]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -45,14 +45,14 @@ services:
       RETAIL_APP_PORT: 8080
       RETAIL_SECURE_COOKIE: ${RETAIL_SECURE_COOKIE:-1}
       RETAIL_RETRIEVAL: ${RETAIL_RETRIEVAL:-fixture-lexical}
-      RETAIL_IDENTITY: instance_principal-configured-not-yet-verified
+      RETAIL_IDENTITY: ${RETAIL_IDENTITY:-instance_principal-configured-not-yet-verified}
       RETAIL_REVISION: ${RETAIL_REVISION:-working-copy}
     volumes:
       - ${RETAIL_PRIVATE_DIR:?Set protected participant directory}:/state:rw
       - ${RETAIL_MODEL_CONFIG:?Set model config}:/config/models.json:ro
     depends_on: [gateway]
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health/live')"]
+      test: ["CMD", "retail-healthcheck"]
       interval: 15s
       timeout: 5s
       retries: 5

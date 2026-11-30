@@ -2,35 +2,30 @@
 
 ## Introduction
 
-Start the reviewed application stack on your prepared VM. Prove that a real model call succeeds through the gateway without adding a user OCI signing key to a container or browser.
+Start your assigned app stack and make a real OCI model call. Verify inference separately from service startup.
 
 **Estimated Time:** 15 minutes
 
 ### Objectives
 
-- Deploy immutable container artifacts using the approved event configuration.
-- Distinguish application readiness from successful authenticated inference.
-- Identify the gateway's instance principal and the evidence of its use.
+- Start the prepared app and gateway containers.
+- Inspect a model call, selected model and usage in the dashboard.
+- Explain how instance-principal signing removes the need for a user OCI key.
 
 ### Prerequisites
 
-- Lab 1 complete; remain on the assigned VM with `RETAIL_BUNDLE` and `RETAIL_EVENT_ENV` set.
-- Images are prefetched; networking, instance-principal IAM and protected secret references are prepared.
-- The approved Compose artifact must declare distinct participant service/container names and persistent usage storage. The source is in `runtime/deploy/compose.yaml`; VM/ARM qualification remains pending.
+- Lab 1 complete, with `RETAIL_BUNDLE` and `RETAIL_EVENT_ENV` set on your assigned VM.
+- The prepared image, VM identity and protected server configuration supplied for the workshop.
 
-## Task 1: Inspect the deployment plan
+## Task 1: Inspect the deployment
 
-1. Open the released Compose file in an editor. Check immutable image digests, non-root application execution where supported, participant volume names, health checks, restart behavior and approved port mappings.
+1. Inspect `compose.yaml` and identify the app and gateway services, supplied image ID/digest, health probes and persistent state mount. Check that no user `.oci` directory or OCI private key is mounted.
 
-1. Confirm that the gateway's instance-principal signer can access the required OCI identity endpoints from its container network. The metadata path must not be exposed to the browser or an untrusted generic URL-fetch tool.
+1. Confirm your assigned access method. The app is reached through the supplied HTTPS endpoint or SSH tunnel; the gateway endpoint stays server-side. Do not change firewall or IAM rules.
 
-1. Confirm no host OCI configuration directory/private key is mounted. An environment variable named `OCI_AUTH` alone does not grant permissions; the selected gateway provider/signing callback and IAM must implement the identity path.
+## Task 2: Start your assigned stack
 
-1. Review the event's explicit resource/spend plan. Starting containers on an existing VM still uses billable host capacity and can trigger paid model calls. This lab does not create a second VM, gateway or database.
-
-## Task 2: Start the approved stack
-
-1. Start only your assigned deployment:
+1. If you own the stack, run:
 
     ```bash
     <copy>
@@ -39,36 +34,30 @@ Start the reviewed application stack on your prepared VM. Prove that a real mode
     </copy>
     ```
 
-    **Expected result:** Required services become healthy using the released artifacts. Use the source Compose file from `runtime/deploy` after the facilitator has built and qualified the event image.
+    **Expected result:** Both services show running and healthy. On a shared stack, inspect the running services with your instructor instead of restarting them.
 
-1. If readiness exceeds two minutes, save the failing service name and ask a helper. Avoid repeated restarts, which can obscure the first failure and lose in-memory evidence. Keep using the known-good reference deployment for observation if necessary, labeled as such.
+1. Open the app and sign in. Select **Routine supplier question** and **Trained routing**. Do not click **Run request →** until you have located **Live trace** and the cost/attempt counters.
 
-## Task 3: Verify inference, not just startup
+    ![Application controls before starting a request](images/app-ready.jpg)
 
-1. Open the supplied HTTPS application URL and authenticate as your participant. The **Environment** panel shows source revision, evidence origin, identity type and retrieval backend. Inspect the run-start event for configuration/data fingerprints and the environment API for pinned package versions. Identity labels are configuration, not proof.
+    The screenshot illustrates the controls; select the scenario and policy specified in this step. The app submits a stored case when you click the button; it has no free-text prompt box.
 
-1. Choose **Routine supplier question** and **Trained routing**, then click **Run request**. The app uses approved server-defined prompts; it has no free-text prompt box.
+## Task 3: Verify a signed model call
 
-1. Open **Live trace**. Record a completed model call with status, route, actual deployment, latency, usage coverage and a correlation identifier. The system must label synthetic/demo events if any are used; they cannot pass this checkpoint.
+1. Click **Run request →**. Watch **Live trace** while it runs: **Model routing decision**, **Model call started**, **Usage finalized** and **Task completed** should appear.
 
-1. Have the facilitator correlate the request with gateway logs and available OCI audit evidence. Identity type should be `instance_principal`, backed by the expected VM principal. Do not export security tokens to prove this. A successful health endpoint or a printed identity label alone does not prove signed inference.
+1. Expand **Inspect event** on a routing decision and a usage event. Record the actual model, input/output tokens, cost source and final coverage. Model cost remains pending until usage is known.
 
-## Task 4: Inspect the trust boundary
+1. Confirm the response is nonempty. This routine answer is marked **Human review required**; completing inference does not automatically pass an answer-quality check.
 
-1. Use browser developer tools if familiar, or the facilitator's sanitized trace, to verify the browser calls the retail backend rather than the OCI inference endpoint directly. No OCI key or gateway master key should be delivered to the browser.
-
-1. Confirm the server's tool allowlist excludes shell execution and arbitrary network fetch. A VM instance principal represents a host trust boundary: other processes with host access can inherit its permissions. This deployment is an isolated training environment, not per-process workload isolation.
+1. Use the instructor's correlated signed-request confirmation to check that the gateway called OCI as the assigned VM principal. No user OCI signing key should be present in the browser, app image or runtime mounts. A healthy endpoint or an identity label alone is insufficient.
 
 ## Troubleshooting
 
-- 401/403: operator checks gateway signer, identity membership, GenAI IAM, model scope and selected region; do not add an API-key fallback.
-- App healthy but inference fails: inspect the correlated gateway request rather than declaring deployment complete.
-- Missing usage: record unknown; inference may pass while the economics checkpoint remains incomplete.
+- Services do not become healthy: note the service name and ask your instructor before restarting repeatedly.
+- 401/403: verify your login and ask the instructor to check the assigned gateway/OCI identity; do not add a personal API key.
+- App loads but inference fails: retain the run and its trace. Startup and model access are separate checks.
 
 ## Completion checkpoint and recap
 
-Record healthy deployment plus a real identity-backed inference call. Note any missing cost fields. Explain the difference between the app's gateway credential and the gateway's OCI identity. Continue to Lab 3.
-
-## Acknowledgements
-
-- **Last Updated By/Date:** Workshop development team, November 29, 2026
+In **Learner Worksheet**, record the model call and signed-request confirmation. Explain the difference between your app login and OCI workload identity. Continue to Lab 3.

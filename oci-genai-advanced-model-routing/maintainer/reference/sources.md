@@ -1,6 +1,6 @@
 # Sources and Evidence Boundaries
 
-> Current implementation: see [runtime status](../runtime/README.md). The source implements app/dashboard, embedded LiteLLM and native Switchyard. Database/vector retrieval and VM identity qualification remain open. Architectural requirements below describe the full event target; they are not evidence of completed cloud deployment.
+> Current implementation: see [runtime status](../../runtime/README.md). The source implements app/dashboard, embedded LiteLLM and native Switchyard. VM instance-principal inference and forced refresh passed on the pilot. Database/vector retrieval and full event-release gates remain open. The requirements below describe the full event target; the linked validation record identifies the completed pilot scope.
 
 
 ## Inspiration
@@ -37,4 +37,4 @@ Identity and integration documentation was rechecked November 29, 2026. That sou
 - Real-time routing requires observed runtime events. The retail event stream/ledger/dashboard are implemented in `runtime/`; consult the validation record for execution evidence.
 - All Harbor Retail records, policy text, demand assumptions, freight options and cost-example numbers are fictional teaching data.
 
-The workshop is separate from the AIEL Builder Advanced race scenario. Useful validated components may be reused, but no shared live pipeline or common runtime is claimed.
+The workshop is self-contained and can be delivered independently.

@@ -1,0 +1,15 @@
+{
+  "scope": "Deployed VM through private SSH tunnel",
+  "observed": {
+    "attempts": "8",
+    "case_id": "bridge-recovery",
+    "event_count": "42 observed events",
+    "model_cost": "$0.002245",
+    "policy": "switchyard",
+    "status": "completed"
+  },
+  "browser_warnings_and_errors": [],
+  "browser_initiated_request": "routine/switchyard completed with one native OCI call and complete usage; prose requires human review",
+  "history_selection": "case and policy selectors matched selected bridge-recovery/switchyard run",
+  "screenshots": "Actual live pilot; no synthetic events or altered values"
+}

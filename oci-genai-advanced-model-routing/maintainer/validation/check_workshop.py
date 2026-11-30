@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 from cost_example import summarize
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def load(name):
@@ -24,6 +24,21 @@ def main():
         errors.append('Schedule does not total 90 minutes')
     if len(schedule['labs']) != 6:
         errors.append('Expected six core labs')
+    expected_files = {'../../0-introduction/introduction.md', '../../worksheet/worksheet.md'} | {lab['filename'] for lab in schedule['labs']}
+    actual_files = [item['filename'] for item in manifest['tutorials']]
+    if len(actual_files) != 8 or set(actual_files) != expected_files:
+        errors.append('Attendee navigation must contain only introduction, six labs and learner worksheet')
+    attendee_paths = [ROOT / 'README.md'] + [(manifest_path.parent / name).resolve() for name in actual_files]
+    for path in attendee_paths:
+        text = path.read_text(encoding='utf-8-sig')
+        if re.search(r'\bAIEL\b|AI\s+Experience\s+(?:Live|Lab)', text, re.I):
+            errors.append(f'{path.name}: event-specific branding in attendee content')
+        for target in re.findall(r'!?\[[^\]]*\]\(([^\s)]+)\)', text):
+            parsed = urlsplit(target)
+            if not parsed.scheme and parsed.path:
+                resolved = (path.parent / unquote(parsed.path)).resolve()
+                if resolved.is_relative_to(ROOT / 'maintainer'):
+                    errors.append(f'{path.name}: attendee link exposes maintainer content')
     for item in manifest['tutorials']:
         if not (manifest_path.parent / item['filename']).resolve().is_file():
             errors.append('Missing tutorial: ' + item['filename'])

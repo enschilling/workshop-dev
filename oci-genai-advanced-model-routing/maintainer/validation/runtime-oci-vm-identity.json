@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "identity": "OCI instance principal",
+  "metadata_matches_expected_vm": true,
+  "signer_class": "InstancePrincipalsSecurityTokenSigner",
+  "actual_sdk_refreshes": 1,
+  "token_changed": true,
+  "provider_calls": 2,
+  "usage_coverage": "complete",
+  "computed_model_cost_usd": 5.7e-05,
+  "run_id": "3047b50238ec17ec8b54e2a9",
+  "limitations": [
+    "Forced token-invalidity integration test; natural-expiry soak not performed.",
+    "No security tokens, certificates or private keys are exported."
+  ]
+}

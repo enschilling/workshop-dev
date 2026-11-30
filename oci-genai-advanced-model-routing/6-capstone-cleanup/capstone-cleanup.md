@@ -14,7 +14,7 @@ Defend a recommendation using business evidence and a complete routing trace, th
 
 ### Prerequisites
 
-- Labs 1–5 complete or explicitly labeled supplied evidence.
+- Labs 1â€“5 complete or explicitly labeled supplied evidence.
 - The facilitator has identified the registered forbidden model group and the participant cleanup scope.
 
 ## Task 1: Present the decision
@@ -33,15 +33,17 @@ Defend a recommendation using business evidence and a complete routing trace, th
 
 ## Task 2: Verify a governance boundary
 
-1. Use the app's controlled **Access check** once. The facilitator must supply a model group that is registered in the gateway but excluded from your participant key. The reference name is `retail-admin-test`; the actual event mapping must be verified before class.
+1. Click **Verify model access boundary** once. This requests the prepared `retail-admin-test` model group, which is registered in the gateway but excluded from your participant credential.
 
-1. Expect the app to report an authorization denial, with a sanitized correlation ID and no inference completion. A missing group, invalid credential or generic network failure does not establish model authorization. The app must enforce permissions server-side rather than trusting a disabled UI control.
+1. Expect the app to report an authorization denial, with **HTTP 403**, **Expected denial verified** and **0 inference attempts**. A missing group, invalid credential or generic network failure does not establish model authorization. The app must enforce permissions server-side rather than trusting a disabled UI control.
 
-1. If the request succeeds unexpectedly, preserve the event and tell the facilitator. Do not guess additional model names or probe administrative endpoints. A separate facilitator test checks retrieval scope; prompt text alone does not enforce it.
+    ![Expected model-access denial with zero inference attempts](images/access-check.jpg)
+
+1. If the request succeeds unexpectedly, preserve the event and tell the facilitator. Do not guess additional model names or probe administrative endpoints. This check demonstrates the application gateway's model allowlist; it does not test database row authorization.
 
 ## Task 3: Export evidence and stop your app
 
-1. Export your run summary and review it. Keep fictional facts, model names, timings and usage; exclude secret values, private endpoint names, resource identifiers and identifying session details. Exports must be scoped to your participant.
+1. Select the recommendation you will submit in **Recent runs**, then click **Export run JSON ↗** beside **Recommendation & evidence**. Open the downloaded `retail-run.json`; inspect its `run` and `events` sections. Keep fictional facts, model names, timings and usage; exclude secret values, private endpoint names, resource identifiers and identifying session details. Exports must be scoped to your participant.
 
 1. If the event handoff explicitly assigns you ownership of this VM's participant stack, stop it with the same bundle and environment file used for startup:
 
@@ -54,9 +56,9 @@ Defend a recommendation using business evidence and a complete routing trace, th
 
 1. Confirm application containers stopped. Do not use `down -v`, remove shared volumes, delete the VM/database, or stop a shared reference stack. Stopping containers does not stop VM billing. The facilitator owns cloud teardown and event-key revocation under the retention plan.
 
-## Task 4: Submit the exit ticket
+## Task 4: Complete the learner worksheet
 
-1. Explain where the OCI identity resides, which evidence proves the business answer, and why a projection differs from measured savings.
+1. Finish **Learner Worksheet**. Explain where the OCI identity resides, which evidence proves the business answer, and why a projection differs from measured savings.
 
 1. Mark each checkpoint **live observed**, **supplied pilot**, **synthetic**, or **incomplete**. Completed documentation reading is not the same as live execution.
 
@@ -68,7 +70,3 @@ Defend a recommendation using business evidence and a complete routing trace, th
 ## Completion checkpoint and recap
 
 You can trace a retail recommendation from source evidence to model selection to cost, explain an enforced boundary and identify who owns remaining resources. The core includes LiteLLM and Switchyard verification. Optional next steps are alternate hosting, persistent memory and an explicitly authorized action workflow.
-
-## Acknowledgements
-
-- **Last Updated By/Date:** Workshop development team, November 29, 2026

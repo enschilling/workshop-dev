@@ -1,6 +1,6 @@
 # Harbor Retail runtime
 
-FastAPI app and private gateway, embedded LiteLLM Router, an outcome-trained classifier, native NVIDIA NeMo Switchyard, read-only fixture tools, durable SQLite events and a live cost dashboard. This is runnable source, not a released cloud image. See the [validation record](../validation/RUNTIME.md) before claiming cloud readiness.
+FastAPI app and private gateway, embedded LiteLLM Router, an outcome-trained classifier, native NVIDIA NeMo Switchyard, read-only fixture tools, durable SQLite events and a live cost dashboard. The app is deployed and verified on the pilot ARM VM. Source and a locally built image are available; no registry image has been published. See the [validation record](../maintainer/validation/RUNTIME.md) before claiming cloud readiness.
 
 ## Quick start: clearly synthetic provider
 
@@ -14,6 +14,8 @@ python scripts/bootstrap.py --test --directory private-test
 python scripts/run_local.py
 ```
 
+For multiple initial participants, repeat `--participant` before the first launch (for example `--participant team-a --participant team-b` without `--test`). This never overwrites an existing registry. The VM pilot preserved its existing one-account setup.
+
 On Windows activate `.venv\Scripts\Activate.ps1`. Open `http://127.0.0.1:8781`. The synthetic-only login is `demo` / `workshop-test-only`. Another test participant is `other`. Never use these accounts or the synthetic provider for a public event. The test server binds loopback only. Reuse the generated private directory on restart; bootstrap intentionally refuses credential overwrite.
 
 Select **Delayed shipment**, enable tools, and run all three policies. Then repeat **Read failure & recovery**. The trace records actual native routing before model calls and updates cost when usage finalizes. Test-provider answers/tokens/prices are synthetic; both routing engines are real. Selecting an event reveals the stored evidence. Export a run or verify the model access boundary.
@@ -21,12 +23,12 @@ Select **Delayed shipment**, enable tools, and run all three policies. Then repe
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest tests -q
-python scripts/verify_e2e.py --access-file private-test/access.json --out ../validation/runtime-synthetic-e2e.json
+python scripts/verify_e2e.py --access-file private-test/access.json --out ../maintainer/validation/runtime-synthetic-e2e.json
 ```
 
 ## Live OCI validation and deployment
 
-Use the [VM deployment runbook](deploy/README.md). The normal gateway requires OCI **instance principals**, signs native OCI requests, and refreshes the instance signer through the SDK. It does not need a user OCI private key. OCI resource creation and that VM identity path remain unvalidated until the reviewed deployment is approved and executed.
+Use the [VM deployment runbook](deploy/README.md). The normal gateway requires OCI **instance principals**, signs native OCI requests, and refreshes the instance signer through the SDK. It does not need a user OCI private key. The approved VM identity path and a forced real SDK refresh are now verified. See the machine evidence; natural-expiry soak and full logout/reboot persistence are separate open checks.
 
 An explicit operator-only launcher also supports loopback integration testing with an existing OCI profile. It is labeled **operator-api-key validation; VM principal not verified** and cannot certify resource-principal deployment. Do not put operator config/key references in Git, an image, an attendee bundle or browser. The validation client requires `--allow-live-oci` and paces calls below the gateway's 30 RPM participant limit.
 
@@ -70,3 +72,9 @@ The live gateway reserves a conservative request allowance against a default **$
 - `artifacts/`: trusted classifier, training provenance and source license.
 - `deploy/`: Dockerfile, Compose stack, private config examples, cloud-init template and plan/apply provisioning script.
 - `requirements.lock`: resolved dependencies, including immutable plugin Git revision. Base image tag is versioned; record the pulled digest and built image ID before event release.
+
+## VM qualification notes
+
+The actual ARM build exposed source modes copied from Windows and old Compose quoting behavior. The Dockerfile makes public app/artifact/data trees readable by the non-root user; it never opens private credential mounts. Healthchecks use the executable `retail-healthcheck`, tested against both a healthy and closed endpoint. Initial keep-id ownership remapping took several minutes; prebuild and prewarm before class. The signer wrapper preserves opaque SDK auth identity when LiteLLM deep-copies telemetry, avoiding lock serialization without disabling redaction.
+
+The pilot browser/API and source hashes are recorded in `maintainer/validation/`. RPM counters are per gateway process; daily model reservations persist in SQLite. The current private SSH pilot does not claim production HTTPS, host logout/reboot autostart, an invoice cap or a completed 90-minute class.

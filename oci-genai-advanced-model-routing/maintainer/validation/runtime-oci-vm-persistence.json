@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "retained_six_suite_runs": true,
+  "same_attempt_counts_and_costs": true,
+  "event_ids_unique": true,
+  "deployed_host_source_matches_repo": true,
+  "checked_run_ids": [
+    "f5ab1dd9846ce18d0b8cc734",
+    "8c31fd0b0f8b2b2aa090a7a2",
+    "f077ca65f5f16bbb8d55d411",
+    "060ad274514a5455aa177f9f",
+    "1743492bf311d38cfcbea030",
+    "5ca1d76a208b6b19609b4bd0"
+  ],
+  "limitations": [
+    "Container recreation verified; full VM reboot and logout autostart were not tested."
+  ]
+}

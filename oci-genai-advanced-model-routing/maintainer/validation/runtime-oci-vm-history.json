@@ -1,0 +1,309 @@
+{
+  "scope": "All VM runs, including identity probes and browser request; no credentials or provider payloads",
+  "runs": [
+    {
+      "id": "f801ba3836c3d76ec3bec735",
+      "case_id": "identity-refresh-proof",
+      "policy": "baseline",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "assessment": "native instance-principal signing and forced automatic refresh"
+      },
+      "attempts": 2,
+      "known_model_cost_usd": 6.12e-05,
+      "cost_complete": true,
+      "event_count": 8,
+      "unique_event_ids": 8,
+      "native_switchyard_evidence": []
+    },
+    {
+      "id": "3047b50238ec17ec8b54e2a9",
+      "case_id": "identity-refresh-proof",
+      "policy": "baseline",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "assessment": "native instance-principal signing and forced automatic refresh"
+      },
+      "attempts": 2,
+      "known_model_cost_usd": 5.7e-05,
+      "cost_complete": true,
+      "event_count": 8,
+      "unique_event_ids": 8,
+      "native_switchyard_evidence": []
+    },
+    {
+      "id": "f5ab1dd9846ce18d0b8cc734",
+      "case_id": "bridge",
+      "policy": "baseline",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 6,
+      "known_model_cost_usd": 0.0014582999999999998,
+      "cost_complete": true,
+      "event_count": 32,
+      "unique_event_ids": 32,
+      "native_switchyard_evidence": []
+    },
+    {
+      "id": "8c31fd0b0f8b2b2aa090a7a2",
+      "case_id": "bridge",
+      "policy": "trained",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 7,
+      "known_model_cost_usd": 0.0013387199999999998,
+      "cost_complete": true,
+      "event_count": 37,
+      "unique_event_ids": 37,
+      "native_switchyard_evidence": []
+    },
+    {
+      "id": "f077ca65f5f16bbb8d55d411",
+      "case_id": "bridge",
+      "policy": "switchyard",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 7,
+      "known_model_cost_usd": 0.00131859,
+      "cost_complete": true,
+      "event_count": 37,
+      "unique_event_ids": 37,
+      "native_switchyard_evidence": [
+        {
+          "source": "fall_open"
+        },
+        {
+          "source": "fall_open"
+        },
+        {
+          "source": "fall_open"
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.46211715726000974,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.46211715726000974,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.46211715726000974,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.46211715726000974,
+          "threshold": 0.3
+        }
+      ]
+    },
+    {
+      "id": "060ad274514a5455aa177f9f",
+      "case_id": "bridge-recovery",
+      "policy": "baseline",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 7,
+      "known_model_cost_usd": 0.0018279,
+      "cost_complete": true,
+      "event_count": 37,
+      "unique_event_ids": 37,
+      "native_switchyard_evidence": []
+    },
+    {
+      "id": "1743492bf311d38cfcbea030",
+      "case_id": "bridge-recovery",
+      "policy": "trained",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 7,
+      "known_model_cost_usd": 0.00085547,
+      "cost_complete": true,
+      "event_count": 37,
+      "unique_event_ids": 37,
+      "native_switchyard_evidence": []
+    },
+    {
+      "id": "5ca1d76a208b6b19609b4bd0",
+      "case_id": "bridge-recovery",
+      "policy": "switchyard",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "checks": {
+          "all_five_tools": true,
+          "east_gap": true,
+          "quantity": true,
+          "source": true,
+          "arrival": true,
+          "freight": true,
+          "policy": true,
+          "not_executed": true,
+          "assumptions": true
+        },
+        "assessment": "deterministic critical constraints; recommendation prose needs human review"
+      },
+      "attempts": 8,
+      "known_model_cost_usd": 0.00224506,
+      "cost_complete": true,
+      "event_count": 42,
+      "unique_event_ids": 42,
+      "native_switchyard_evidence": [
+        {
+          "source": "fall_open"
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.46211715056344727,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.46211715056344727,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.7615941523797048,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.7615941523797048,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.7615941523797048,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.7615941523797048,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.7615941523797048,
+          "threshold": 0.3
+        }
+      ]
+    },
+    {
+      "id": "7f910f0f8a05e5f435999c8a",
+      "case_id": "access-check",
+      "policy": "authorization",
+      "status": "completed",
+      "verdict": {
+        "passed": true,
+        "assessment": "gateway application allowlist; not native LiteLLM Proxy key enforcement"
+      },
+      "attempts": 0,
+      "known_model_cost_usd": 0,
+      "cost_complete": false,
+      "event_count": 0,
+      "unique_event_ids": 0,
+      "native_switchyard_evidence": []
+    },
+    {
+      "id": "1487cd37877a65ab78efcad1",
+      "case_id": "routine",
+      "policy": "switchyard",
+      "status": "completed",
+      "verdict": {
+        "passed": null,
+        "checks": {
+          "nonempty": true
+        },
+        "assessment": "Human review required; not auto-graded as a success"
+      },
+      "attempts": 1,
+      "known_model_cost_usd": 6.082e-05,
+      "cost_complete": true,
+      "event_count": 6,
+      "unique_event_ids": 6,
+      "native_switchyard_evidence": [
+        {
+          "source": "fall_open"
+        }
+      ]
+    }
+  ],
+  "total_attempts": 47,
+  "total_known_model_cost_usd": 0.00922306
+}

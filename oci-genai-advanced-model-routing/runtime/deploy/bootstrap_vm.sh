@@ -27,6 +27,7 @@ RETAIL_MODEL_CONFIG=$MODEL_CONFIG
 RETAIL_SECURE_COOKIE=${RETAIL_SECURE_COOKIE:-1}
 RETAIL_RETRIEVAL=fixture-lexical
 RETAIL_REVISION=${RETAIL_REVISION:-pilot}
+RETAIL_IDENTITY=${RETAIL_IDENTITY:-instance_principal-configured-not-yet-verified}
 EOF
 chmod 600 "$PRIVATE_DIR/event.env"
 podman compose --env-file "$PRIVATE_DIR/event.env" -f "$WORKSHOP_DIR/runtime/deploy/compose.yaml" up -d

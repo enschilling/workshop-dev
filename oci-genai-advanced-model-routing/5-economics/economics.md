@@ -2,36 +2,40 @@
 
 ## Introduction
 
-Use complete task traces to compare model economics. Separate observed model cost, benchmark differences, projections, inventory freight and hosting charges.
+Compare complete tasks and preserve their quality outcomes. Keep model inference cost, projected workload cost and retail freight separate.
 
 **Estimated Time:** 15 minutes
 
 ### Objectives
 
-- Aggregate all attributable inference attempts, including failures, retries and routing overhead.
-- Compare equal workloads and preserve quality outcomes.
-- Produce a projection with explicit volume, prices and coverage assumptions.
+- Inspect usage and price sources for each model attempt.
+- Compare matched runs, including failed or unknown-cost attempts.
+- Interpret signed cost differences and monthly projections.
 
 ### Prerequisites
 
-- Lab 4 fixed-baseline, trained and Switchyard run IDs with the same scenario snapshot/rubric.
-- Actual model-price configuration reviewed by the facilitator for the chosen region/date.
+- The normal bridge case completed under all three policies with the same tools/data.
+- Your three run IDs and quality assessments from Labs 3–4.
 
-## Task 1: Inspect completeness before totals
+## Task 1: Check cost coverage
 
-1. Open **Economics** and choose your matched runs. Verify the list of model calls, timestamps, case IDs, policy fingerprints, token counts, selected models and price-source dates.
+1. Select a bridge run in **Recent runs**. Read **Model cost · this run**, **Inference attempts** and the coverage line beneath the cost.
 
-1. Expand every attempt. Include billable retries, fallback calls, model-based routing/judge calls and attributable embedding calls if collected. Keep deterministic tool execution and hosting costs in separate categories. An evaluation-only judge is an experiment cost, not ordinary serving cost; report it separately.
+1. In **Live trace**, open **Inspect event** on each **Usage finalized** entry. Inspect `input_tokens`, `output_tokens`, `cost`, `usage_source` and `price_source`. Use the export in Lab 6 for the full run/attempt ledger.
 
-1. Check coverage: completed/failed calls, known-cost calls, unknown-cost calls and usage source. A missing usage or price field must display **Unavailable** and make the aggregate **partial**. Do not substitute zero. Streaming and disconnected runs also require finalization/reconciliation.
+1. Include every observed model attempt, including fallback/retry attempts. Missing usage or price is unknown, not zero. A partial run cannot support a complete-cost claim.
 
-## Task 2: Compare quality and cost
+1. The displayed total is **model cost**, calculated from returned usage and configured prices. It excludes VM/storage/network charges and the recommendation's freight expense. These policies use no extra model-based judge call.
 
-1. Score all three bridge recommendations using the same rubric: correct quantities and timing, feasible $100 plan, supporting citation and no false execution claim. Retain failures and timeouts in total experiment spend.
+## Task 2: Read the matched comparison
 
-1. Review total model cost, elapsed task latency, success count and cost per successful task. A run with zero successes has undefined cost per success, not zero cost. For one live case per mode, report a small observation rather than a general savings claim. Review the facilitator's repeated-case benchmark separately and preserve its recorded-pilot label.
+1. Select **Delayed shipment · SH-204**, then scroll to **Policy economics**. This section automatically aggregates the selected case's latest compatible configuration/data cohort; there is no manual run-picker.
 
-1. Calculate the absolute cost difference and percentage only when the baseline is nonzero and usage coverage is complete:
+1. Check **Runs / passes**, **Model cost**, **Cost / success**, **Mean latency** and **Difference vs baseline**. On a narrow display, scroll the table horizontally to reach the right-hand columns.
+
+1. Compare equal sample counts and complete coverage. Do not mix routine, Spanish, normal bridge or recovery tasks. Keep failures in the record; do not remove unfavorable results to obtain a savings claim.
+
+1. Check the math:
 
     ```text
     difference = baseline_model_cost - routed_model_cost
@@ -39,47 +43,39 @@ Use complete task traces to compare model economics. Separate observed model cos
     cost_per_success = all_attempt_cost / successful_task_count
     ```
 
-1. A negative difference is a cost increase. If routed quality is worse, show the difference with that warning rather than a success-colored savings claim. Rerun order, warm caches, provider variability and retries can affect results.
+1. A negative difference is a cost increase. Zero successes makes cost per success undefined. The screenshot below uses the separate recovery case: Switchyard preserved the critical checks but cost more than baseline.
 
-## Task 3: Build a labeled projection
+    ![Recovery comparison showing a negative Switchyard cost difference](images/vm-policy-economics.jpg)
 
-1. Set a representative monthly task volume and retain the observed workload mix. The dashboard must display the number of evaluated cases, success rates, price date, unknown-usage count and scope of included costs beside the projection.
+    These are example values from the running app. Your model choices, timing, token counts and costs may differ.
 
-1. Calculate:
+## Task 3: Adjust the monthly projection
+
+1. Change **Assumed tasks / month** to a representative volume. Read **Projected monthly** and the projected difference below the table.
+
+1. Verify:
 
     ```text
-    projected_monthly_model_cost = monthly_tasks * representative_mean_task_model_cost
+    projected_monthly_model_cost = monthly_tasks * measured_mean_task_model_cost
     projected_monthly_difference = projected_baseline - projected_routed
     ```
 
-1. Do not label a strong-model repricing of routed tokens as measured savings. A different model can produce different output lengths, tool choices and retry counts. Use it only as a clearly identified counterfactual estimate.
+1. Record the task volume, case mix, sample size, price date and exclusions in **Learner Worksheet**. A projection is an estimate based on your measured sample, not an invoice or guaranteed savings.
 
-1. Keep model costs and projected hosting/database costs distinct. A lower per-token charge does not guarantee a lower all-in system cost. Freight savings from the retail recommendation are a third, independent business metric.
+## Task 4: Explain the business result
 
-## Task 4: Cross-check using the offline arithmetic example
+1. State whether each routing policy reduced cost per acceptable task or latency in your observation. Review prose and assumptions as well as the automated critical checks.
 
-1. If live accounting is unavailable, the author-provided example can still teach the calculation. From the workshop root, run:
+1. Explain LiteLLM's common-integration/gateway role separately from Switchyard's history-informed selection. Neither technology requires you to report positive savings.
 
-    ```bash
-    <copy>
-    python validation/cost_example.py
-    </copy>
-    ```
-
-1. This uses **synthetic teaching records**, not OCI measurements. Three successful baseline tasks total $0.030; the matched routed set totals $0.018 including its routing call. That is $0.012, or 40%, less in this fixture. At an assumed 1,000 identical-mix tasks/month, the illustrative model costs are $10 versus $6. Infrastructure is excluded.
-
-1. Record the evidence mode. An offline example does not pass the live dashboard/accounting checkpoint.
+1. Identify what else you would measure before expanding the workload: repeated cases, different run order, answer quality and all-in hosting costs.
 
 ## Troubleshooting
 
-- Totals differ: verify run boundaries, event deduplication, failed attempts and price rounding before changing arithmetic.
-- No price: keep token usage but mark cost unknown until the correct model/region price is available.
-- Partial run: preserve it with its status; do not let refresh/reconnect silently remove paid attempts.
+- **Not comparable**: verify the selected case, equal sample counts, matching configuration and complete usage. Do not treat an unmatched cohort as measured savings.
+- **Unavailable** or partial coverage: retain the record and explain what is missing.
+- Totals differ: check task boundaries, failed attempts and rounding before changing the calculation.
 
 ## Completion checkpoint and recap
 
-Submit the three matched policy run IDs, rubric results, model-cost coverage and a labeled projection with limitations. State whether Switchyard improved cost per successful task or latency at acceptable quality relative to both alternatives; a no-benefit result is valid. LiteLLM's gateway/authorization value is evaluated separately, not attributed to Switchyard. Continue to Lab 6.
-
-## Acknowledgements
-
-- **Last Updated By/Date:** Workshop development team, November 29, 2026
+Complete the worksheet's three-policy cost table and projection. State whether you observed a benefit, a tradeoff or insufficient evidence. Keep the $60 retail freight recommendation separate from model cost, then continue to Lab 6.

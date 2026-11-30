@@ -7,7 +7,7 @@ from pathlib import Path
 import httpx
 
 p=argparse.ArgumentParser();p.add_argument('--base-url',default='http://127.0.0.1:8781');p.add_argument('--access-file',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--allow-live-oci',action='store_true');p.add_argument('--repetitions',type=int,default=1);a=p.parse_args()
-if not 1<=a.repetitions<=3:raise SystemExit('Use 1–3 bounded repetitions')
+if not 1<=a.repetitions<=3:raise SystemExit('Use 1â€“3 bounded repetitions')
 access=json.loads(a.access_file.read_text());primary=access[-1]
 headers={'X-Retail-Request':'1'};records=[];checks={}
 with httpx.Client(base_url=a.base_url,headers=headers,timeout=160,trust_env=False) as c:
@@ -57,7 +57,7 @@ with httpx.Client(base_url=a.base_url,headers=headers,timeout=160,trust_env=Fals
     assert all(checks.values()),checks
     result={'scope':'actual HTTP app + real LiteLLM Router + real Switchyard; provider origin labeled below',
       'evidence_origin':env['evidence_origin'],'retrieval_backend':env['retrieval_backend'],'identity_type':env['identity_type'],
-      'checks':checks,'runs':records,'comparison':comparison,
+      'checks':checks,'checks_not_run':[] if len(access)>1 else ['cross-participant run/export isolation: only one target participant configured'],'runs':records,'comparison':comparison,
       'limitations':['Synthetic provider does not validate OCI or answer quality from a real LLM.' if env['evidence_origin']=='synthetic' else 'Critical-constraint grading; prose still requires review.','Gateway scopes are application enforcement, not LiteLLM Proxy virtual keys.']}
     a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(result,indent=2)+'\n')
 print('E2E checks passed; sanitized evidence written.')

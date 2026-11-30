@@ -2,86 +2,81 @@
 
 ## Introduction
 
-Confirm the prepared environment, deployment artifacts and permissions before starting paid model calls. You will use your assigned participant resources rather than creating a new network, identity domain or cluster.
+Confirm your assigned environment and deployment paths before calling a model. You will use prepared infrastructure, not create a new network, identity or cluster.
 
 **Estimated Time:** 10 minutes
 
 ### Objectives
 
-- Identify the prepared VM, application bundle and gateway configuration.
-- Separate cloud deployment credentials from runtime workload identity.
-- Confirm the dataset and participant scope used by every subsequent lab.
+- Identify your VM, app URL and deployment bundle.
+- Distinguish your app login from the gateway's OCI identity.
+- Locate the scenario and routing controls.
 
 ### Prerequisites
 
-- The facilitator has completed the release gates and supplied an approved participant handoff.
-- For a documentation review, use the fixtures and contracts; do not invent missing runtime artifacts.
+- The VM connection, app URL, participant login, bundle path and environment-file path supplied by your instructor.
+- Your assigned model-call allowance and cleanup scope.
 
-## Task 1: Review the participant handoff
+## Task 1: Review your access details
 
-1. Obtain these values privately from the facilitator:
+1. Check the following information without putting passwords, hostnames or resource IDs in the shared worksheet:
 
-    | Value | Purpose |
+    | Detail | Purpose |
     | --- | --- |
-    | Participant/team identifier | Scope application sessions and evidence |
-    | VM connection method and host | Run approved deployment commands |
-    | HTTPS application endpoint | Access your deployed application |
-    | Absolute deployment-bundle directory | Contains approved `compose.yaml` and pinned images |
-    | Absolute nonsecret event environment file | Contains endpoint/configuration references, not key values |
-    | Source revision and image digests | Identify exactly what you deploy |
-    | Model-call allowance and cleanup owner | Bound cost and resource responsibility |
+    | Participant login | Scope your sessions, runs and exports |
+    | VM connection | Run your assigned deployment commands |
+    | App URL | Open the dashboard over HTTPS or the supplied SSH tunnel |
+    | Deployment-bundle directory | Locate `compose.yaml` |
+    | Environment-file path | Select the prepared image and configuration |
+    | Source/image revision, allowance and cleanup owner | Identify and bound your work |
 
-1. Confirm the image and bundle exist in the released event package. This repository ships build source and Compose under `runtime/deploy`; the facilitator must build and qualify the image before class. If missing, stop the live path and record the release gate rather than substituting the upstream Northwind application.
+1. Confirm whether you own a dedicated stack or are using a shared application. Start/stop commands apply only to a stack assigned to you.
 
-1. Confirm the host is the assigned workshop VM. Do not paste its address, access token or private deployment output into shared worksheets.
+## Task 2: Check the prepared runtime
 
-## Task 2: Connect and inspect the runtime
-
-1. Open Cloud Shell or your prepared SSH terminal and connect using the event's approved method. Run these read-only checks on the assigned VM:
+1. Connect to your assigned VM using the supplied method. Run:
 
     ```bash
     <copy>
     uname -m
     podman --version
     podman compose version
-command -v ufw
-sudo ufw status
     </copy>
     ```
 
-    **Expected result:** The machine architecture matches the released image, and Podman plus its Compose provider are installed, and the host firewall shows the approved operator SSH rules. The tested Ubuntu image required an explicit `ufw` package; absence is a facilitator setup failure, not an attendee install step. Do not install or upgrade host packages during class to compensate for incomplete preparation.
+    **Expected result:** The architecture matches the supplied image, and Podman plus Compose are available. Ask your instructor if a required command is missing.
 
-1. Set paths interactively. The environment file may contain resource references but must not contain a user OCI private key or raw gateway/master credential:
+1. Set the two paths supplied for your environment:
 
     ```bash
     <copy>
     read -r -p 'Absolute deployment-bundle directory: ' RETAIL_BUNDLE
-    read -r -p 'Absolute nonsecret event environment file: ' RETAIL_EVENT_ENV
+    read -r -p 'Absolute environment-file path: ' RETAIL_EVENT_ENV
     test -f "$RETAIL_BUNDLE/compose.yaml"
     test -f "$RETAIL_EVENT_ENV"
     </copy>
     ```
 
-1. Inspect the bundle's release summary, image digests, services and configuration references without dumping protected secret files. The minimum services are the retail backend/UI and embedded LiteLLM gateway; the classifier loads in the gateway and both services use the persistent SQLite directory. The data retrieval service can be separately prepared.
+    **Expected result:** Both file checks succeed. The bundle path is the directory containing `compose.yaml`, not the workshop root.
 
-## Task 3: Establish the baseline and boundaries
+## Task 3: Locate the application controls
 
-1. Confirm all three required application modes: **Fixed capable baseline**, **Trained routing** and **NVIDIA Switchyard**. The facilitator must qualify the pinned Switchyard integration before event release; if it is missing, the core environment is not ready.
+1. Open the supplied app URL and sign in with your participant login. A stack that has not started will become available in Lab 2.
 
-1. Confirm the gateway signs OCI requests using the VM instance principal. The app's scoped LiteLLM credential is resolved server-side through protected server-side files. Workload identity removes user OCI signing keys; it does not eliminate application user authentication or gateway authorization.
+1. Locate **Scenario**, **Routing policy**, **Use approved retail tools** and **Run request →**. Confirm the three routing choices are available.
 
-1. Review the Harbor Retail fixture summary: SKU `TRAIL-750`, shipment `SH-204`, stores East/West, and a distribution center. All data is fictional and read-only. Your participant identity determines which evidence/results are visible.
+1. Scroll to **Environment**. Read the evidence origin, retrieval backend, identity type and revision. This workshop's prepared data backend is `fixture-lexical`.
+
+    ![Example application environment panel](images/environment-panel.jpg)
+
+1. Explain the two identities: your login authorizes app access; the gateway's VM instance principal signs OCI model requests. An identity label describes configuration; the signed-request confirmation in Lab 2 verifies its use.
 
 ## Troubleshooting
 
-- Missing bundle, endpoint or image: facilitator preparation is incomplete. Continue as a document review, not as a passed deployment.
-- Compose command unavailable: the host image needs operator correction; do not improvise a new toolchain.
-- Wrong VM or team identifier: stop before deployment. Correct the handoff rather than broadening access.
+- Missing path or command: check your assigned handoff with the instructor.
+- App unavailable: complete Lab 2; for an SSH-tunnel URL, keep the supplied tunnel open.
+- Wrong participant or environment: correct the assignment before running a request.
 
 ## Completion checkpoint and recap
 
-Record the source revision, image digests, permitted modes, participant alias and allowed spend, excluding secrets and hostnames. Explain which identity the gateway will use. Continue to Lab 2.
-
-## Acknowledgements
-
-- **Last Updated By/Date:** Workshop development team, November 29, 2026
+Record the revision, available policies and cleanup owner in **Learner Worksheet**. Keep connection details and credentials private. Continue to Lab 2.

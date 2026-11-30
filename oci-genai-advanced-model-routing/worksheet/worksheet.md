@@ -1,6 +1,8 @@
 # Learner Worksheet
 
-Keep participant aliases only. Do not enter private URLs, keys, user names, cloud resource IDs or raw logs. Mark each result **live observed**, **supplied pilot**, **synthetic** or **incomplete**.
+Keep participant aliases only. Do not enter private URLs, keys, user names, cloud resource IDs or raw logs. Mark each result **live observed**, **supplied example**, **synthetic** or **incomplete**.
+
+Click **Expand All Tasks** to show all worksheet tables.
 
 ## Environment and deployment
 
@@ -22,6 +24,8 @@ Keep participant aliases only. Do not enter private URLs, keys, user names, clou
 | Transfer arrival and freight | | |
 | Policy ID/version and citation | | |
 | Recommendation rather than execution | | |
+
+Keep a separate comparison for each case and hold tool access constant. Normal bridge and recovery results belong in different groups.
 
 ## Routing comparison
 

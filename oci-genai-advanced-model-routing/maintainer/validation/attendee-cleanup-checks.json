@@ -1,0 +1,55 @@
+{
+  "attendee_pages": [
+    {
+      "title": "Introduction",
+      "status": 200,
+      "bytes": 3441
+    },
+    {
+      "title": "Lab 1: Prepare and Inspect the Environment",
+      "status": 200,
+      "bytes": 3543
+    },
+    {
+      "title": "Lab 2: Deploy and Verify Cloud Identity",
+      "status": 200,
+      "bytes": 3461
+    },
+    {
+      "title": "Lab 3: Ground Decisions in Retail Data",
+      "status": 200,
+      "bytes": 5622
+    },
+    {
+      "title": "Lab 4: Observe and Compare Model Routing",
+      "status": 200,
+      "bytes": 4693
+    },
+    {
+      "title": "Lab 5: Analyze Cost and Projected Savings",
+      "status": 200,
+      "bytes": 4556
+    },
+    {
+      "title": "Lab 6: Resolve the Disruption and Clean Up",
+      "status": 200,
+      "bytes": 4704
+    },
+    {
+      "title": "Learner Worksheet",
+      "status": 200,
+      "bytes": 2923
+    }
+  ],
+  "attendee_image_count": 8,
+  "all_attendee_images_http_200": true,
+  "navigation": "Introduction, six labs and Learner Worksheet only",
+  "browser_checks": [
+    "Navigation contains no reference/facilitator/authoring links",
+    "Worksheet has three rendered tables",
+    "Both Lab 3 screenshots loaded with nonzero natural dimensions",
+    "No captured browser warnings/errors"
+  ],
+  "runtime_changes": false,
+  "new_genai_calls": 0
+}

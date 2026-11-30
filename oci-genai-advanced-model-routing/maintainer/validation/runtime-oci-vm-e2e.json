@@ -1,0 +1,305 @@
+{
+  "scope": "actual HTTP app + real LiteLLM Router + real Switchyard; provider origin labeled below",
+  "evidence_origin": "live",
+  "retrieval_backend": "fixture-lexical",
+  "identity_type": "instance_principal-configured-not-yet-verified",
+  "checks": {
+    "unauthenticated_denied": true,
+    "unknown_properties_denied": true,
+    "arbitrary_model_denied": true,
+    "registered_disallowed_group_denied": true
+  },
+  "runs": [
+    {
+      "case_id": "bridge",
+      "policy": "baseline",
+      "run_id": "f5ab1dd9846ce18d0b8cc734",
+      "passed": true,
+      "economics": {
+        "attempts": 6,
+        "known_cost_attempts": 6,
+        "unknown_cost_attempts": 0,
+        "known_subtotal_usd": 0.0014582999999999998,
+        "total_model_cost_usd": 0.0014582999999999998,
+        "coverage": "complete",
+        "latency_ms": 12397
+      },
+      "selected_models": [
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "routing_evidence": []
+    },
+    {
+      "case_id": "bridge",
+      "policy": "trained",
+      "run_id": "8c31fd0b0f8b2b2aa090a7a2",
+      "passed": true,
+      "economics": {
+        "attempts": 7,
+        "known_cost_attempts": 7,
+        "unknown_cost_attempts": 0,
+        "known_subtotal_usd": 0.0013387199999999998,
+        "total_model_cost_usd": 0.0013387199999999998,
+        "coverage": "complete",
+        "latency_ms": 6803
+      },
+      "selected_models": [
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "routing_evidence": []
+    },
+    {
+      "case_id": "bridge",
+      "policy": "switchyard",
+      "run_id": "f077ca65f5f16bbb8d55d411",
+      "passed": true,
+      "economics": {
+        "attempts": 7,
+        "known_cost_attempts": 7,
+        "unknown_cost_attempts": 0,
+        "known_subtotal_usd": 0.00131859,
+        "total_model_cost_usd": 0.00131859,
+        "coverage": "complete",
+        "latency_ms": 7772
+      },
+      "selected_models": [
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "routing_evidence": [
+        {
+          "source": "fall_open"
+        },
+        {
+          "source": "fall_open"
+        },
+        {
+          "source": "fall_open"
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.46211715726000974,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.46211715726000974,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.46211715726000974,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.46211715726000974,
+          "threshold": 0.3
+        }
+      ]
+    },
+    {
+      "case_id": "bridge-recovery",
+      "policy": "baseline",
+      "run_id": "060ad274514a5455aa177f9f",
+      "passed": true,
+      "economics": {
+        "attempts": 7,
+        "known_cost_attempts": 7,
+        "unknown_cost_attempts": 0,
+        "known_subtotal_usd": 0.0018279,
+        "total_model_cost_usd": 0.0018279,
+        "coverage": "complete",
+        "latency_ms": 11989
+      },
+      "selected_models": [
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "routing_evidence": []
+    },
+    {
+      "case_id": "bridge-recovery",
+      "policy": "trained",
+      "run_id": "1743492bf311d38cfcbea030",
+      "passed": true,
+      "economics": {
+        "attempts": 7,
+        "known_cost_attempts": 7,
+        "unknown_cost_attempts": 0,
+        "known_subtotal_usd": 0.00085547,
+        "total_model_cost_usd": 0.00085547,
+        "coverage": "complete",
+        "latency_ms": 5647
+      },
+      "selected_models": [
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-20b"
+      ],
+      "routing_evidence": []
+    },
+    {
+      "case_id": "bridge-recovery",
+      "policy": "switchyard",
+      "run_id": "5ca1d76a208b6b19609b4bd0",
+      "passed": true,
+      "economics": {
+        "attempts": 8,
+        "known_cost_attempts": 8,
+        "unknown_cost_attempts": 0,
+        "known_subtotal_usd": 0.00224506,
+        "total_model_cost_usd": 0.00224506,
+        "coverage": "complete",
+        "latency_ms": 12536
+      },
+      "selected_models": [
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "routing_evidence": [
+        {
+          "source": "fall_open"
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.46211715056344727,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.46211715056344727,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.7615941523797048,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.7615941523797048,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.7615941523797048,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.7615941523797048,
+          "threshold": 0.3
+        },
+        {
+          "source": "dimensions",
+          "confidence": 0.7615941523797048,
+          "threshold": 0.3
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "case_id": "bridge",
+    "cohort": [
+      "e5e616334ae374ae37cb3b7ac391d693d07841c76a238ab11fc0eeee5006f246",
+      "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87"
+    ],
+    "excluded_incompatible_runs": 0,
+    "monthly_tasks_assumed": 1000,
+    "evidence_origin": "live",
+    "policies": [
+      {
+        "policy": "baseline",
+        "runs": 1,
+        "successes": 1,
+        "quality_assessment": "deterministic constraints only; human review required",
+        "total_model_cost_usd": 0.0014582999999999998,
+        "cost_per_success_usd": 0.0014582999999999998,
+        "mean_latency_ms": 12604.0,
+        "projected_monthly_model_usd": 1.4583,
+        "coverage": "complete",
+        "matched_configuration": true,
+        "equal_critical_quality": true,
+        "model_cost_difference_usd": 0.0,
+        "difference_percent": 0.0,
+        "projected_monthly_difference_usd": 0.0
+      },
+      {
+        "policy": "trained",
+        "runs": 1,
+        "successes": 1,
+        "quality_assessment": "deterministic constraints only; human review required",
+        "total_model_cost_usd": 0.0013387199999999998,
+        "cost_per_success_usd": 0.0013387199999999998,
+        "mean_latency_ms": 6996.0,
+        "projected_monthly_model_usd": 1.33872,
+        "coverage": "complete",
+        "matched_configuration": true,
+        "equal_critical_quality": true,
+        "model_cost_difference_usd": 0.00011957999999999999,
+        "difference_percent": 8.199958856202429,
+        "projected_monthly_difference_usd": 0.11957999999999999
+      },
+      {
+        "policy": "switchyard",
+        "runs": 1,
+        "successes": 1,
+        "quality_assessment": "deterministic constraints only; human review required",
+        "total_model_cost_usd": 0.00131859,
+        "cost_per_success_usd": 0.00131859,
+        "mean_latency_ms": 7973.0,
+        "projected_monthly_model_usd": 1.31859,
+        "coverage": "complete",
+        "matched_configuration": true,
+        "equal_critical_quality": true,
+        "model_cost_difference_usd": 0.00013970999999999992,
+        "difference_percent": 9.580333264760332,
+        "projected_monthly_difference_usd": 0.13970999999999992
+      }
+    ],
+    "limitations": [
+      "Same configured case; review source/config/version consistency before claiming matched results.",
+      "Projections exclude hosting, database, network and freight.",
+      "Routine/Spanish require human grading and have no automatic success claims."
+    ]
+  },
+  "limitations": [
+    "Critical-constraint grading; prose still requires review.",
+    "Gateway scopes are application enforcement, not LiteLLM Proxy virtual keys."
+  ],
+  "checks_not_run": [
+    "cross-participant run/export isolation: only one target participant configured"
+  ]
+}

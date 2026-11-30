@@ -1,0 +1,110 @@
+{
+  "architecture": "aarch64",
+  "image_id": "c850ddacd1a5cab94373ca7ba75239b3271ad2da9bbfe338de7e69ddafe517a1",
+  "image_architecture": "arm64",
+  "base_image_digest": "sha256:4766d8b510c428e595d74b9cc5bbb2fae8e26316fffb4adc89908d79aacd58a2",
+  "base_repo_digests": [
+    "docker.io/library/python@sha256:3f9c7f75b916e8279e24136d7a57769aba9e193715be52570417698c52d6eed0",
+    "docker.io/library/python@sha256:4766d8b510c428e595d74b9cc5bbb2fae8e26316fffb4adc89908d79aacd58a2"
+  ],
+  "containers": [
+    {
+      "name": "retail-routing_gateway_1",
+      "status": "running",
+      "health": "healthy",
+      "image_id": "c850ddacd1a5cab94373ca7ba75239b3271ad2da9bbfe338de7e69ddafe517a1",
+      "user": "1001:1001",
+      "read_only_rootfs": true,
+      "cap_drop": [
+        "CAP_CHOWN",
+        "CAP_DAC_OVERRIDE",
+        "CAP_FOWNER",
+        "CAP_FSETID",
+        "CAP_KILL",
+        "CAP_NET_BIND_SERVICE",
+        "CAP_SETFCAP",
+        "CAP_SETGID",
+        "CAP_SETPCAP",
+        "CAP_SETUID",
+        "CAP_SYS_CHROOT"
+      ],
+      "network_mode": "host",
+      "mount_destinations": [
+        "/state",
+        "/config/models.json"
+      ],
+      "healthcheck": {
+        "Test": [
+          "CMD-SHELL",
+          "/bin/sh -c retail-healthcheck"
+        ],
+        "Interval": 15000000000,
+        "Timeout": 5000000000,
+        "Retries": 5
+      }
+    },
+    {
+      "name": "retail-routing_app_1",
+      "status": "running",
+      "health": "healthy",
+      "image_id": "c850ddacd1a5cab94373ca7ba75239b3271ad2da9bbfe338de7e69ddafe517a1",
+      "user": "1001:1001",
+      "read_only_rootfs": true,
+      "cap_drop": [
+        "CAP_CHOWN",
+        "CAP_DAC_OVERRIDE",
+        "CAP_FOWNER",
+        "CAP_FSETID",
+        "CAP_KILL",
+        "CAP_NET_BIND_SERVICE",
+        "CAP_SETFCAP",
+        "CAP_SETGID",
+        "CAP_SETPCAP",
+        "CAP_SETUID",
+        "CAP_SYS_CHROOT"
+      ],
+      "network_mode": "host",
+      "mount_destinations": [
+        "/state",
+        "/config/models.json"
+      ],
+      "healthcheck": {
+        "Test": [
+          "CMD-SHELL",
+          "/bin/sh -c retail-healthcheck"
+        ],
+        "Interval": 15000000000,
+        "Timeout": 5000000000,
+        "Retries": 5
+      }
+    }
+  ],
+  "health_probe_good_endpoint_exit": 0,
+  "health_probe_closed_endpoint_exit": 1,
+  "oci_auth": "instance_principal",
+  "no_operator_config_reference": true,
+  "max_daily_model_usd": 2,
+  "model_pair": {
+    "capable": "oci/openai.gpt-oss-120b",
+    "efficient": "oci/openai.gpt-oss-20b"
+  },
+  "host_source_sha256": {
+    "runtime/retail/routing.py": "c5d562a585bee81b331fc84cdf30ef65ae53a54017630d146aa80a01b70e2a05",
+    "runtime/retail/settings.py": "4d17e70780e4d8cdd1da02da12cf45998d003d54ad904f6adf4a3791d89c7002",
+    "runtime/retail/gateway.py": "a228fc010a8a64405fd6003605e3a5143b3a41ba1c4675dc2cd6fdb8f2e771fb",
+    "runtime/retail/app.py": "c0169f011bc4ecbee1159d3905251a1f928bbdfc6c12d984b3856e847a6ea245",
+    "runtime/retail/store.py": "811dbdaa91ffab37564c76237ce426f08b965878ce6c8f8c14387e65578de01c",
+    "runtime/retail/mock_provider.py": "0d46a2496df6e2e64318f6780c23858469622e23e0ce2aeb73aa847a280c063a",
+    "runtime/retail/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "runtime/retail/runner.py": "34bc21530a59c27250dab454372de0e13ecd844bfc083e0c05740780eeb73794",
+    "runtime/retail/healthcheck.py": "9e4d5dbb0f6c027522f5d0209fc816cdcab3412f72227eec116bad1cb7757b3d",
+    "runtime/retail/tools.py": "ed6d179be69e6126e210a8115ec74970e558f61d6146920f4bef8df358c844b0",
+    "runtime/retail/static/index.html": "b09327078ecc7973870be691e8c76cc2d526d7b2f85efe2f3600387eab583e98",
+    "runtime/retail/static/app.js": "a4a44440b2c6415da9d8f82068cd8e1ff9aab8ed0ff031ed656510aacc9c8c72",
+    "runtime/retail/static/app.css": "2138860bb7d04a498f70124b6252b531f0bacc786f6e080ebe22da02b731fadc"
+  },
+  "limitations": [
+    "Locally built image; not published to an image registry.",
+    "No lingering or extra app account was enabled."
+  ]
+}

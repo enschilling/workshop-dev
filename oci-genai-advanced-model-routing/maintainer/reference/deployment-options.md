@@ -1,6 +1,6 @@
 # Deployment Alternatives and OCI Identity
 
-> Current implementation: see [runtime status](../runtime/README.md). The source implements app/dashboard, embedded LiteLLM and native Switchyard. Database/vector retrieval and VM identity qualification remain open. Architectural requirements below describe the full event target; they are not evidence of completed cloud deployment.
+> Current implementation: see [runtime status](../../runtime/README.md). The source implements app/dashboard, embedded LiteLLM and native Switchyard. VM instance-principal inference and forced refresh passed on the pilot. Database/vector retrieval and full event-release gates remain open. The requirements below describe the full event target; the linked validation record identifies the completed pilot scope.
 
 
 ## Core choice: containers on a prepared VM
@@ -40,7 +40,7 @@ Verify workload/service-account scoping, namespace isolation, secret resolution,
 
 ## Deployment artifact handoff
 
-The release package must include a reviewed `compose.yaml`, nonsecret configuration template, digest-pinned images, participant paths, schema migration/bootstrap inputs, service readiness probes, policy/model mapping and cleanup instructions. Source artifacts are now in `runtime/deploy`; immutable image release and VM qualification remain open gates. The guide intentionally avoids download links to nonexistent application artifacts.
+The release package must include a reviewed `compose.yaml`, nonsecret configuration template, digest-pinned images, participant paths, schema migration/bootstrap inputs, service readiness probes, policy/model mapping and cleanup instructions. Source artifacts are now in `runtime/deploy`; registry image release and the remaining event qualification gates are open. The guide intentionally avoids download links to nonexistent application artifacts.
 
 ## Cleanup responsibility
 

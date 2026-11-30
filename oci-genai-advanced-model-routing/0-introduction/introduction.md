@@ -2,75 +2,56 @@
 
 ## Introduction
 
-Harbor Retail operates several stores and a distribution center. A delayed shipment could leave shelves empty before the replacement stock arrives. Your assistant must combine supplier terms, stock and demand to recommend an affordable response. It should explain its evidence, choose appropriate models and make its operating cost visible.
+Harbor Retail operates stores and a distribution center. Shipment SH-204 is delayed, and East could run out of SKU TRAIL-750. Your assistant must combine stock, demand, arrival dates and supplier policy to recommend an affordable bridge. You will inspect the evidence, watch model selection and measure its cost.
 
-**Estimated Workshop Time:** 90 minutes, including five minutes of recovery reserve.
-
-**Implementation status:** The app and live trace are implemented in `runtime/`. Current runnable grounding uses explicitly labeled lexical fixture retrieval. Oracle 26ai vector retrieval, VM instance-principal qualification and the 90-minute human pilot remain release gates. See the [runtime evidence](../validation/RUNTIME.md); operator-auth OCI validation is not VM identity proof.
+**Estimated Workshop Time:** 90 minutes, including five minutes for questions and recovery.
 
 ### Objectives
 
-- Deploy a containerized assistant to a prepared OCI VM and verify instance-principal inference at the gateway.
-- Ground a recommendation using RAG over supplier policy plus structured inventory and demand tools.
-- Use LiteLLM as the common gateway and compare fixed, trained and required Switchyard routing, including retries and fallbacks.
-- Verify the business case for gateway controls separately from routing quality, latency and cost per successful task.
-- Calculate measured benchmark differences and clearly labeled monthly projections.
-- Validate model access restrictions and produce a recommendation that satisfies stock, timing and budget constraints.
+- Deploy the app on a prepared OCI VM and verify identity-based inference.
+- Ground a recommendation using policy retrieval and read-only retail tools.
+- Compare **Fixed capable baseline**, **Trained routing** and **NVIDIA Switchyard** through LiteLLM.
+- Evaluate answer quality alongside latency, complete model cost and projected workload cost.
+- Check model access restrictions and explain a feasible retail recommendation.
 
 ### Prerequisites
 
 - Basic familiarity with HTTP, containers and command-line commands.
-- A prepared event VM, HTTPS app endpoint, participant identity and approved deployment bundle from the facilitator.
-- A configured Cloud Shell or SSH terminal, immutable application image, gateway, retrieval database and fictional dataset.
-- No prior AIEL attendance or personal model-vendor API key is required.
+- Your assigned VM connection, application URL, login and prepared deployment bundle.
+- A browser and the SSH terminal or Cloud Shell supplied for your environment.
+
+No personal model-vendor API key is required. The gateway signs OCI calls with the VM's instance principal.
 
 ## Task 1: Explore the business problem
 
-1. Review the diagram. The browser calls the retail backend, which invokes tools and sends inference through LiteLLM. The gateway signs OCI calls using its hosting identity.
+1. Follow the request path in the diagram: browser → backend → retail tools and LiteLLM → OCI Generative AI. Recorded model/tool events populate the dashboard.
 
-    ![Conceptual retail application architecture, showing workload identity and trace events](./images/architecture.svg)
+    ![Retail assistant architecture](images/architecture.svg)
 
-1. Ask the anchor question:
+1. Consider the question that anchors the workshop:
 
     > Shipment SH-204 for SKU TRAIL-750 is delayed until day 6. Which stores risk stockouts, and can we bridge the gap for no more than $100 in incremental freight?
 
-1. Note the required evidence: quantities, daily demand, arrival dates, donor stock, supplier terms and freight. A confident model response without these facts is incomplete.
+1. List the facts needed before answering: available quantities, daily demand, arrival dates, donor stock, supplier terms and freight. A confident response without those facts is incomplete.
 
-## Task 2: Understand the application boundaries
+## Task 2: Understand the three routing policies
 
-1. Distinguish three decisions:
+| Policy | What selects the model? | What you investigate |
+| --- | --- | --- |
+| Fixed capable baseline | A fixed capable model | A consistent comparison point |
+| Trained routing | A classifier trained on historical outcomes | Its actual choices and the quality/cost result |
+| NVIDIA Switchyard | Recent tool/agent history | Whether tool results change the next model choice |
 
-    - Retrieval/tools determine which business facts are available.
-    - The routing policy selects a suitable model or route.
-    - Server-side controls enforce permissions and allowed actions.
+LiteLLM provides the common model interface. A routing decision determines model selection; it does not establish that the answer is correct or authorize a stock transfer.
 
-1. Observe that this workshop recommends inventory actions but does not place orders or move real stock. Policy and inventory data are fictional, read-only fixtures. Persistent memory and autonomous purchasing are outside the core path.
+All retail data is fictional. The app uses lexical policy retrieval and read-only shipment, inventory, demand and bridge-option tools. It recommends actions only.
 
-1. Understand the visibility labels: **live observed**, **recorded pilot**, **synthetic example**, and **projection**. They describe different evidence and must remain distinguishable.
+## Task 3: Open your worksheet
 
-## Task 3: Review the journey
+1. Open **Learner Worksheet** in the navigation. Use it throughout the six labs to record business facts, run IDs, routing decisions, quality and costs.
 
-| Lab | What you do | Minutes |
-| --- | --- | ---: |
-| 1 | Inspect the prepared environment and artifacts | 10 |
-| 2 | Deploy the app and verify identity-based inference | 15 |
-| 3 | Retrieve policy and query inventory/demand | 15 |
-| 4 | Inspect routing across retail request types | 15 |
-| 5 | Compare task quality/cost and project workload spend | 15 |
-| 6 | Resolve the delay, test a boundary and clean up | 10 |
-
-The introduction uses five minutes and another five are reserved for recovery. Infrastructure creation, document embedding and model downloads happen before class. Allocation is a design target until a timed human pilot establishes feasibility.
+1. Label your evidence: **live observed** for your own requests, **supplied example** for screenshots/recordings, **synthetic** for teaching data and **projection** for estimated future workload cost. Screenshot values will differ from your runs.
 
 ## Completion checkpoint
 
-Explain where OCI signing occurs and why the frontend does not need a user OCI API key. Identify the evidence needed to answer the stockout question. Continue to Lab 1.
-
-## Learn more
-
-- [OCI Generative AI](https://docs.oracle.com/en-us/iaas/Content/generative-ai/home.htm)
-- [Oracle AI Vector Search](https://www.oracle.com/database/ai-vector-search/)
-
-## Acknowledgements
-
-- **Authoring:** Workshop development team
-- **Last Updated By/Date:** Workshop development team, November 29, 2026
+Explain where OCI signing occurs and why the browser does not need a user OCI API key. Identify the evidence needed for the stockout question, then continue to Lab 1.

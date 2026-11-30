@@ -31,44 +31,8 @@
       "filename": "../../6-capstone-cleanup/capstone-cleanup.md"
     },
     {
-      "title": "Reference: Architecture",
-      "filename": "../../documentation/architecture.md"
-    },
-    {
-      "title": "Reference: Dashboard and Application Contract",
-      "filename": "../../documentation/application-contract.md"
-    },
-    {
-      "title": "Reference: Business Value and Verification",
-      "filename": "../../documentation/business-value.md"
-    },
-    {
-      "title": "Reference: Cost Methodology",
-      "filename": "../../documentation/cost-methodology.md"
-    },
-    {
-      "title": "Reference: Deployment Alternatives",
-      "filename": "../../documentation/deployment-options.md"
-    },
-    {
-      "title": "Reference: Learner Worksheet",
-      "filename": "../../documentation/worksheet.md"
-    },
-    {
-      "title": "Help and Troubleshooting",
-      "filename": "../../documentation/troubleshooting.md"
-    },
-    {
-      "title": "Facilitator Preparation",
-      "filename": "../../facilitator/preparation.md"
-    },
-    {
-      "title": "Authoring and Release Gates",
-      "filename": "../../AUTHORING.md"
-    },
-    {
-      "title": "Sources and Evidence Boundaries",
-      "filename": "../../documentation/sources.md"
+      "title": "Learner Worksheet",
+      "filename": "../../worksheet/worksheet.md"
     }
   ]
 }

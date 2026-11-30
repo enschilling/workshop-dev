@@ -18,6 +18,10 @@ litellm.turn_off_message_logging=True
 
 class RefreshingSigner:
     def __init__(self,signer):self.signer=signer
+    def __deepcopy__(self,memo):
+        # LiteLLM redacts a copied response. SDK auth state contains locks and
+        # must retain its identity rather than being pickled or reconstructed.
+        return self
     def do_request_sign(self,request,enforce_content_headers=True):
         # The OCI native provider calls do_request_sign directly; __call__ refreshes expiring tokens first.
         return self.signer(request,enforce_content_headers=enforce_content_headers)

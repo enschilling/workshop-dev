@@ -2,7 +2,7 @@
 
 ## Reviewed plan and current gate
 
-Target the same training tenancy/compartment/region as the workshop-helper assets, using a **new dedicated VM**. Existing helper resources must remain unchanged. Private target IDs and SSH material stay outside this repository. The VM and its approved IAM/network resources are now provisioned; guest deployment is blocked by operator SSH reachability. See the execution record before treating it as a deployed app.
+Target the same training tenancy/compartment/region as the workshop-helper assets, using a **new dedicated VM**. Existing helper resources must remain unchanged. Private target IDs and SSH material stay outside this repository. The approved VM is now running the app and gateway, both healthy. Native instance-principal inference, forced automatic SDK refresh, all six core HTTP cases and the browser flow passed. See the [execution record](../../maintainer/validation/RUNTIME.md) for exact artifacts and remaining event gates.
 
 The prepared plan creates:
 
@@ -16,7 +16,7 @@ The grant permits the new VM to use the GenAI family in the compartment, broader
 
 The user approved **$25/day** total. Estimated A1 compute/RAM is $0.528/day at the reviewed rates; plan an infrastructure allowance of $1/day plus a default $2/day app inference allowance. Storage/network/prices and other callers can change actual billing. The cloud-init schedules shutdown after 24 hours, **not termination**: boot storage/public resources/IAM may persist. Track and clean them explicitly.
 
-Automatic approval review initially rejected provisioning. The user then explicitly approved this exact scope, and the resources were created. No extra IAM or ingress was added while diagnosing SSH. Reuse the private state on resume; do not create another VM. Local builds and operator-auth inference tests remain independent of VM identity qualification.
+Automatic approval review initially rejected provisioning. The user then explicitly approved this exact scope, and the resources were created. The user later explicitly approved one current-operator /32 SSH addition to this pilot NSG; no shared rules or extra IAM were changed. Reuse the private state on resume; do not create another VM. Local builds and operator-auth inference tests remain independent of VM identity qualification.
 
 ## Operator provisioning
 
@@ -61,10 +61,18 @@ Read the generated `access.json` privately to distribute per-participant logins.
 4. Run `scripts/verify_e2e.py` against the tunnel with `--allow-live-oci` and the protected access file. Preserve failures alongside successful reruns.
 5. Test container restart/recovery, dependency installation and runtime architecture on A1. Local Windows execution does not prove Linux/ARM deployment.
 
-Only then release a digest-pinned event image and a prepared bundle. These VM-specific checks remain pending after provisioning; [runtime evidence](../../validation/RUNTIME.md) distinguishes the tests already executed.
+Native signing/forced refresh, ARM containers, healthy probes and the six core HTTP cases are now verified. Full natural-expiry soak, event HTTPS, two-participant VM isolation and logout/reboot autostart remain untested. Publish a registry image and prepared event bundle only after the relevant gates pass; [runtime evidence](../../maintainer/validation/RUNTIME.md) distinguishes the tests already executed.
 
 ## Stop and cleanup
 
 Export approved evidence first. Use the same private env file and Compose path to stop only this project's app/gateway. Retain or remove its protected directory under the agreed retention plan; it contains credentials and paid usage records. Revocation requires updating the registry and restarting the gateway; clearing a shell variable does not revoke a token.
 
 For cloud cleanup, use the private state ledger to verify each resource belongs to this pilot. Terminate only the recorded pilot instance and its boot volume, remove only its policy and dynamic group, and delete its unattached NSG. Verify VNIC/public IP/volume state afterward. Do not touch the helper's subnet, security lists, container instances, policies, volumes or other existing VMs. A stopped VM is not complete cleanup.
+
+## Verified pilot corrections
+
+- Determine the actual approved operator source before launch; stale home/VPN CIDRs caused the initial SSH failure. A /32 change affects only the pilot NSG and must follow the event owner's approved access scope. Keep matching operator rules in the host firewall.
+- Include `ufw` explicitly in the cloud-init package list; the tested Ubuntu image omitted it. This VM was manually remediated and UFW verified active; its original cloud-init error is retained as history. Fresh replay of the corrected template is not yet qualified.
+- Keep the Dockerfile public-file permission normalization and the single executable health probe. Old podman-compose 1.0.6 misquoted inline Python; do not substitute startup success for healthy HTTP probes.
+- Allow several minutes for the first keep-id image ownership mapping. Preserve image/dependency caches and qualify the first start before a 90-minute class.
+- The pilot uses its existing login and active SSH path. It does not enable user lingering or add an observer account. Prepare any approved persistent service setup separately and verify logout/reboot behavior before an event.

@@ -1,6 +1,6 @@
 # Facilitator Preparation and Answer Key
 
-> Current implementation: see [runtime status](../runtime/README.md). The source implements app/dashboard, embedded LiteLLM and native Switchyard. Database/vector retrieval and VM identity qualification remain open. Architectural requirements below describe the full event target; they are not evidence of completed cloud deployment.
+> Current implementation: see [runtime status](../../runtime/README.md). The source implements app/dashboard, embedded LiteLLM and native Switchyard. VM instance-principal inference and forced refresh passed on the pilot. Database/vector retrieval and full event-release gates remain open. The requirements below describe the full event target; the linked validation record identifies the completed pilot scope.
 
 
 ## Delivery boundary
@@ -30,14 +30,14 @@ Set participant RPM and gateway-budget controls using actual event requirements.
 
 | Clock | Activity |
 | --- | --- |
-| 00:00–00:05 | Scenario and component/identity overview |
-| 00:05–00:15 | Lab 1: environment and artifact checks |
-| 00:15–00:30 | Lab 2: deployment and signed inference |
-| 00:30–00:45 | Lab 3: grounded stockout decision |
-| 00:45–01:00 | Lab 4: routing trace/comparison |
-| 01:00–01:15 | Lab 5: costs and projection |
-| 01:15–01:25 | Lab 6: capstone, boundary and cleanup |
-| 01:25–01:30 | Recovery, questions and recap |
+| 00:00â€“00:05 | Scenario and component/identity overview |
+| 00:05â€“00:15 | Lab 1: environment and artifact checks |
+| 00:15â€“00:30 | Lab 2: deployment and signed inference |
+| 00:30â€“00:45 | Lab 3: grounded stockout decision |
+| 00:45â€“01:00 | Lab 4: routing trace/comparison |
+| 01:00â€“01:15 | Lab 5: costs and projection |
+| 01:15â€“01:25 | Lab 6: capstone, boundary and cleanup |
+| 01:25â€“01:30 | Recovery, questions and recap |
 
 This is a planning allocation, not measured attendee timing. At two minutes of blocked inference/deployment, move the learner to a working pair or a labeled pilot trace while a helper investigates. A supplied trace can teach interpretation, but is not their live pass. If the service is unavailable, complete a documentation/evidence review and synthetic arithmetic exercise; arrange a later runtime session.
 
@@ -54,7 +54,7 @@ Retain source/config fingerprints, sanitized run IDs, expected/actual results an
 - Required Switchyard selection/recovery behavior with observed tool-history signals and matched baseline/trained results.
 - Key revocation, participant stop and operator resource-retention checks.
 
-Do not invent screenshots or substitute synthetic events as live success evidence. Screenshots should match the actual step, be cropped/redacted, and fit within 1180 × 1180 pixels.
+Do not invent screenshots or substitute synthetic events as live success evidence. Screenshots should match the actual step, be cropped/redacted, and fit within 1180 Ã— 1180 pixels.
 
 ## Answer key
 
@@ -75,7 +75,7 @@ The synthetic cost exercise produces $0.030 baseline and $0.018 routed across th
 
 ## Business-case evidence and timing
 
-Follow `documentation/business-value.md`. Prepare the repeated benchmark and controlled read-only tool-failure recordings before class; learners inspect these alongside a live matched bridge case in all three modes. Reuse the successful Lab 3 trained run when its settings match. Routine/multilingual traces may be supplied evidence to protect the existing 15-minute routing allocation. Do not represent recorded evidence as learner execution. A human pilot must confirm that three required modes fit the 90-minute plan; provision extra event time if they do not.
+Follow `maintainer/reference/business-value.md`. Prepare the repeated benchmark and controlled read-only tool-failure recordings before class; learners inspect these alongside a live matched bridge case in all three modes. Reuse the successful Lab 3 trained run when its settings match. Routine/multilingual traces may be supplied evidence to protect the existing 15-minute routing allocation. Do not represent recorded evidence as learner execution. A human pilot must confirm that three required modes fit the 90-minute plan; provision extra event time if they do not.
 
 ## End-of-event operations
 
