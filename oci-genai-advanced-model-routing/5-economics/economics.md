@@ -33,7 +33,7 @@ Compare complete tasks and preserve their quality outcomes. Keep model inference
 
 ## Task 2: Read the matched comparison
 
-1. Select **Delayed shipment · SH-204**, then open the **Policy economics** card. This section automatically aggregates the selected case's latest compatible configuration/data cohort; the sample includes guided runs only. Lab 4 threshold experiments and custom questions have separate run IDs and individual costs.
+1. Select **Delayed shipment · SH-204**, then open the **Policy economics** card. The cards aggregate guided runs for the selected case’s latest recorded configuration and data. Lab 4 threshold experiments, optional Qwen/20B inventory summaries, and custom questions are excluded. Record inventory-summary totals in their own worksheet section because they include active VM compute.
 
 1. Read the three **Monthly outlook** cards. Each shows the measured total for its sample, projected monthly model spend and the difference from the fixed baseline when the samples are comparable. The bars use the same monthly scale. The illustrations in this lab use the recorded recovery case. Use your normal SH-204 results for the worksheet.
 
@@ -94,11 +94,11 @@ Compare complete tasks and preserve their quality outcomes. Keep model inference
     | Both cases | Trained | 8 / 9 | $0.001551 | 8.9 s |
     | Both cases | Switchyard | 9 / 9 | $0.001665 | 10.3 s |
 
-    The full sample contains five matched normal-shipment rounds and four matched recovery rounds. Each policy saw the same workload. Three new rounds per case used the current app build, with policy order rotated. The earlier build contributed two normal rounds and one recovery round. Two standalone Switchyard recovery runs lacked a corresponding fixed and trained run. Custom questions are outside the sample.
+    The full sample contains five matched normal-shipment rounds and four matched recovery rounds. Each policy saw the same workload. Three rounds per case used the later measured configuration, with policy order rotated. The earlier build contributed two normal rounds and one recovery round. Two standalone Switchyard recovery runs lacked a corresponding fixed and trained run. Custom questions are outside the sample.
 
     **Normal shipment.** Trained routing finished fastest and had the lowest total spend. One answer failed the JSON check. Switchyard passed all five and cost about 7% less per passing task than trained routing, while adding 2.6 seconds per task on average. A workflow that needs a machine-readable recommendation has a reason to pay the higher raw model cost here.
 
-    **Recovery.** All three policies passed four times. Switchyard cost about 25% more per pass than trained routing and saved only 0.11 seconds per task on average. The three rounds on the current build alone showed a different tradeoff: a roughly 2% premium and 2.46 seconds saved. The dashboard shows the current configuration. The table also includes the earlier matched rounds. Would either time saving matter for your workflow?
+    **Recovery.** All three policies passed four times. Switchyard cost about 25% more per pass than trained routing and saved only 0.11 seconds per task on average. The three recovery rounds in the later configuration alone showed a different tradeoff: a roughly 2% premium and 2.46 seconds saved. The dashboard groups runs by the latest recorded configuration and data for the selected case. The table also includes the earlier matched rounds. Would either time saving matter for your workflow?
 
     **Both cases.** Across nine tasks per policy, Switchyard and fixed each passed nine. Switchyard had slightly lower cost per pass and mean latency than fixed. Against trained routing, Switchyard delivered one additional pass for $0.002573 more total model spend and added about 1.4 seconds per task. Decide what a failed answer costs your business before valuing that extra pass. Repeated runs of one fictional shipment give you an estimate for this workload mix.
 

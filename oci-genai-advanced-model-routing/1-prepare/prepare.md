@@ -62,18 +62,17 @@ Your LiveLabs reservation provides a prepared VM and a personal app login. Conne
 
     **Expected result:** The architecture matches the supplied image, and Podman plus Compose are available. Ask your instructor if a required command is missing.
 
-1. Set the two paths supplied for your environment:
+1. In the following commands, replace the two example paths with the absolute paths in your reservation. Run them in the same SSH session:
 
     ```bash
     <copy>
-    read -r -p 'Absolute deployment-bundle directory: ' RETAIL_BUNDLE
-    read -r -p 'Absolute environment-file path: ' RETAIL_EVENT_ENV
-    test -f "$RETAIL_BUNDLE/compose.yaml"
-    test -f "$RETAIL_EVENT_ENV"
+    RETAIL_BUNDLE='/replace/with/deployment-bundle-directory'
+    RETAIL_EVENT_ENV='/replace/with/environment-file'
+    ls -l -- "$RETAIL_BUNDLE/compose.yaml" "$RETAIL_EVENT_ENV"
     </copy>
     ```
 
-    **Expected result:** Both file checks succeed silently. Confirm both services are running:
+    **Expected result:** Both filenames appear. If either path is missing, correct it before checking the services. Then run:
 
     ```bash
     <copy>

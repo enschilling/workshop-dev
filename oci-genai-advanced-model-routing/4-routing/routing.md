@@ -92,13 +92,15 @@ Watch the selected model on every call. Hold the case, tools and data constant w
 
 ## Optional: Compare a local inventory summary with OCI GenAI
 
-1. Open **Inventory summary** in the run controls. Select a **Stock location**, leave **Summary route** on **Compare both models**, and select **Run stock update**. Both routes receive the same row from a single approved inventory read.
+1. Open **Inventory summary** in the run controls. Select **WEST** under **Stock location** to follow the recording, leave **Summary route** on **Compare both models**, and select **Run stock update**. Both routes receive the same row from a single approved inventory read.
 
 1. Follow each flight path from **get_inventory** through the model service to **Stock update**. Compare the two answers with on-hand minus committed stock. Read the latency, inference fee, active VM compute, and total for each route. Which route would you choose for an interactive stock check? Would you choose differently for a background update?
 
-    ![A live WEST stock update showing 180 units, both model flight paths, elapsed time, and the inference and VM compute costs.](images/inventory-summary.png)
+    ![Replay of one WEST inventory read routed through local Qwen3-1.7B and OCI GPT-OSS-20B. Both return 180 units. The final frame compares latency, inference fees, active VM compute, and total cost.](images/inventory-summary-routes.gif)
 
-1. To try a single route, select **Qwen3-1.7B only** or **GPT-OSS-20B only** and run another update. Close the panel to resume the guided workshop. Lab 5 uses the guided scenarios only.
+    In this recorded run, Qwen took 4.51 seconds and cost $0.00002758. GPT-OSS-20B took 0.79 seconds and cost $0.00005479. The replay pauses on the breakdown for 12 seconds. [View the still comparison](images/inventory-summary.png).
+
+1. To try a single route, select **Qwen3-1.7B only** or **GPT-OSS-20B only** and run another update. Record the two route totals in the optional inventory section of **Learner Worksheet**, then close the panel. Lab 5 uses the guided scenarios only.
 
 ## Completion checkpoint and recap
 

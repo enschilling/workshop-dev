@@ -19,7 +19,16 @@ Inspect your prepared app stack and make a real OCI model call. Verify inference
 
 ## Task 1: Inspect the deployment
 
-1. Inspect `compose.yaml` and identify the app and gateway services, supplied image ID/digest, health probes and persistent state mount. Check that no user `.oci` directory or OCI private key is mounted.
+1. In your SSH session, display the Compose definition and the configured image ID. The Compose file refers to the image through `RETAIL_IMAGE`. The second command prints its assigned value.
+
+    ```bash
+    <copy>
+    cat "$RETAIL_BUNDLE/compose.yaml"
+    grep '^RETAIL_IMAGE=' "$RETAIL_EVENT_ENV"
+    </copy>
+    ```
+
+    Identify the app and gateway services, health probes and persistent state mount. Check that no user `.oci` directory or OCI private key is mounted.
 
 1. Confirm your assigned access method. The app is reached through the supplied HTTPS endpoint or SSH tunnel; the gateway endpoint stays server-side. Do not change firewall or IAM rules.
 

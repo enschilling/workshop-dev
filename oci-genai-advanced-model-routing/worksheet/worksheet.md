@@ -44,6 +44,20 @@ Keep a separate comparison for each case and hold tool access constant. Normal b
 - My live threshold, run ID, model after the error and retry outcome:
 - Critical checks, elapsed time and individual run cost:
 
+## Optional Lab 4 inventory comparison
+
+Record the same location, SKU and available quantity for both routes. Mark whether you ran the comparison or used the supplied WEST replay.
+
+| Metric | Local Qwen3-1.7B | OCI GPT-OSS-20B |
+| --- | --- | --- |
+| Answer matches stock? | | |
+| Latency (seconds) | | |
+| Inference (USD) | | |
+| Active VM compute (USD) | | |
+| Total (USD) | | |
+
+Which route would you choose for an interactive update? Keep these values separate from the guided policy comparison below.
+
 ## Cost and projection
 
 Use a copy of the table for each case. For a combined result, use the same workload mix for every policy. Divide the sum of costs by the sum of passing tasks.
