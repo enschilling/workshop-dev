@@ -19,7 +19,7 @@ Watch the selected model on every call. Hold the case, tools and data constant w
 
 ## Task 1: Read a routing event
 
-1. Open the **Recent runs** card and select your completed routine request. Open **Live trace**, then **Inspect event** on **Model routing decision**. Find the policy/engine and `selected_model`.
+1. Open **Recent runs** and select the completed `routine` run from Lab 2. If it has dropped out of the 12 most recent runs, close the card, select **Routine supplier question** and **Trained routing**, then choose **Run request**. When it finishes, open **Live trace** and expand **Inspect event** on **Model routing decision**. Find the engine and `selected_model`.
 
 1. Close **Live trace**, then open the **Model flight path** card. Each numbered button represents one recorded routing decision. Select **1** and match the model ID beneath the map to `selected_model` in the trace. Each labeled model has a fixed orbit. The illuminated path shows the selection at this step. Qwen and Gemini are available in the four-model exercise on enabled VMs. Read **After this selection** and check the answer in **Recommendation & evidence**. The routine question needs no inventory lookup and requires human review. In Task 3 you will use the same controls to inspect a failed read and its retry.
 
