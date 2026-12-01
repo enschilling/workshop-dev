@@ -29,10 +29,10 @@ class Runner:
         config=Path(os.getenv('RETAIL_MODEL_CONFIG',''))
         self.config_fingerprint=hashlib.sha256((config.read_bytes() if config.is_file() else b'')+b''.join(p.read_bytes() for p in sorted(Path(__file__).parent.glob('*.py')))).hexdigest()
         self.data_fingerprint=hashlib.sha256(b''.join(p.read_bytes() for p in sorted(settings.data_dir.iterdir()) if p.is_file())).hexdigest()
-    async def run(self,rid,participant,case_id,policy,use_tools=True):
+    async def run(self,rid,participant,case_id,policy,use_tools=True,model_group=None):
         async with self.limit:
-            return await self._run(rid,participant,case_id,policy,use_tools)
-    async def _run(self,rid,participant,case_id,policy,use_tools):
+            return await self._run(rid,participant,case_id,policy,use_tools,model_group)
+    async def _run(self,rid,participant,case_id,policy,use_tools,model_group):
         origin='synthetic' if self.settings.mode=='test' else 'live'
         recovery = case_id in ('bridge-recovery', experiment.CASE)
         if case_id == 'custom':
@@ -54,7 +54,7 @@ class Runner:
                 for turn in range(1,9):
                     if self.store.get(rid)['cancelled']:
                         self.store.status(rid,'cancelled');self.store.event(rid,'run_cancelled',{'reason':'Future calls stopped; incurred costs retained'},origin);return
-                    body={'model':MODES[policy],'messages':messages,'max_tokens':3000,'metadata':{'run_id':rid}}
+                    body={'model':model_group or MODES[policy],'messages':messages,'max_tokens':3000,'metadata':{'run_id':rid}}
                     if use_tools and (case_id.startswith('bridge') or case_id == 'custom'):body['tools']=TOOLS
                     response=await client.post(self.settings.gateway_url+'/v1/chat/completions',headers={'Authorization':'Bearer '+key},json=body)
                     if response.status_code!=200:raise RuntimeError('Gateway HTTP '+str(response.status_code))

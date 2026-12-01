@@ -78,7 +78,7 @@ class Engine:
         token=CURRENT.set(state)
         result=None;error=None
         try:
-            targets=[group]+(['retail-recovery'] if group!='retail-admin-test' else [])
+            targets=[group]+(['retail-recovery'] if group not in {'retail-admin-test','retail-recovery'} else [])
             for index,target in enumerate(targets):
                 if index:self.store.event(rid,'fallback_started',{'from_group':group,'to_group':target},self.origin)
                 if target in {'retail-baseline','retail-recovery','retail-admin-test'}:
@@ -90,7 +90,11 @@ class Engine:
                     if not attempts:raise RuntimeError('Missing provider attempt instrumentation')
                     attempt=attempts[-1]
                     usage=result.usage.model_dump() if result.usage else {}
-                    model=attempt['model'];entry=next((v for v in self.config['models'].values() if v['litellm_params']['model']==model),{})
+                    model=attempt['model']
+                    if model.startswith('oci/google.gemini-') and usage.get('total_tokens') is not None and usage.get('prompt_tokens') is not None and usage.get('completion_tokens') is not None:
+                        # OCI Gemini may report thinking separately from visible output.
+                        usage['completion_tokens']=max(usage['completion_tokens'],usage['total_tokens']-usage['prompt_tokens'])
+                    entry=next((v for v in self.config['models'].values() if v['litellm_params']['model']==model),{})
                     rates=entry.get('price_per_million');cost=None
                     if rates and usage.get('prompt_tokens') is not None and usage.get('completion_tokens') is not None:
                         cost=(usage['prompt_tokens']*rates['input']+usage['completion_tokens']*rates['output'])/1e6

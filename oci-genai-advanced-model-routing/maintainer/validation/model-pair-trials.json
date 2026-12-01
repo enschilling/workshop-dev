@@ -1,0 +1,1364 @@
+[
+  {
+    "pair": "original",
+    "case": "bridge",
+    "policy": "fixed-efficient",
+    "repeat": 1,
+    "status": "completed",
+    "passed": true,
+    "seconds": 7.835,
+    "economics": {
+      "attempts": 7,
+      "known_cost_attempts": 7,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00080431,
+      "total_model_cost_usd": 0.00080431,
+      "coverage": "complete",
+      "latency_ms": 7484
+    },
+    "models": [
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge",
+    "policy": "baseline",
+    "repeat": 1,
+    "status": "completed",
+    "passed": true,
+    "seconds": 14.85,
+    "economics": {
+      "attempts": 7,
+      "known_cost_attempts": 7,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0019594499999999997,
+      "total_model_cost_usd": 0.0019594499999999997,
+      "coverage": "complete",
+      "latency_ms": 14628
+    },
+    "models": [
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge",
+    "policy": "trained",
+    "repeat": 1,
+    "status": "completed",
+    "passed": true,
+    "seconds": 17.867,
+    "economics": {
+      "attempts": 7,
+      "known_cost_attempts": 7,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0018176,
+      "total_model_cost_usd": 0.0018176,
+      "coverage": "complete",
+      "latency_ms": 17622
+    },
+    "models": [
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge",
+    "policy": "switchyard",
+    "repeat": 1,
+    "status": "completed",
+    "passed": true,
+    "seconds": 14.135,
+    "economics": {
+      "attempts": 7,
+      "known_cost_attempts": 7,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0016967,
+      "total_model_cost_usd": 0.0016967,
+      "coverage": "complete",
+      "latency_ms": 13940
+    },
+    "models": [
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge-recovery",
+    "policy": "baseline",
+    "repeat": 1,
+    "status": "completed",
+    "passed": true,
+    "seconds": 18.168,
+    "economics": {
+      "attempts": 7,
+      "known_cost_attempts": 7,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0019671,
+      "total_model_cost_usd": 0.0019671,
+      "coverage": "complete",
+      "latency_ms": 17964
+    },
+    "models": [
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge-recovery",
+    "policy": "trained",
+    "repeat": 1,
+    "status": "completed",
+    "passed": false,
+    "seconds": 5.954,
+    "economics": {
+      "attempts": 8,
+      "known_cost_attempts": 8,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00097096,
+      "total_model_cost_usd": 0.00097096,
+      "coverage": "complete",
+      "latency_ms": 5730
+    },
+    "models": [
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b"
+    ],
+    "errors": [],
+    "failed_checks": [
+      "valid_json"
+    ],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge-recovery",
+    "policy": "switchyard",
+    "repeat": 1,
+    "status": "completed",
+    "passed": true,
+    "seconds": 17.079,
+    "economics": {
+      "attempts": 7,
+      "known_cost_attempts": 7,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00198833,
+      "total_model_cost_usd": 0.00198833,
+      "coverage": "complete",
+      "latency_ms": 16890
+    },
+    "models": [
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge-recovery",
+    "policy": "fixed-efficient",
+    "repeat": 1,
+    "status": "completed",
+    "passed": true,
+    "seconds": 7.283,
+    "economics": {
+      "attempts": 8,
+      "known_cost_attempts": 8,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00111831,
+      "total_model_cost_usd": 0.00111831,
+      "coverage": "complete",
+      "latency_ms": 7050
+    },
+    "models": [
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge",
+    "policy": "baseline",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 10.827,
+    "economics": {
+      "attempts": 6,
+      "known_cost_attempts": 6,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00137175,
+      "total_model_cost_usd": 0.00137175,
+      "coverage": "complete",
+      "latency_ms": 10631
+    },
+    "models": [
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge",
+    "policy": "trained",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 12.277,
+    "economics": {
+      "attempts": 8,
+      "known_cost_attempts": 8,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00187955,
+      "total_model_cost_usd": 0.00187955,
+      "coverage": "complete",
+      "latency_ms": 12065
+    },
+    "models": [
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge",
+    "policy": "switchyard",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 14.504,
+    "economics": {
+      "attempts": 7,
+      "known_cost_attempts": 7,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0018705500000000001,
+      "total_model_cost_usd": 0.0018705500000000001,
+      "coverage": "complete",
+      "latency_ms": 14299
+    },
+    "models": [
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge",
+    "policy": "fixed-efficient",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 7.965,
+    "economics": {
+      "attempts": 7,
+      "known_cost_attempts": 7,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00105597,
+      "total_model_cost_usd": 0.00105597,
+      "coverage": "complete",
+      "latency_ms": 7759
+    },
+    "models": [
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge-recovery",
+    "policy": "trained",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 21.42,
+    "economics": {
+      "attempts": 8,
+      "known_cost_attempts": 8,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00258278,
+      "total_model_cost_usd": 0.00258278,
+      "coverage": "complete",
+      "latency_ms": 21177
+    },
+    "models": [
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge-recovery",
+    "policy": "switchyard",
+    "repeat": 2,
+    "status": "failed",
+    "passed": false,
+    "seconds": 15.109,
+    "economics": {
+      "attempts": 8,
+      "known_cost_attempts": 8,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0018080299999999998,
+      "total_model_cost_usd": 0.0018080299999999998,
+      "coverage": "complete",
+      "latency_ms": 14799
+    },
+    "models": [
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge-recovery",
+    "policy": "fixed-efficient",
+    "repeat": 2,
+    "status": "failed",
+    "passed": false,
+    "seconds": 37.571,
+    "economics": {
+      "attempts": 8,
+      "known_cost_attempts": 8,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0027899400000000003,
+      "total_model_cost_usd": 0.0027899400000000003,
+      "coverage": "complete",
+      "latency_ms": 37337
+    },
+    "models": [
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b",
+      "oci/openai.gpt-oss-20b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "original",
+    "case": "bridge-recovery",
+    "policy": "baseline",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 11.009,
+    "economics": {
+      "attempts": 7,
+      "known_cost_attempts": 7,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00166125,
+      "total_model_cost_usd": 0.00166125,
+      "coverage": "complete",
+      "latency_ms": 10793
+    },
+    "models": [
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge",
+    "policy": "fixed-efficient",
+    "repeat": 1,
+    "status": "completed",
+    "passed": false,
+    "seconds": 5.578,
+    "economics": {
+      "attempts": 2,
+      "known_cost_attempts": 2,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00031620000000000004,
+      "total_model_cost_usd": 0.00031620000000000004,
+      "coverage": "complete",
+      "latency_ms": 5421
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [
+      "valid_json"
+    ],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge",
+    "policy": "baseline",
+    "repeat": 1,
+    "status": "completed",
+    "passed": true,
+    "seconds": 8.592,
+    "economics": {
+      "attempts": 2,
+      "known_cost_attempts": 2,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.004192400000000001,
+      "total_model_cost_usd": 0.004192400000000001,
+      "coverage": "complete",
+      "latency_ms": 8485
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge",
+    "policy": "trained",
+    "repeat": 1,
+    "status": "completed",
+    "passed": false,
+    "seconds": 2.08,
+    "economics": {
+      "attempts": 2,
+      "known_cost_attempts": 2,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00031900000000000006,
+      "total_model_cost_usd": 0.00031900000000000006,
+      "coverage": "complete",
+      "latency_ms": 1978
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [
+      "valid_json"
+    ],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge",
+    "policy": "switchyard",
+    "repeat": 1,
+    "status": "completed",
+    "passed": false,
+    "seconds": 8.174,
+    "economics": {
+      "attempts": 2,
+      "known_cost_attempts": 2,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0037124000000000002,
+      "total_model_cost_usd": 0.0037124000000000002,
+      "coverage": "complete",
+      "latency_ms": 8065
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash"
+    ],
+    "errors": [],
+    "failed_checks": [
+      "assumptions"
+    ],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge-recovery",
+    "policy": "baseline",
+    "repeat": 1,
+    "status": "completed",
+    "passed": true,
+    "seconds": 20.306,
+    "economics": {
+      "attempts": 4,
+      "known_cost_attempts": 4,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.009474,
+      "total_model_cost_usd": 0.009474,
+      "coverage": "complete",
+      "latency_ms": 20160
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge-recovery",
+    "policy": "trained",
+    "repeat": 1,
+    "status": "completed",
+    "passed": false,
+    "seconds": 3.131,
+    "economics": {
+      "attempts": 3,
+      "known_cost_attempts": 3,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0004372,
+      "total_model_cost_usd": 0.0004372,
+      "coverage": "complete",
+      "latency_ms": 2977
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [
+      "valid_json"
+    ],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge-recovery",
+    "policy": "switchyard",
+    "repeat": 1,
+    "status": "completed",
+    "passed": true,
+    "seconds": 15.362,
+    "economics": {
+      "attempts": 3,
+      "known_cost_attempts": 3,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0075715,
+      "total_model_cost_usd": 0.0075715,
+      "coverage": "complete",
+      "latency_ms": 15223
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge-recovery",
+    "policy": "fixed-efficient",
+    "repeat": 1,
+    "status": "completed",
+    "passed": false,
+    "seconds": 3.662,
+    "economics": {
+      "attempts": 3,
+      "known_cost_attempts": 3,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00048080000000000003,
+      "total_model_cost_usd": 0.00048080000000000003,
+      "coverage": "complete",
+      "latency_ms": 3536
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [
+      "valid_json"
+    ],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge",
+    "policy": "baseline",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 15.079,
+    "economics": {
+      "attempts": 5,
+      "known_cost_attempts": 5,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0066064,
+      "total_model_cost_usd": 0.0066064,
+      "coverage": "complete",
+      "latency_ms": 14876
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge",
+    "policy": "trained",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 2.213,
+    "economics": {
+      "attempts": 2,
+      "known_cost_attempts": 2,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00030100000000000005,
+      "total_model_cost_usd": 0.00030100000000000005,
+      "coverage": "complete",
+      "latency_ms": 2108
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge",
+    "policy": "switchyard",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 8.497,
+    "economics": {
+      "attempts": 2,
+      "known_cost_attempts": 2,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0041891,
+      "total_model_cost_usd": 0.0041891,
+      "coverage": "complete",
+      "latency_ms": 8400
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge",
+    "policy": "fixed-efficient",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 2.057,
+    "economics": {
+      "attempts": 2,
+      "known_cost_attempts": 2,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0003019,
+      "total_model_cost_usd": 0.0003019,
+      "coverage": "complete",
+      "latency_ms": 1949
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge-recovery",
+    "policy": "trained",
+    "repeat": 2,
+    "status": "completed",
+    "passed": false,
+    "seconds": 5.413,
+    "economics": {
+      "attempts": 7,
+      "known_cost_attempts": 7,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0007735000000000001,
+      "total_model_cost_usd": 0.0007735000000000001,
+      "coverage": "complete",
+      "latency_ms": 5167
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [
+      "valid_json"
+    ],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge-recovery",
+    "policy": "switchyard",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 31.433,
+    "economics": {
+      "attempts": 4,
+      "known_cost_attempts": 4,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.014269200000000001,
+      "total_model_cost_usd": 0.014269200000000001,
+      "coverage": "complete",
+      "latency_ms": 31279
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge-recovery",
+    "policy": "fixed-efficient",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 2.609,
+    "economics": {
+      "attempts": 3,
+      "known_cost_attempts": 3,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0004544000000000001,
+      "total_model_cost_usd": 0.0004544000000000001,
+      "coverage": "complete",
+      "latency_ms": 2478
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "gemini",
+    "case": "bridge-recovery",
+    "policy": "baseline",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 23.74,
+    "economics": {
+      "attempts": 7,
+      "known_cost_attempts": 7,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0108253,
+      "total_model_cost_usd": 0.0108253,
+      "coverage": "complete",
+      "latency_ms": 23536
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash",
+      "oci/google.gemini-2.5-flash"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge",
+    "policy": "fixed-efficient",
+    "repeat": 1,
+    "status": "completed",
+    "passed": false,
+    "seconds": 3.47,
+    "economics": {
+      "attempts": 2,
+      "known_cost_attempts": 2,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0003265,
+      "total_model_cost_usd": 0.0003265,
+      "coverage": "complete",
+      "latency_ms": 3334
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [
+      "valid_json"
+    ],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge",
+    "policy": "baseline",
+    "repeat": 1,
+    "status": "completed",
+    "passed": true,
+    "seconds": 13.8,
+    "economics": {
+      "attempts": 7,
+      "known_cost_attempts": 7,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0019297499999999998,
+      "total_model_cost_usd": 0.0019297499999999998,
+      "coverage": "complete",
+      "latency_ms": 13564
+    },
+    "models": [
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge",
+    "policy": "trained",
+    "repeat": 1,
+    "status": "completed",
+    "passed": false,
+    "seconds": 2.189,
+    "economics": {
+      "attempts": 2,
+      "known_cost_attempts": 2,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0003216,
+      "total_model_cost_usd": 0.0003216,
+      "coverage": "complete",
+      "latency_ms": 2084
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [
+      "valid_json"
+    ],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge",
+    "policy": "switchyard",
+    "repeat": 1,
+    "status": "completed",
+    "passed": true,
+    "seconds": 9.744,
+    "economics": {
+      "attempts": 3,
+      "known_cost_attempts": 3,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0012597,
+      "total_model_cost_usd": 0.0012597,
+      "coverage": "complete",
+      "latency_ms": 9625
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge-recovery",
+    "policy": "baseline",
+    "repeat": 1,
+    "status": "completed",
+    "passed": true,
+    "seconds": 14.541,
+    "economics": {
+      "attempts": 7,
+      "known_cost_attempts": 7,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0019191,
+      "total_model_cost_usd": 0.0019191,
+      "coverage": "complete",
+      "latency_ms": 14337
+    },
+    "models": [
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge-recovery",
+    "policy": "trained",
+    "repeat": 1,
+    "status": "completed",
+    "passed": false,
+    "seconds": 2.616,
+    "economics": {
+      "attempts": 3,
+      "known_cost_attempts": 3,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00046459999999999996,
+      "total_model_cost_usd": 0.00046459999999999996,
+      "coverage": "complete",
+      "latency_ms": 2497
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [
+      "valid_json"
+    ],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge-recovery",
+    "policy": "switchyard",
+    "repeat": 1,
+    "status": "failed",
+    "passed": false,
+    "seconds": 4.684,
+    "economics": {
+      "attempts": 8,
+      "known_cost_attempts": 8,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0010203,
+      "total_model_cost_usd": 0.0010203,
+      "coverage": "complete",
+      "latency_ms": 4440
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge-recovery",
+    "policy": "fixed-efficient",
+    "repeat": 1,
+    "status": "completed",
+    "passed": true,
+    "seconds": 3.589,
+    "economics": {
+      "attempts": 4,
+      "known_cost_attempts": 4,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0006827000000000001,
+      "total_model_cost_usd": 0.0006827000000000001,
+      "coverage": "complete",
+      "latency_ms": 3436
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge",
+    "policy": "baseline",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 12.687,
+    "economics": {
+      "attempts": 6,
+      "known_cost_attempts": 6,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00161715,
+      "total_model_cost_usd": 0.00161715,
+      "coverage": "complete",
+      "latency_ms": 12487
+    },
+    "models": [
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge",
+    "policy": "trained",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 2.219,
+    "economics": {
+      "attempts": 2,
+      "known_cost_attempts": 2,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00035360000000000003,
+      "total_model_cost_usd": 0.00035360000000000003,
+      "coverage": "complete",
+      "latency_ms": 2121
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge",
+    "policy": "switchyard",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 5.863,
+    "economics": {
+      "attempts": 2,
+      "known_cost_attempts": 2,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00065195,
+      "total_model_cost_usd": 0.00065195,
+      "coverage": "complete",
+      "latency_ms": 5765
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge",
+    "policy": "fixed-efficient",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 4.501,
+    "economics": {
+      "attempts": 3,
+      "known_cost_attempts": 3,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0004948,
+      "total_model_cost_usd": 0.0004948,
+      "coverage": "complete",
+      "latency_ms": 4335
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge-recovery",
+    "policy": "trained",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 4.869,
+    "economics": {
+      "attempts": 4,
+      "known_cost_attempts": 4,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0010461,
+      "total_model_cost_usd": 0.0010461,
+      "coverage": "complete",
+      "latency_ms": 4732
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge-recovery",
+    "policy": "switchyard",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 8.343,
+    "economics": {
+      "attempts": 3,
+      "known_cost_attempts": 3,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0010655999999999999,
+      "total_model_cost_usd": 0.0010655999999999999,
+      "coverage": "complete",
+      "latency_ms": 8217
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge-recovery",
+    "policy": "fixed-efficient",
+    "repeat": 2,
+    "status": "completed",
+    "passed": false,
+    "seconds": 2.753,
+    "economics": {
+      "attempts": 3,
+      "known_cost_attempts": 3,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.00046120000000000004,
+      "total_model_cost_usd": 0.00046120000000000004,
+      "coverage": "complete",
+      "latency_ms": 2621
+    },
+    "models": [
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite",
+      "oci/google.gemini-2.5-flash-lite"
+    ],
+    "errors": [],
+    "failed_checks": [
+      "valid_json"
+    ],
+    "fallbacks": 0
+  },
+  {
+    "pair": "mixed",
+    "case": "bridge-recovery",
+    "policy": "baseline",
+    "repeat": 2,
+    "status": "completed",
+    "passed": true,
+    "seconds": 10.374,
+    "economics": {
+      "attempts": 7,
+      "known_cost_attempts": 7,
+      "unknown_cost_attempts": 0,
+      "known_subtotal_usd": 0.0016039499999999998,
+      "total_model_cost_usd": 0.0016039499999999998,
+      "coverage": "complete",
+      "latency_ms": 10133
+    },
+    "models": [
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b",
+      "oci/openai.gpt-oss-120b"
+    ],
+    "errors": [],
+    "failed_checks": [],
+    "fallbacks": 0
+  }
+]

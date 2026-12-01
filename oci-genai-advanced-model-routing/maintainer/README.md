@@ -6,6 +6,8 @@ This area supports workshop authors, instructors and deployment operators. It is
 - [Authoring status and remaining work](AUTHORING.md)
 - [Resume checkpoint](SESSION_CHECKPOINT.md)
 - [Runtime execution evidence](validation/RUNTIME.md)
+- [Four-model routing pilot](validation/four-model-pilot.md)
+- [SH-204 model-pair pilot](validation/model-pair-pilot.md)
 - [Validation summary](validation/REPORT.md)
 - [Architecture](reference/architecture.md)
 - [Application contract](reference/application-contract.md)

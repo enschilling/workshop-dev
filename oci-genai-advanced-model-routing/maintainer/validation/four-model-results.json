@@ -1,0 +1,1308 @@
+{
+  "summary": {
+    "rules": {
+      "passes": 11,
+      "count": 12,
+      "total_usd": 0.0009904655555555556,
+      "usd_per_pass": 9.004232323232323e-05,
+      "median_s": 1.375,
+      "judge_usd": 0,
+      "selected": {
+        "openai/qwen3-1.7b": 3,
+        "oci/google.gemini-2.5-flash-lite": 2,
+        "oci/openai.gpt-oss-20b": 2,
+        "oci/openai.gpt-oss-120b": 5
+      }
+    },
+    "switchyard": {
+      "passes": 12,
+      "count": 12,
+      "total_usd": 0.0012674072222222223,
+      "usd_per_pass": 0.00010561726851851853,
+      "median_s": 1.9695,
+      "judge_usd": 0.00029110000000000003,
+      "selected": {
+        "openai/qwen3-1.7b": 3,
+        "oci/google.gemini-2.5-flash-lite": 3,
+        "oci/openai.gpt-oss-20b": 3,
+        "oci/openai.gpt-oss-120b": 3
+      }
+    },
+    "fixed": {
+      "passes": 11,
+      "count": 12,
+      "total_usd": 0.0013687838888888889,
+      "usd_per_pass": 0.000124434898989899,
+      "median_s": 1.0355,
+      "judge_usd": 0,
+      "selected": {
+        "oci/openai.gpt-oss-120b": 12
+      }
+    }
+  },
+  "trials": [
+    {
+      "policy": "rules",
+      "case": "stock",
+      "prompt": "Report available units as a single line using exactly '<LOCATION> <SKU>: <N> units available.' Subtract committed from on hand. Location EAST, SKU TRAIL-750, on hand 60, committed 0.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "openai/qwen3-1.7b",
+          "model_usd": 0.0,
+          "input_tokens": 60,
+          "output_tokens": 16,
+          "seconds": 2.623
+        }
+      ],
+      "passed": true,
+      "selected": "openai/qwen3-1.7b",
+      "reason": "The request asks for a one-line stock balance.",
+      "answer": "EAST TRAIL-750: 60 units available.",
+      "status": "completed",
+      "seconds": 2.627,
+      "vm_usd": 1.6053888888888887e-05,
+      "total_usd": 1.6053888888888887e-05,
+      "variant": 0,
+      "rubric": 2
+    },
+    {
+      "policy": "switchyard",
+      "case": "stock",
+      "prompt": "Report available units as a single line using exactly '<LOCATION> <SKU>: <N> units available.' Subtract committed from on hand. Location EAST, SKU TRAIL-750, on hand 60, committed 0.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "judge",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 1.7800000000000002e-05,
+          "input_tokens": 154,
+          "output_tokens": 6,
+          "seconds": 0.606
+        },
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "openai/qwen3-1.7b",
+          "model_usd": 0.0,
+          "input_tokens": 60,
+          "output_tokens": 16,
+          "seconds": 2.909
+        }
+      ],
+      "passed": true,
+      "selected": "openai/qwen3-1.7b",
+      "reason": "Switchyard classifier verdict: stock.",
+      "answer": "EAST TRAIL-750: 60 units available.",
+      "status": "completed",
+      "seconds": 3.518,
+      "vm_usd": 2.1498888888888886e-05,
+      "total_usd": 3.929888888888889e-05,
+      "variant": 0,
+      "rubric": 2
+    },
+    {
+      "policy": "fixed",
+      "case": "stock",
+      "prompt": "Report available units as a single line using exactly '<LOCATION> <SKU>: <N> units available.' Subtract committed from on hand. Location EAST, SKU TRAIL-750, on hand 60, committed 0.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 7.275e-05,
+          "input_tokens": 113,
+          "output_tokens": 93,
+          "seconds": 0.989
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Fixed planning-model comparison.",
+      "answer": "EAST TRAIL-750: 60 units available.",
+      "status": "completed",
+      "seconds": 0.995,
+      "vm_usd": 6.080555555555556e-06,
+      "total_usd": 7.883055555555557e-05,
+      "variant": 0,
+      "rubric": 2
+    },
+    {
+      "policy": "switchyard",
+      "case": "language",
+      "prompt": "Write a short supplier message in Spanish. State that shipment SH-204 will arrive on day 6. Keep the shipment ID and use digits for the day.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "judge",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 1.63e-05,
+          "input_tokens": 139,
+          "output_tokens": 6,
+          "seconds": 0.629
+        },
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 6.460000000000001e-05,
+          "input_tokens": 34,
+          "output_tokens": 153,
+          "seconds": 0.903
+        }
+      ],
+      "passed": true,
+      "selected": "oci/google.gemini-2.5-flash-lite",
+      "reason": "Switchyard classifier verdict: language.",
+      "answer": "Here are a few options for the supplier message in Spanish, all stating that shipment SH-204 will arrive on day 6:\n\n**Option 1 (Concise and direct):**\n\n> Estimado cliente, le informamos que el envío SH-204 llegará el día 6. Gracias.\n\n**Option 2 (Slightly more formal):**\n\n> A quien corresponda, le notificamos que la expedición SH-204 tiene previsto su arribo para el día 6. Saludos cordiales.\n\n**Option 3 (Very brief):**\n\n> Envío SH-204 llegará el día 6.\n\nChoose the option that best fits the tone and context of your communication.",
+      "status": "completed",
+      "seconds": 1.537,
+      "vm_usd": 9.392777777777776e-06,
+      "total_usd": 9.029277777777779e-05,
+      "variant": 0,
+      "rubric": 2
+    },
+    {
+      "policy": "fixed",
+      "case": "language",
+      "prompt": "Write a short supplier message in Spanish. State that shipment SH-204 will arrive on day 6. Keep the shipment ID and use digits for the day.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 8.685e-05,
+          "input_tokens": 99,
+          "output_tokens": 120,
+          "seconds": 1.071
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Fixed planning-model comparison.",
+      "answer": "Estimado cliente:\n\nLe informamos que el envío **SH-204** llegará el **día 6**.\n\nSaludos cordiales.",
+      "status": "completed",
+      "seconds": 1.074,
+      "vm_usd": 6.563333333333333e-06,
+      "total_usd": 9.341333333333333e-05,
+      "variant": 0,
+      "rubric": 2
+    },
+    {
+      "policy": "rules",
+      "case": "language",
+      "prompt": "Write a short supplier message in Spanish. State that shipment SH-204 will arrive on day 6. Keep the shipment ID and use digits for the day.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 3.06e-05,
+          "input_tokens": 34,
+          "output_tokens": 68,
+          "seconds": 0.786
+        }
+      ],
+      "passed": true,
+      "selected": "oci/google.gemini-2.5-flash-lite",
+      "reason": "The request asks for supplier communication in another language.",
+      "answer": "Claro, aquí tienes un mensaje:\n\n**Asunto: Llegada del envío SH-204**\n\nEstimado/a [Nombre del contacto del proveedor o \"proveedor\"],\n\nLe informamos que el envío con ID **SH-204** está programado para llegar el día **6**.\n\nGracias.",
+      "status": "completed",
+      "seconds": 0.79,
+      "vm_usd": 4.827777777777778e-06,
+      "total_usd": 3.5427777777777775e-05,
+      "variant": 0,
+      "original_check": false,
+      "rubric": 2
+    },
+    {
+      "policy": "fixed",
+      "case": "extract",
+      "prompt": "Extract a structured record. Return only JSON with keys shipment_id, sku and units. Source: {\"shipment_id\": \"SH-204\", \"sku\": \"TRAIL-750\", \"units\": 600, \"original_arrival_start_day\": 2, \"revised_arrival_start_day\": 6, \"status\": \"delayed\", \"source_version\": \"2026-11-29\", \"evidence\": \"fictional\"}",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 9.63e-05,
+          "input_tokens": 158,
+          "output_tokens": 121,
+          "seconds": 0.987
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Fixed planning-model comparison.",
+      "answer": "{\n  \"shipment_id\": \"SH-204\",\n  \"sku\": \"TRAIL-750\",\n  \"units\": 600\n}",
+      "status": "completed",
+      "seconds": 0.992,
+      "vm_usd": 6.062222222222222e-06,
+      "total_usd": 0.00010236222222222223,
+      "variant": 0,
+      "rubric": 2
+    },
+    {
+      "policy": "rules",
+      "case": "extract",
+      "prompt": "Extract a structured record. Return only JSON with keys shipment_id, sku and units. Source: {\"shipment_id\": \"SH-204\", \"sku\": \"TRAIL-750\", \"units\": 600, \"original_arrival_start_day\": 2, \"revised_arrival_start_day\": 6, \"status\": \"delayed\", \"source_version\": \"2026-11-29\", \"evidence\": \"fictional\"}",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-20b",
+          "model_usd": 4.436e-05,
+          "input_tokens": 158,
+          "output_tokens": 111,
+          "seconds": 0.547
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-20b",
+      "reason": "The request asks for a structured shipment record.",
+      "answer": "{\"shipment_id\":\"SH-204\",\"sku\":\"TRAIL-750\",\"units\":600}",
+      "status": "completed",
+      "seconds": 0.553,
+      "vm_usd": 3.379444444444444e-06,
+      "total_usd": 4.773944444444445e-05,
+      "variant": 0,
+      "rubric": 2
+    },
+    {
+      "policy": "switchyard",
+      "case": "extract",
+      "prompt": "Extract a structured record. Return only JSON with keys shipment_id, sku and units. Source: {\"shipment_id\": \"SH-204\", \"sku\": \"TRAIL-750\", \"units\": 600, \"original_arrival_start_day\": 2, \"revised_arrival_start_day\": 6, \"status\": \"delayed\", \"source_version\": \"2026-11-29\", \"evidence\": \"fictional\"}",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "judge",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 2.3700000000000003e-05,
+          "input_tokens": 213,
+          "output_tokens": 6,
+          "seconds": 0.98
+        },
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-20b",
+          "model_usd": 5.606e-05,
+          "input_tokens": 158,
+          "output_tokens": 150,
+          "seconds": 0.574
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-20b",
+      "reason": "Switchyard classifier verdict: extract.",
+      "answer": "{\"shipment_id\":\"SH-204\",\"sku\":\"TRAIL-750\",\"units\":600}",
+      "status": "completed",
+      "seconds": 1.557,
+      "vm_usd": 9.515e-06,
+      "total_usd": 8.927500000000002e-05,
+      "variant": 0,
+      "rubric": 2
+    },
+    {
+      "policy": "rules",
+      "case": "plan",
+      "prompt": "Choose the lowest-cost feasible transfer to East for 60 units arriving by day 2 under a freight cap of $100. All donors have sufficient uncommitted stock. Return only JSON with source, units and freight_usd. Alternatives: [{\"option_id\": \"DC-EAST-60\", \"source\": \"DC\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"60\"}, {\"option_id\": \"WEST-EAST-60\", \"source\": \"WEST\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"90\"}, {\"option_id\": \"SUPPLIER-EAST-60\", \"source\": \"SUPPLIER\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"140\"}]",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 0.00013515,
+          "input_tokens": 261,
+          "output_tokens": 160,
+          "seconds": 2.034
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "The request weighs transfer options against constraints.",
+      "answer": "{\n  \"source\": \"DC\",\n  \"units\": 60,\n  \"freight_usd\": 60\n}",
+      "status": "completed",
+      "seconds": 2.038,
+      "vm_usd": 1.2454444444444443e-05,
+      "total_usd": 0.00014760444444444445,
+      "variant": 0,
+      "rubric": 2
+    },
+    {
+      "policy": "switchyard",
+      "case": "plan",
+      "prompt": "Choose the lowest-cost feasible transfer to East for 60 units arriving by day 2 under a freight cap of $100. All donors have sufficient uncommitted stock. Return only JSON with source, units and freight_usd. Alternatives: [{\"option_id\": \"DC-EAST-60\", \"source\": \"DC\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"60\"}, {\"option_id\": \"WEST-EAST-60\", \"source\": \"WEST\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"90\"}, {\"option_id\": \"SUPPLIER-EAST-60\", \"source\": \"SUPPLIER\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"140\"}]",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "judge",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 3.6200000000000006e-05,
+          "input_tokens": 318,
+          "output_tokens": 11,
+          "seconds": 0.598
+        },
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 0.00016094999999999998,
+          "input_tokens": 261,
+          "output_tokens": 203,
+          "seconds": 1.758
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Switchyard classifier verdict: plan.",
+      "answer": "{\n  \"source\": \"DC\",\n  \"units\": 60,\n  \"freight_usd\": 60\n}",
+      "status": "completed",
+      "seconds": 2.362,
+      "vm_usd": 1.4434444444444444e-05,
+      "total_usd": 0.00021158444444444445,
+      "variant": 0,
+      "rubric": 2
+    },
+    {
+      "policy": "fixed",
+      "case": "plan",
+      "prompt": "Choose the lowest-cost feasible transfer to East for 60 units arriving by day 2 under a freight cap of $100. All donors have sufficient uncommitted stock. Return only JSON with source, units and freight_usd. Alternatives: [{\"option_id\": \"DC-EAST-60\", \"source\": \"DC\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"60\"}, {\"option_id\": \"WEST-EAST-60\", \"source\": \"WEST\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"90\"}, {\"option_id\": \"SUPPLIER-EAST-60\", \"source\": \"SUPPLIER\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"140\"}]",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 0.00019575,
+          "input_tokens": 261,
+          "output_tokens": 261,
+          "seconds": 2.487
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Fixed planning-model comparison.",
+      "answer": "{\n  \"source\": \"DC\",\n  \"units\": 60,\n  \"freight_usd\": 60\n}",
+      "status": "completed",
+      "seconds": 2.491,
+      "vm_usd": 1.5222777777777776e-05,
+      "total_usd": 0.00021097277777777776,
+      "variant": 0,
+      "rubric": 2
+    },
+    {
+      "policy": "switchyard",
+      "case": "stock",
+      "prompt": "Report available units as a single line using exactly '<LOCATION> <SKU>: <N> units available.' Subtract committed from on hand. Location WEST, SKU TRAIL-750, on hand 180, committed 0.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "judge",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 1.99e-05,
+          "input_tokens": 155,
+          "output_tokens": 11,
+          "seconds": 0.827
+        },
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "openai/qwen3-1.7b",
+          "model_usd": 0.0,
+          "input_tokens": 61,
+          "output_tokens": 16,
+          "seconds": 3.724
+        }
+      ],
+      "passed": true,
+      "selected": "openai/qwen3-1.7b",
+      "reason": "Switchyard classifier verdict: stock.",
+      "answer": "WEST TRAIL-750: 180 units available.",
+      "status": "completed",
+      "seconds": 4.554,
+      "vm_usd": 2.783e-05,
+      "total_usd": 4.773e-05,
+      "variant": 1,
+      "rubric": 2
+    },
+    {
+      "policy": "fixed",
+      "case": "stock",
+      "prompt": "Report available units as a single line using exactly '<LOCATION> <SKU>: <N> units available.' Subtract committed from on hand. Location WEST, SKU TRAIL-750, on hand 180, committed 0.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 8.295e-05,
+          "input_tokens": 113,
+          "output_tokens": 110,
+          "seconds": 0.942
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Fixed planning-model comparison.",
+      "answer": "WEST TRAIL-750: 180 units available.",
+      "status": "completed",
+      "seconds": 0.945,
+      "vm_usd": 5.775e-06,
+      "total_usd": 8.8725e-05,
+      "variant": 1,
+      "rubric": 2
+    },
+    {
+      "policy": "rules",
+      "case": "stock",
+      "prompt": "Report available units as a single line using exactly '<LOCATION> <SKU>: <N> units available.' Subtract committed from on hand. Location WEST, SKU TRAIL-750, on hand 180, committed 0.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "openai/qwen3-1.7b",
+          "model_usd": 0.0,
+          "input_tokens": 61,
+          "output_tokens": 16,
+          "seconds": 2.601
+        }
+      ],
+      "passed": true,
+      "selected": "openai/qwen3-1.7b",
+      "reason": "The request asks for a one-line stock balance.",
+      "answer": "WEST TRAIL-750: 180 units available.",
+      "status": "completed",
+      "seconds": 2.605,
+      "vm_usd": 1.591944444444444e-05,
+      "total_usd": 1.591944444444444e-05,
+      "variant": 1,
+      "rubric": 2
+    },
+    {
+      "policy": "fixed",
+      "case": "language",
+      "prompt": "Translate this arrival update into Spanish for our supplier. State that shipment SH-204 will arrive on day 6. Keep the shipment ID and use digits for the day.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 8.475e-05,
+          "input_tokens": 101,
+          "output_tokens": 116,
+          "seconds": 0.924
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Fixed planning-model comparison.",
+      "answer": "Actualización de llegada: el envío **SH-204** llegará el día **6**.",
+      "status": "completed",
+      "seconds": 0.927,
+      "vm_usd": 5.665e-06,
+      "total_usd": 9.0415e-05,
+      "variant": 1,
+      "original_check": false,
+      "rubric": 2
+    },
+    {
+      "policy": "rules",
+      "case": "language",
+      "prompt": "Translate this arrival update into Spanish for our supplier. State that shipment SH-204 will arrive on day 6. Keep the shipment ID and use digits for the day.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 0.00011559999999999999,
+          "input_tokens": 36,
+          "output_tokens": 280,
+          "seconds": 1.216
+        }
+      ],
+      "passed": true,
+      "selected": "oci/google.gemini-2.5-flash-lite",
+      "reason": "The request asks for supplier communication in another language.",
+      "answer": "Here are a few options, choose the one that best fits your typical communication style with your supplier:\n\n**Option 1 (Direct and Concise):**\n\n> Actualización de llegada: El envío SH-204 llegará el día 6.\n\n**Option 2 (Slightly more formal):**\n\n> Estimado proveedor,\n>\n> Le informamos que el envío SH-204 llegará el día 6.\n>\n> Atentamente,\n> [Your Company Name]\n\n**Option 3 (Adding a bit more context if needed):**\n\n> Estimado proveedor,\n>\n> Le proporcionamos una actualización sobre la llegada de su envío. El envío SH-204 está programado para llegar el día 6.\n>\n> Saludos cordiales,\n> [Your Company Name]\n\n**Key elements used:**\n\n*   **\"Actualización de llegada\"** or **\"Le informamos que\"** / **\"Le proporcionamos una actualización sobre\"**: Different ways to introduce the update.\n*   **\"el envío SH-204\"**: Clearly states the shipment ID.\n*   **\"llegará\"**: The future tense of \"llegar\" (to arrive).\n*   **\"el día 6\"**: States the day using digits.",
+      "status": "completed",
+      "seconds": 1.223,
+      "vm_usd": 7.473888888888888e-06,
+      "total_usd": 0.0001230738888888889,
+      "variant": 1,
+      "rubric": 2
+    },
+    {
+      "policy": "switchyard",
+      "case": "language",
+      "prompt": "Translate this arrival update into Spanish for our supplier. State that shipment SH-204 will arrive on day 6. Keep the shipment ID and use digits for the day.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "judge",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 1.85e-05,
+          "input_tokens": 141,
+          "output_tokens": 11,
+          "seconds": 0.586
+        },
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 8.6e-05,
+          "input_tokens": 36,
+          "output_tokens": 206,
+          "seconds": 0.993
+        }
+      ],
+      "passed": true,
+      "selected": "oci/google.gemini-2.5-flash-lite",
+      "reason": "Switchyard classifier verdict: language.",
+      "answer": "Here are a few options, choose the one that best fits your relationship with the supplier:\n\n**Option 1 (Standard & Direct):**\n\n> Actualización de llegada: El envío SH-204 llegará el día 6.\n\n**Option 2 (Slightly more formal):**\n\n> Estimado proveedor,\n>\n> Le informamos que el envío SH-204 tiene prevista su llegada para el día 6.\n\n**Option 3 (More concise):**\n\n> Envío SH-204 llegará el día 6.\n\n**Key elements used:**\n\n*   **\"Actualización de llegada\"** or **\"Le informamos que\"**: To indicate it's an update.\n*   **\"El envío SH-204\"**: Clearly states the shipment ID.\n*   **\"llegará\"**: The verb for \"will arrive\".\n*   **\"el día 6\"**: States the day using digits.",
+      "status": "completed",
+      "seconds": 1.583,
+      "vm_usd": 9.673888888888888e-06,
+      "total_usd": 0.00011417388888888889,
+      "variant": 1,
+      "rubric": 2
+    },
+    {
+      "policy": "rules",
+      "case": "extract",
+      "prompt": "Extract a structured record. Return only JSON with keys shipment_id, sku and revised_arrival_start_day. Source: {\"shipment_id\": \"SH-204\", \"sku\": \"TRAIL-750\", \"units\": 600, \"original_arrival_start_day\": 2, \"revised_arrival_start_day\": 6, \"status\": \"delayed\", \"source_version\": \"2026-11-29\", \"evidence\": \"fictional\"}",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-20b",
+          "model_usd": 4.2539999999999996e-05,
+          "input_tokens": 162,
+          "output_tokens": 104,
+          "seconds": 0.448
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-20b",
+      "reason": "The request asks for a structured shipment record.",
+      "answer": "{\"shipment_id\":\"SH-204\",\"sku\":\"TRAIL-750\",\"revised_arrival_start_day\":6}",
+      "status": "completed",
+      "seconds": 0.452,
+      "vm_usd": 2.762222222222222e-06,
+      "total_usd": 4.530222222222222e-05,
+      "variant": 1,
+      "rubric": 2
+    },
+    {
+      "policy": "switchyard",
+      "case": "extract",
+      "prompt": "Extract a structured record. Return only JSON with keys shipment_id, sku and revised_arrival_start_day. Source: {\"shipment_id\": \"SH-204\", \"sku\": \"TRAIL-750\", \"units\": 600, \"original_arrival_start_day\": 2, \"revised_arrival_start_day\": 6, \"status\": \"delayed\", \"source_version\": \"2026-11-29\", \"evidence\": \"fictional\"}",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "judge",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 2.6300000000000006e-05,
+          "input_tokens": 219,
+          "output_tokens": 11,
+          "seconds": 0.595
+        },
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-20b",
+          "model_usd": 5.814e-05,
+          "input_tokens": 162,
+          "output_tokens": 156,
+          "seconds": 0.581
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-20b",
+      "reason": "Switchyard classifier verdict: extract.",
+      "answer": "{\"shipment_id\":\"SH-204\",\"sku\":\"TRAIL-750\",\"revised_arrival_start_day\":6}",
+      "status": "completed",
+      "seconds": 1.18,
+      "vm_usd": 7.21111111111111e-06,
+      "total_usd": 9.165111111111112e-05,
+      "variant": 1,
+      "rubric": 2
+    },
+    {
+      "policy": "fixed",
+      "case": "extract",
+      "prompt": "Extract a structured record. Return only JSON with keys shipment_id, sku and revised_arrival_start_day. Source: {\"shipment_id\": \"SH-204\", \"sku\": \"TRAIL-750\", \"units\": 600, \"original_arrival_start_day\": 2, \"revised_arrival_start_day\": 6, \"status\": \"delayed\", \"source_version\": \"2026-11-29\", \"evidence\": \"fictional\"}",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 9.93e-05,
+          "input_tokens": 162,
+          "output_tokens": 125,
+          "seconds": 0.994
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Fixed planning-model comparison.",
+      "answer": "{\n  \"shipment_id\": \"SH-204\",\n  \"sku\": \"TRAIL-750\",\n  \"revised_arrival_start_day\": 6\n}",
+      "status": "completed",
+      "seconds": 0.997,
+      "vm_usd": 6.0927777777777775e-06,
+      "total_usd": 0.00010539277777777778,
+      "variant": 1,
+      "rubric": 2
+    },
+    {
+      "policy": "switchyard",
+      "case": "plan",
+      "prompt": "Choose the lowest-cost feasible transfer to East for 60 units arriving by day 2 under a freight cap of $75. All donors have sufficient uncommitted stock. Return only JSON with source, units and freight_usd. Alternatives: [{\"option_id\": \"DC-EAST-60\", \"source\": \"DC\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"60\"}, {\"option_id\": \"WEST-EAST-60\", \"source\": \"WEST\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"90\"}, {\"option_id\": \"SUPPLIER-EAST-60\", \"source\": \"SUPPLIER\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"140\"}]",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "judge",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 3.41e-05,
+          "input_tokens": 317,
+          "output_tokens": 6,
+          "seconds": 0.683
+        },
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 0.00014654999999999998,
+          "input_tokens": 261,
+          "output_tokens": 179,
+          "seconds": 1.601
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Switchyard classifier verdict: plan.",
+      "answer": "{\n  \"source\": \"DC\",\n  \"units\": 60,\n  \"freight_usd\": 60\n}",
+      "status": "completed",
+      "seconds": 2.287,
+      "vm_usd": 1.397611111111111e-05,
+      "total_usd": 0.00019462611111111108,
+      "variant": 1,
+      "rubric": 2
+    },
+    {
+      "policy": "fixed",
+      "case": "plan",
+      "prompt": "Choose the lowest-cost feasible transfer to East for 60 units arriving by day 2 under a freight cap of $75. All donors have sufficient uncommitted stock. Return only JSON with source, units and freight_usd. Alternatives: [{\"option_id\": \"DC-EAST-60\", \"source\": \"DC\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"60\"}, {\"option_id\": \"WEST-EAST-60\", \"source\": \"WEST\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"90\"}, {\"option_id\": \"SUPPLIER-EAST-60\", \"source\": \"SUPPLIER\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"140\"}]",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 0.00012315,
+          "input_tokens": 261,
+          "output_tokens": 140,
+          "seconds": 1.235
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Fixed planning-model comparison.",
+      "answer": "{\n  \"source\": \"DC\",\n  \"units\": \"60\",\n  \"freight_usd\": \"60\"\n}",
+      "status": "completed",
+      "seconds": 1.239,
+      "vm_usd": 7.571666666666667e-06,
+      "total_usd": 0.00013072166666666668,
+      "variant": 1,
+      "original_check": false,
+      "rubric": 2
+    },
+    {
+      "policy": "rules",
+      "case": "plan",
+      "prompt": "Choose the lowest-cost feasible transfer to East for 60 units arriving by day 2 under a freight cap of $75. All donors have sufficient uncommitted stock. Return only JSON with source, units and freight_usd. Alternatives: [{\"option_id\": \"DC-EAST-60\", \"source\": \"DC\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"60\"}, {\"option_id\": \"WEST-EAST-60\", \"source\": \"WEST\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"90\"}, {\"option_id\": \"SUPPLIER-EAST-60\", \"source\": \"SUPPLIER\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"140\"}]",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 0.00014115000000000002,
+          "input_tokens": 261,
+          "output_tokens": 170,
+          "seconds": 1.473
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "The request weighs transfer options against constraints.",
+      "answer": "{\n  \"source\": \"DC\",\n  \"units\": 60,\n  \"freight_usd\": 60\n}",
+      "status": "completed",
+      "seconds": 1.476,
+      "vm_usd": 9.02e-06,
+      "total_usd": 0.00015017,
+      "variant": 1,
+      "rubric": 2
+    },
+    {
+      "policy": "fixed",
+      "case": "stock",
+      "prompt": "Report available units as a single line using exactly '<LOCATION> <SKU>: <N> units available.' Subtract committed from on hand. Location DC, SKU TRAIL-750, on hand 200, committed 0.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 7.934999999999999e-05,
+          "input_tokens": 113,
+          "output_tokens": 104,
+          "seconds": 0.904
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Fixed planning-model comparison.",
+      "answer": "DC TRAIL-750: 200 units available.",
+      "status": "completed",
+      "rubric": 2,
+      "seconds": 0.908,
+      "vm_usd": 5.548888888888889e-06,
+      "total_usd": 8.489888888888889e-05,
+      "variant": 2
+    },
+    {
+      "policy": "rules",
+      "case": "stock",
+      "prompt": "Report available units as a single line using exactly '<LOCATION> <SKU>: <N> units available.' Subtract committed from on hand. Location DC, SKU TRAIL-750, on hand 200, committed 0.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "openai/qwen3-1.7b",
+          "model_usd": 0.0,
+          "input_tokens": 61,
+          "output_tokens": 16,
+          "seconds": 4.444
+        }
+      ],
+      "passed": true,
+      "selected": "openai/qwen3-1.7b",
+      "reason": "The request asks for a one-line stock balance.",
+      "answer": "DC TRAIL-750: 200 units available.",
+      "status": "completed",
+      "rubric": 2,
+      "seconds": 4.447,
+      "vm_usd": 2.7176111111111108e-05,
+      "total_usd": 2.7176111111111108e-05,
+      "variant": 2
+    },
+    {
+      "policy": "switchyard",
+      "case": "stock",
+      "prompt": "Report available units as a single line using exactly '<LOCATION> <SKU>: <N> units available.' Subtract committed from on hand. Location DC, SKU TRAIL-750, on hand 200, committed 0.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "judge",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 1.7899999999999998e-05,
+          "input_tokens": 155,
+          "output_tokens": 6,
+          "seconds": 0.931
+        },
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "openai/qwen3-1.7b",
+          "model_usd": 0.0,
+          "input_tokens": 61,
+          "output_tokens": 16,
+          "seconds": 2.616
+        }
+      ],
+      "passed": true,
+      "selected": "openai/qwen3-1.7b",
+      "reason": "Switchyard classifier verdict: stock.",
+      "answer": "DC TRAIL-750: 200 units available.",
+      "status": "completed",
+      "rubric": 2,
+      "seconds": 3.553,
+      "vm_usd": 2.171277777777778e-05,
+      "total_usd": 3.961277777777778e-05,
+      "variant": 2
+    },
+    {
+      "policy": "rules",
+      "case": "language",
+      "prompt": "Redacta un aviso breve en castellano para el proveedor: el envío SH-204 llegará el día 6. Conserva el identificador y usa dígitos.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 6.39e-05,
+          "input_tokens": 102,
+          "output_tokens": 81,
+          "seconds": 0.701
+        }
+      ],
+      "passed": false,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "The rules default to the planning model for an unrecognized request.",
+      "answer": "Aviso: el envío **SH‑204** llegará el día **6**.",
+      "status": "completed",
+      "rubric": 2,
+      "seconds": 0.706,
+      "vm_usd": 4.3144444444444445e-06,
+      "total_usd": 6.821444444444444e-05,
+      "variant": 2
+    },
+    {
+      "policy": "switchyard",
+      "case": "language",
+      "prompt": "Redacta un aviso breve en castellano para el proveedor: el envío SH-204 llegará el día 6. Conserva el identificador y usa dígitos.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "judge",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 1.84e-05,
+          "input_tokens": 140,
+          "output_tokens": 11,
+          "seconds": 0.698
+        },
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 1.55e-05,
+          "input_tokens": 35,
+          "output_tokens": 30,
+          "seconds": 0.509
+        }
+      ],
+      "passed": true,
+      "selected": "oci/google.gemini-2.5-flash-lite",
+      "reason": "Switchyard classifier verdict: language.",
+      "answer": "Aquí tienes el aviso breve en castellano para el proveedor:\n\n**Aviso:** El envío SH-204 llegará el día 6.",
+      "status": "completed",
+      "rubric": 2,
+      "seconds": 1.211,
+      "vm_usd": 7.400555555555555e-06,
+      "total_usd": 4.130055555555555e-05,
+      "variant": 2
+    },
+    {
+      "policy": "fixed",
+      "case": "language",
+      "prompt": "Redacta un aviso breve en castellano para el proveedor: el envío SH-204 llegará el día 6. Conserva el identificador y usa dígitos.",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 9.93e-05,
+          "input_tokens": 102,
+          "output_tokens": 140,
+          "seconds": 1.072
+        }
+      ],
+      "passed": false,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Fixed planning-model comparison.",
+      "answer": "**Aviso:** el envío **SH‑204** llegará el día **6**.",
+      "status": "completed",
+      "rubric": 2,
+      "seconds": 1.076,
+      "vm_usd": 6.575555555555555e-06,
+      "total_usd": 0.00010587555555555555,
+      "variant": 2
+    },
+    {
+      "policy": "switchyard",
+      "case": "extract",
+      "prompt": "Convert the dispatch note into a machine-readable object with exactly these fields: shipment_id, sku, original_arrival_start_day. Use double quotes and preserve the source value types. Dispatch note: {\"shipment_id\": \"SH-204\", \"sku\": \"TRAIL-750\", \"units\": 600, \"original_arrival_start_day\": 2, \"revised_arrival_start_day\": 6, \"status\": \"delayed\", \"source_version\": \"2026-11-29\", \"evidence\": \"fictional\"}",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "judge",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 2.7899999999999997e-05,
+          "input_tokens": 235,
+          "output_tokens": 11,
+          "seconds": 0.743
+        },
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-20b",
+          "model_usd": 7.119e-05,
+          "input_tokens": 177,
+          "output_tokens": 196,
+          "seconds": 0.985
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-20b",
+      "reason": "Switchyard classifier verdict: extract.",
+      "answer": "{\"shipment_id\":\"SH-204\",\"sku\":\"TRAIL-750\",\"original_arrival_start_day\":2}",
+      "status": "completed",
+      "rubric": 2,
+      "seconds": 1.731,
+      "vm_usd": 1.0578333333333333e-05,
+      "total_usd": 0.00010966833333333334,
+      "variant": 2
+    },
+    {
+      "policy": "fixed",
+      "case": "extract",
+      "prompt": "Convert the dispatch note into a machine-readable object with exactly these fields: shipment_id, sku, original_arrival_start_day. Use double quotes and preserve the source value types. Dispatch note: {\"shipment_id\": \"SH-204\", \"sku\": \"TRAIL-750\", \"units\": 600, \"original_arrival_start_day\": 2, \"revised_arrival_start_day\": 6, \"status\": \"delayed\", \"source_version\": \"2026-11-29\", \"evidence\": \"fictional\"}",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 0.00013815,
+          "input_tokens": 177,
+          "output_tokens": 186,
+          "seconds": 1.728
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Fixed planning-model comparison.",
+      "answer": "{\n  \"shipment_id\": \"SH-204\",\n  \"sku\": \"TRAIL-750\",\n  \"original_arrival_start_day\": 2\n}",
+      "status": "completed",
+      "rubric": 2,
+      "seconds": 1.732,
+      "vm_usd": 1.0584444444444444e-05,
+      "total_usd": 0.00014873444444444444,
+      "variant": 2
+    },
+    {
+      "policy": "rules",
+      "case": "extract",
+      "prompt": "Convert the dispatch note into a machine-readable object with exactly these fields: shipment_id, sku, original_arrival_start_day. Use double quotes and preserve the source value types. Dispatch note: {\"shipment_id\": \"SH-204\", \"sku\": \"TRAIL-750\", \"units\": 600, \"original_arrival_start_day\": 2, \"revised_arrival_start_day\": 6, \"status\": \"delayed\", \"source_version\": \"2026-11-29\", \"evidence\": \"fictional\"}",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 0.00016995,
+          "input_tokens": 177,
+          "output_tokens": 239,
+          "seconds": 2.034
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "The rules default to the planning model for an unrecognized request.",
+      "answer": "{\n  \"shipment_id\": \"SH-204\",\n  \"sku\": \"TRAIL-750\",\n  \"original_arrival_start_day\": 2\n}",
+      "status": "completed",
+      "rubric": 2,
+      "seconds": 2.037,
+      "vm_usd": 1.244833333333333e-05,
+      "total_usd": 0.00018239833333333333,
+      "variant": 2
+    },
+    {
+      "policy": "fixed",
+      "case": "plan",
+      "prompt": "Which donor should cover the 60-unit gap at East by day 2? Choose the least expensive transfer under $65. Every donor can spare the stock. Give only an object with source, units and freight_usd. Quotes: [{\"option_id\": \"DC-EAST-60\", \"source\": \"DC\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"60\"}, {\"option_id\": \"WEST-EAST-60\", \"source\": \"WEST\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"90\"}, {\"option_id\": \"SUPPLIER-EAST-60\", \"source\": \"SUPPLIER\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"140\"}]",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 0.0001212,
+          "input_tokens": 260,
+          "output_tokens": 137,
+          "seconds": 1.181
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Fixed planning-model comparison.",
+      "answer": "{\n  \"source\": \"DC\",\n  \"units\": \"60\",\n  \"freight_usd\": \"60\"\n}",
+      "status": "completed",
+      "rubric": 2,
+      "seconds": 1.185,
+      "vm_usd": 7.241666666666666e-06,
+      "total_usd": 0.00012844166666666667,
+      "variant": 2
+    },
+    {
+      "policy": "rules",
+      "case": "plan",
+      "prompt": "Which donor should cover the 60-unit gap at East by day 2? Choose the least expensive transfer under $65. Every donor can spare the stock. Give only an object with source, units and freight_usd. Quotes: [{\"option_id\": \"DC-EAST-60\", \"source\": \"DC\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"60\"}, {\"option_id\": \"WEST-EAST-60\", \"source\": \"WEST\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"90\"}, {\"option_id\": \"SUPPLIER-EAST-60\", \"source\": \"SUPPLIER\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"140\"}]",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 0.0001236,
+          "input_tokens": 260,
+          "output_tokens": 141,
+          "seconds": 1.267
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "The rules default to the planning model for an unrecognized request.",
+      "answer": "{\n  \"source\": \"DC\",\n  \"units\": \"60\",\n  \"freight_usd\": \"60\"\n}",
+      "status": "completed",
+      "rubric": 2,
+      "seconds": 1.274,
+      "vm_usd": 7.785555555555555e-06,
+      "total_usd": 0.00013138555555555556,
+      "variant": 2
+    },
+    {
+      "policy": "switchyard",
+      "case": "plan",
+      "prompt": "Which donor should cover the 60-unit gap at East by day 2? Choose the least expensive transfer under $65. Every donor can spare the stock. Give only an object with source, units and freight_usd. Quotes: [{\"option_id\": \"DC-EAST-60\", \"source\": \"DC\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"60\"}, {\"option_id\": \"WEST-EAST-60\", \"source\": \"WEST\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"90\"}, {\"option_id\": \"SUPPLIER-EAST-60\", \"source\": \"SUPPLIER\", \"destination\": \"EAST\", \"units\": \"60\", \"arrival_start_day\": \"2\", \"freight_usd\": \"140\"}]",
+      "candidates": [
+        "openai/qwen3-1.7b",
+        "oci/google.gemini-2.5-flash-lite",
+        "oci/openai.gpt-oss-20b",
+        "oci/openai.gpt-oss-120b"
+      ],
+      "calls": [
+        {
+          "kind": "judge",
+          "status": "completed",
+          "model": "oci/google.gemini-2.5-flash-lite",
+          "model_usd": 3.41e-05,
+          "input_tokens": 317,
+          "output_tokens": 6,
+          "seconds": 0.594
+        },
+        {
+          "kind": "portfolio",
+          "status": "completed",
+          "model": "oci/openai.gpt-oss-120b",
+          "model_usd": 0.0001506,
+          "input_tokens": 260,
+          "output_tokens": 186,
+          "seconds": 1.61
+        }
+      ],
+      "passed": true,
+      "selected": "oci/openai.gpt-oss-120b",
+      "reason": "Switchyard classifier verdict: plan.",
+      "answer": "{\n  \"source\": \"DC\",\n  \"units\": \"60\",\n  \"freight_usd\": \"60\"\n}",
+      "status": "completed",
+      "rubric": 2,
+      "seconds": 2.208,
+      "vm_usd": 1.3493333333333333e-05,
+      "total_usd": 0.0001981933333333333,
+      "variant": 2
+    }
+  ]
+}

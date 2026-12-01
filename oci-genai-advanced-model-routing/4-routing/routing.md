@@ -102,6 +102,22 @@ Watch the selected model on every call. Hold the case, tools and data constant w
 
 1. To try a single route, select **Qwen3-1.7B only** or **GPT-OSS-20B only** and run another update. Record the two route totals in the optional inventory section of **Learner Worksheet**, then close the panel. Lab 5 uses the guided scenarios only.
 
+## Optional four-model routing experiment
+
+If your control room shows **Four-model routing** in the header, open it. All four answer models are eligible on every request.
+
+1. Choose **Spanish supplier message**, **Variant A**, and **LiteLLM · explicit rules**. Run the request. Observe the selected model, elapsed time and total cost.
+1. Keep the input and select **Switchyard · four-way classifier**. Run it again. The flight path shows the classifier call and the answering call separately. Flash-Lite can perform both jobs.
+1. Switch to **Variant C · alternate wording** and run both policies again. Compare which model served the request and inspect the answer. The LiteLLM policy applies workshop-authored text rules. Switchyard validates a model-generated target against four configured groups. An unfamiliar phrase can send the two policies to different models.
+1. To reproduce the recording below, select **Structured shipment record** and **Variant C · alternate wording**. Run **LiteLLM · explicit rules**, then change only the policy to **Switchyard · four-way classifier** and run it again. Both requests ask for the same three shipment fields.
+
+    ![The same SH-204 request goes directly to GPT-OSS-120B under LiteLLM rules. Switchyard calls Gemini Flash-Lite to classify the request, then GPT-OSS-20B to answer. The final frame compares classifier, answer and VM costs.](images/variant-c-shipment-routing.gif)
+
+    In the recording, the classifier added $0.00002790 in model usage, or about $0.00003289 including its share of VM time. The smaller answer model brought the full Switchyard request to $0.00010817, compared with $0.00014644 for the direct 120B call. Both recorded answers passed. If a live run fails, open **Request and answer**. The shipment-record check parses the entire answer as JSON. Markdown code fences cause a failure even when the three fields inside are correct. The final cost breakdown pauses for 14 seconds.
+
+1. Try a stock update, shipment record or transfer plan. For a cost and quality control, choose **Fixed · GPT-OSS-120B** on the same input. Total cost includes model usage and allocated VM time. Spanish checks cover shipment facts. Review the language yourself.
+1. Select **Routing control room** to resume the guided exercise. Portfolio history is separate from Lab 5.
+
 ## Completion checkpoint and recap
 
 Keep the normal bridge triplet, the quality review and the observed Switchyard recovery decision in **Learner Worksheet**. Explain gateway controls separately from model-selection behavior. Continue to Lab 5.

@@ -34,7 +34,7 @@ Inspect your prepared app stack and make a real OCI model call. Verify inference
 
 ## Task 2: Verify the running deployment
 
-1. Use the app and gateway health results from Lab 1. If you reconnected, set the two paths again and repeat the Compose status check. Your environment is already running.
+1. Use the app and gateway health results from Lab 1. If you reconnected, set the two paths again and repeat the two local health checks. Your environment is already running.
 
 1. Open the app and sign in. The overview has six cards. Open **Live trace** or **Cost by model call** for detail, then choose **Close** or press Escape to return. Signing in reopens the latest available model run. The scenario and routing controls configure your next request.
 

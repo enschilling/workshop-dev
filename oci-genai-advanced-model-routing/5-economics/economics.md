@@ -33,7 +33,7 @@ Compare complete tasks and preserve their quality outcomes. Keep model inference
 
 ## Task 2: Read the matched comparison
 
-1. Select **Delayed shipment · SH-204**, then open the **Policy economics** card. The cards aggregate guided runs for the selected case’s latest recorded configuration and data. Lab 4 threshold experiments, optional Qwen/20B inventory summaries, and custom questions are excluded. Record inventory-summary totals in their own worksheet section because they include active VM compute.
+1. Select **Delayed shipment · SH-204**, then open the **Policy economics** card. The cards aggregate guided runs for the selected case’s latest recorded configuration and data. Lab 4 threshold experiments, optional Qwen/20B inventory summaries, four-model portfolio runs, and custom questions are excluded. Record inventory-summary totals in their own worksheet section because they include active VM compute.
 
 1. Read the three **Monthly outlook** cards. Each shows the measured total for its sample, projected monthly model spend and the difference from the fixed baseline when the samples are comparable. The bars use the same monthly scale. The illustrations in this lab use the recorded recovery case. Use your normal SH-204 results for the worksheet.
 

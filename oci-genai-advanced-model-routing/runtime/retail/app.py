@@ -17,7 +17,7 @@ GUIDED_CASES = {'routine', 'spanish', 'bridge', 'bridge-recovery'}
 
 def password_hash(password,salt):return hashlib.pbkdf2_hmac('sha256',password.encode(),bytes.fromhex(salt),200000).hex()
 
-def create_app(settings=None):
+def create_app(settings=None, session_cookie='retail_session'):
     settings=settings or Settings.env();store=Store(settings.database);tools=Tools(settings.data_dir,settings.retrieval)
     users=json.loads(settings.auth_file.read_text());runner=Runner(settings,store,tools);tasks=set();failures=defaultdict(list)
     @asynccontextmanager
@@ -38,11 +38,15 @@ def create_app(settings=None):
         response.headers['Content-Security-Policy']="default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
         return response
     def identity(req):
-        p=store.participant(req.cookies.get('retail_session',''))
+        p=store.participant(req.cookies.get(session_cookie,''))
         if not p:raise HTTPException(401,'Sign in required')
         return p
     summary_config = inventory_summary.configuration(settings)
     inventory_summary.install(app, identity, store, tools, summary_config, tasks)
+    portfolio_enabled = bool(summary_config and (os.getenv("RETAIL_FOUR_MODEL") == "1" or summary_config.get("four_model_portfolio") is True))
+    if portfolio_enabled:
+        from .portfolio import install as install_portfolio
+        install_portfolio(app, identity, tools, summary_config, store, tasks)
     def owned(req,rid):
         p=identity(req);r=store.get(rid,p)
         if not r:raise HTTPException(404,'Run not found')
@@ -68,15 +72,15 @@ def create_app(settings=None):
         user=next((u for u in users if u['participant']==name),None)
         valid=user and hmac.compare_digest(user['password_hash'],password_hash(password,user['salt']))
         if not valid:bucket.append(now);raise HTTPException(401,'Invalid participant/password')
-        response=JSONResponse({'participant':name});response.set_cookie('retail_session',store.session(name),httponly=True,secure=settings.session_secure,samesite='strict',max_age=28800)
+        response=JSONResponse({'participant':name});response.set_cookie(session_cookie,store.session(name),httponly=True,secure=settings.session_secure,samesite='strict',max_age=28800)
         return response
     @app.post('/api/logout')
     def logout(req:Request):
-        store.logout(req.cookies.get('retail_session',''));r=JSONResponse({'status':'signed out'});r.delete_cookie('retail_session');return r
+        store.logout(req.cookies.get(session_cookie,''));r=JSONResponse({'status':'signed out'});r.delete_cookie(session_cookie);return r
     @app.get('/api/environment')
     def environment(req:Request):
         p=identity(req)
-        return {'participant':p,'inventory_summary':bool(summary_config),'mode':settings.mode,'evidence_origin':'synthetic' if settings.mode=='test' else 'live',
+        return {'participant':p,'four_model_portfolio':portfolio_enabled,'inventory_summary':bool(summary_config),'mode':settings.mode,'evidence_origin':'synthetic' if settings.mode=='test' else 'live',
             'retrieval_backend':settings.retrieval,'identity_type':os.getenv('RETAIL_IDENTITY','unverified-local'),
              'source_revision':os.getenv('RETAIL_REVISION','working-copy'),'policies':list(MODES),
             'versions':{k:__import__('importlib.metadata',fromlist=['version']).version(k) for k in ['litellm','nemo-switchyard','switchyard-litellm']},

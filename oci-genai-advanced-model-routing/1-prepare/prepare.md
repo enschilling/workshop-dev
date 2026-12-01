@@ -72,15 +72,16 @@ Your LiveLabs reservation provides a prepared VM and a personal app login. Conne
     </copy>
     ```
 
-    **Expected result:** Both filenames appear. If either path is missing, correct it before checking the services. Then run:
+    **Expected result:** Both filenames appear. If either path is missing, correct it before checking the services. From the VM, check the app and gateway on their local ports. If your reservation specifies different service ports, use those values.
 
     ```bash
     <copy>
-    podman compose --env-file "$RETAIL_EVENT_ENV" -f "$RETAIL_BUNDLE/compose.yaml" ps
+    curl -fsS --max-time 5 http://127.0.0.1:8080/health/live && echo
+    curl -fsS --max-time 5 http://127.0.0.1:4000/health/live && echo
     </copy>
     ```
 
-    Look for the app and gateway with healthy status. Keep this shell open so Lab 2 can reuse the two path variables.
+    Both responses should contain `"status":"alive"`. The second should also identify the embedded LiteLLM Router. Keep this shell open so Lab 2 can reuse the two path variables.
 
 ## Task 3: Locate the application controls
 
