@@ -63,7 +63,9 @@ Compare complete tasks and preserve their quality outcomes. Keep model inference
 
     ![Fixed baseline, trained routing and Switchyard at 1,000 and 2,000 tasks per month. Trained routing's projected monthly savings double from $0.97243 to $1.94486. Switchyard's projected extra cost doubles from $0.41716 to $0.83432. The three measured totals stay fixed.](images/monthly-volume-comparison.gif)
 
-    The recording uses one completed recovery run per policy. Compare **Measured total** before and after the volume change, then read **saved / month** or **more / month** relative to the fixed baseline.
+    **Why did recovery cost more?** Follow the failed inventory read from Lab 4. Switchyard started on GPT-OSS-20B, then chose GPT-OSS-120B for the retry and the remaining six calls. Its eight calls cost $0.00224506. The fixed baseline finished in seven 120B calls for $0.00182790. Both answers passed. Starting on 20B saved little when the rest of the task ran on 120B. All eight calls contributed to the bill.
+
+    The recording uses one recovery run per policy. Compare **Measured total** before and after the volume change. The $0.00041716 premium for this run becomes $0.41716 extra at 1,000 tasks per month and $0.83432 extra at 2,000.
 
 1. Verify:
 
@@ -100,7 +102,9 @@ Compare complete tasks and preserve their quality outcomes. Keep model inference
 
     **Recovery.** All three policies passed four times. Switchyard cost about 25% more per pass than trained routing and saved only 0.11 seconds per task on average. The three recovery rounds in the later configuration alone showed a different tradeoff: a roughly 2% premium and 2.46 seconds saved. The dashboard groups runs by the latest recorded configuration and data for the selected case. The table also includes the earlier matched rounds. Would either time saving matter for your workflow?
 
-    **Both cases.** Across nine tasks per policy, Switchyard and fixed each passed nine. Switchyard had slightly lower cost per pass and mean latency than fixed. Against trained routing, Switchyard delivered one additional pass for $0.002573 more total model spend and added about 1.4 seconds per task. Decide what a failed answer costs your business before valuing that extra pass. Repeated runs of one fictional shipment give you an estimate for this workload mix.
+    **Both cases.** Across nine tasks per policy, Switchyard and fixed each passed nine. Switchyard had slightly lower cost per pass and mean latency than fixed. Trained routing spent $0.01240988 and passed eight of nine tasks. Switchyard spent $0.01498319 and passed all nine. The difference in total model spend was about **$0.002573 for one additional passing answer**. Switchyard also took about 1.4 seconds longer per task on average.
+
+1. **Would you pay for the extra pass?** In **Learner Worksheet**, complete **Is the extra pass worth it?** Use the matched results above. Decide what your workflow would do with the trained policy's failed JSON response. Estimate the cost of one retry or one review, compare it with $0.002573, and explain whether the latency difference changes your choice. State one assumption you would test on another shipment.
 
 1. Explain LiteLLM's common-integration/gateway role separately from Switchyard's history-informed selection. Neither technology requires you to report positive savings.
 

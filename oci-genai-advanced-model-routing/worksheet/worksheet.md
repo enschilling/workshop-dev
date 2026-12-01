@@ -73,13 +73,25 @@ Use a copy of the table for each case. For a combined result, use the same workl
 | Projected monthly model cost | | | | |
 | Projected monthly savings or increase vs fixed baseline | | | | |
 
-- Compared with fixed and trained routing, what did any Switchyard premium buy in pass rate or time saved?
+- In the supplied recovery GIF, which model handled the retry? Compare the number of model calls, total spend and pass outcome with the fixed baseline.
 - Largest single-call charge, its model, and what changed in the evidence after that call:
 - Difference and percentage, or why they are undefined/partial:
 - Monthly task volume and workload mix:
 - Included costs, excluded costs and extra experiment costs:
 - Why the projection may differ from an invoice:
 - Retail freight cost (separate from inference spend):
+
+## Is the extra pass worth it?
+
+Use the **Both cases** rows in Lab 5. The supplied example has five normal SH-204 runs and four inventory-read recovery runs per policy. Trained routing passed 8/9 for $0.01240988 in total model spend. Switchyard passed 9/9 for $0.01498319. The extra pass cost about **$0.002573 across the nine tasks**.
+
+| Decision input | Your estimate or choice |
+| --- | --- |
+| What happens in your workflow when the trained answer fails the JSON check? | |
+| Cost of handling that one failure (USD). Show your assumption, such as retry cost or reviewer minutes × cost per minute. | |
+| Estimated cost avoided minus $0.002573 (USD). What does the sign tell you? | |
+| Mean task time was 8.9 s for trained and 10.3 s for Switchyard. Does the difference matter here? | |
+| Which policy would you choose for this workload mix, and why? What would you test on another shipment? | |
 
 ## Optional custom question
 
