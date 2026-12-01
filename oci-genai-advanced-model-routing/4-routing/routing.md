@@ -70,23 +70,35 @@ Watch the selected model on every call. Hold the case, tools and data constant w
 
 1. Confirm that the read was retried successfully and source evidence was obtained before the final answer. Choosing a stronger model alone does not repair an unavailable tool.
 
-1. Keep this recovery case separate from the normal bridge comparison. To compare recovery economics as well, run the same failure case under the other two policies and balance the counts. Return to **Delayed shipment · SH-204** for Lab 5.
+1. Record the recovery run ID. Keep it separate from the normal SH-204 comparison.
 
-## Task 4: Discuss the selection tradeoff
+    ![Eight routing decisions in the recorded recovery example, including the first 120B selection after the failed read](images/recovery-decisions.svg)
 
-1. Explain which tool history was available when Switchyard selected its model, and whether the resulting full task was cheaper, faster and correct enough for the scenario.
+## Task 4: Change the Switchyard confidence threshold
 
-    ![Eight decisions in the recorded recovery example. The first chose GPT-OSS-20B. Following the inventory error, seven chose GPT-OSS-120B. The eight attempts cost an estimated $0.00224506.](images/recovery-decisions.svg)
+1. Select **Lab 4 · Switchyard thresholds** in **Scenario**. Predict which model should handle the next call after the inventory connection error. The experiment fixes the routing policy at NVIDIA Switchyard and enables the retail tools.
+1. Click **Replay both thresholds**. This sends the same failed inventory read through the native router twice. At **0.30**, the failure signal (about 0.462) clears the threshold and selects GPT-OSS-120B. At **0.50**, the signal falls below the threshold and the efficient-first policy selects GPT-OSS-20B. Replay makes zero inference calls. Record the two decisions.
 
-    Compare your decision sequence with this recorded example. Use **Policy economics** in Lab 5 to find out how the full run compares with a matched baseline.
-
-1. Optional: select **Supplier message · Español** to inspect a different request type. Human language review is required; do not add it to the bridge aggregate.
+    ![Same failed inventory read selecting 120B at 0.30 and 20B at 0.50, with 0.50 selected for the live run](images/threshold-replay.png)
+1. Choose **0.30** or **0.50** under **Live threshold** and click **Run request →** once. This starts a fresh SH-204 recovery task. Each turn uses your threshold and the history collected so far. The full sequence can differ from the isolated replay.
+1. Open **Live trace**. Find the failed inventory read, inspect the next **Model routing decision** and record its `threshold`, `selected_model` and `evidence`. Follow the successful retry. Check the answer, elapsed time and **Cost by model call**.
+1. Record what your choice bought in the worksheet. **Policy economics** shows guided recovery runs. Your experiment has its own run ID, usage and cost and is excluded from those totals, even when you select 0.30. Return to **Delayed shipment · SH-204** for Lab 5.
 
 ## Troubleshooting
 
 - Unexpected tier: inspect the actual decision and any fallback before diagnosing the classifier.
 - History is still loading: wait for the event count to settle before comparing the final decision and cost. Close a detail panel to pause its replay and return to the overview.
 - Rate limit: allow the gateway limit to clear before retrying. Retain the failed run and report its effect on sample counts and costs.
+
+## Optional: Compare a local inventory summary with OCI GenAI
+
+1. Open **Inventory summary** in the run controls. Select a **Stock location**, leave **Summary route** on **Compare both models**, and select **Run stock update**. Both routes receive the same row from a single approved inventory read.
+
+1. Follow each flight path from **get_inventory** through the model service to **Stock update**. Compare the two answers with on-hand minus committed stock. Read the latency, inference fee, active VM compute, and total for each route. Which route would you choose for an interactive stock check? Would you choose differently for a background update?
+
+    ![A live WEST stock update showing 180 units, both model flight paths, elapsed time, and the inference and VM compute costs.](images/inventory-summary.png)
+
+1. To try a single route, select **Qwen3-1.7B only** or **GPT-OSS-20B only** and run another update. Close the panel to resume the guided workshop. Lab 5 uses the guided scenarios only.
 
 ## Completion checkpoint and recap
 

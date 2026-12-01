@@ -11,14 +11,14 @@ Prepare and qualify the environment before inviting learners. This 90-minute wor
 
 1. Review the implemented runtime source and dependency lock; build, qualify and publish immutable images and the tested Compose event bundle. Do not substitute the upstream Northwind app while calling it Harbor Retail.
 2. Select a permitted OCI region and models; verify capabilities, capacity, current OCI prices and tool-compatible backups. Freeze source/config fingerprints and model aliases.
-3. Prepare isolated participant VMs or an explicitly shared reference environment. Approve shapes, storage, database/network costs and retention with the event owner. Do not assume Free Tier capacity.
+3. Use the event Terraform stack to pre-warm one isolated VM per individual reservation. Start the app and gateway and confirm both are healthy before releasing the reservation. Approve shapes, storage, database/network costs and retention with the event owner. Do not assume Free Tier capacity.
 4. Configure narrow VM dynamic-group/IAM access and prove the gateway uses its instance principal, including refresh. No user API-key fallback may conceal identity failures.
 5. Prepare Oracle AI Database 26ai fixture views, scoped document/vector retrieval and DB authentication. Ingest the supplied policy, precompute embeddings and qualify the retrieval model/index. The app needs database authorization as well as GenAI permissions.
 6. Qualify the implemented ledger and stream. Test run/attempt correlation, SSE reconnect, persistence, partial usage and cancellation. Verify metadata endpoints/management routes are inaccessible from untrusted tools/browser paths.
-7. Issue one scoped gateway credential per participant or pair through the approved private mechanism, resolved server-side. Keep the master credential with the operator. Create a known registered but forbidden group for the controlled access check.
+7. Issue one scoped gateway credential per learner through the approved private mechanism, resolved server-side. Keep the master credential with the operator. Create a known registered but forbidden group for the controlled access check.
 8. Qualify fixed baseline, trained routing and required Switchyard routing with identical tools/data. Record one pinned Switchyard integration proof including retail tool-trajectory recognition, routing overhead and OCI endpoint/tool support. If it fails, the agreed core is not ready for event release.
 9. Prefetch images and encoder assets, install Podman/Compose on the host, verify venue HTTPS and terminal access, and test the learner login/export boundary.
-10. Supply a private participant handoff: host/access, endpoint, paths, revision/digests, permitted modes, budget, source/config fingerprint, expiry and cleanup owner. Do not put it into this public repository.
+10. Populate each private LiveLabs environment details page with the assigned SSH username and host, host-key fingerprint, private key download, HTTPS app URL or tunnel command, individual app credentials, absolute Compose and environment-file paths, image revision, allowance, expiry and cleanup owner. Verify the handoff from a fresh learner reservation. Do not put it into this public repository.
 
 ## Call and cost budget
 

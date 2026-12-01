@@ -41,20 +41,11 @@ Defend a recommendation using business evidence and a complete routing trace, th
 
 1. If the request succeeds unexpectedly, preserve the event and tell the facilitator. Do not guess additional model names or probe administrative endpoints. This check demonstrates the application gateway's model allowlist; it does not test database row authorization.
 
-## Task 3: Export evidence and stop your app
+## Task 3: Export evidence and finish your session
 
 1. Select the recommendation you will submit in **Recent runs**, open **Recommendation & evidence**, then click **Export run JSON ↗**. Open the downloaded `retail-run.json`; inspect its `run` and `events` sections. Keep fictional facts, model names, timings and usage; exclude secret values, private endpoint names, resource identifiers and identifying session details. Exports must be scoped to your participant.
 
-1. If the event handoff explicitly assigns you ownership of this VM's participant stack, stop it with the same bundle and environment file used for startup:
-
-    ```bash
-    <copy>
-    podman compose --env-file "$RETAIL_EVENT_ENV" -f "$RETAIL_BUNDLE/compose.yaml" stop
-    podman compose --env-file "$RETAIL_EVENT_ENV" -f "$RETAIL_BUNDLE/compose.yaml" ps
-    </copy>
-    ```
-
-1. On a dedicated stack, verify that your containers stopped. On a shared stack, leave the services running and record the cleanup owner in your worksheet. Do not use `down -v`, remove shared volumes, delete the VM/database, or stop a shared reference stack. Stopping containers does not stop VM billing. The facilitator owns cloud teardown and event-key revocation under the retention plan.
+1. Sign out of the app after saving your export. At the VM prompt type `exit` to close SSH and its tunnel. Follow the cleanup instructions and expiry shown in your individual reservation. The event operator manages Terraform teardown.
 
 ## Task 4: Complete the learner worksheet
 

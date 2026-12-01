@@ -1,15 +1,18 @@
 import asyncio, hashlib, hmac, json, os, secrets, time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from contextlib import asynccontextmanager
 import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse,JSONResponse,StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from . import experiment, inventory_summary
 from .settings import Settings
 from .store import Store
 from .tools import Tools
 from .runner import Runner,MODES,TERMINAL
+
+GUIDED_CASES = {'routine', 'spanish', 'bridge', 'bridge-recovery'}
 
 
 def password_hash(password,salt):return hashlib.pbkdf2_hmac('sha256',password.encode(),bytes.fromhex(salt),200000).hex()
@@ -38,6 +41,8 @@ def create_app(settings=None):
         p=store.participant(req.cookies.get('retail_session',''))
         if not p:raise HTTPException(401,'Sign in required')
         return p
+    summary_config = inventory_summary.configuration(settings)
+    inventory_summary.install(app, identity, store, tools, summary_config, tasks)
     def owned(req,rid):
         p=identity(req);r=store.get(rid,p)
         if not r:raise HTTPException(404,'Run not found')
@@ -71,22 +76,45 @@ def create_app(settings=None):
     @app.get('/api/environment')
     def environment(req:Request):
         p=identity(req)
-        return {'participant':p,'mode':settings.mode,'evidence_origin':'synthetic' if settings.mode=='test' else 'live',
+        return {'participant':p,'inventory_summary':bool(summary_config),'mode':settings.mode,'evidence_origin':'synthetic' if settings.mode=='test' else 'live',
             'retrieval_backend':settings.retrieval,'identity_type':os.getenv('RETAIL_IDENTITY','unverified-local'),
              'source_revision':os.getenv('RETAIL_REVISION','working-copy'),'policies':list(MODES),
             'versions':{k:__import__('importlib.metadata',fromlist=['version']).version(k) for k in ['litellm','nemo-switchyard','switchyard-litellm']},
             'switchyard_parameters':{'confidence_threshold':.3,'recent_window':8,'picker':'efficient_first'},
             'caveats':['Identity label is configuration, not proof of IAM signing.','Trained classifier uses historical portfolio outcomes; retail-pair calibration pending.','Gateway uses embedded LiteLLM; auth/allowlists are application-enforced.']}
+    @app.get('/api/threshold-replay')
+    async def threshold_replay(req: Request):
+        identity(req)
+        from .routing import stage_decision
+        config = json.loads(Path(os.environ['RETAIL_MODEL_CONFIG']).read_text())
+        candidates = [config['models'][role]['litellm_params']['model'] for role in ('capable', 'efficient')]
+        messages = experiment.replay_messages()
+        return {'tool': 'get_inventory', 'error': experiment.inventory_failure()['error']['type'],
+                'decisions': [await stage_decision(messages, candidates, value) for value in experiment.THRESHOLDS]}
+
     @app.get('/api/runs')
     def runs(req:Request):return [detail(r) for r in store.list(identity(req))]
     @app.post('/api/runs',status_code=202)
     async def submit(req:Request):
         p=identity(req);body=await req.json()
-        if set(body)-{'case_id','policy','use_tools'}:raise HTTPException(400,'Unknown request properties')
+        if not isinstance(body, dict) or set(body)-{'case_id','policy','use_tools','question','threshold'}:raise HTTPException(400,'Unknown request properties')
         case=body.get('case_id');policy=body.get('policy');use=body.get('use_tools',True)
-        if case not in {'routine','spanish','bridge','bridge-recovery'} or policy not in MODES or not isinstance(use,bool):raise HTTPException(400,'Invalid case/policy')
+        if not isinstance(case, str) or case not in GUIDED_CASES | {'custom', experiment.CASE} or not isinstance(policy, str) or policy not in MODES or not isinstance(use,bool):raise HTTPException(400,'Invalid case/policy')
+        threshold = body.get('threshold')
+        if case == experiment.CASE:
+            if threshold not in experiment.THRESHOLDS or policy != 'switchyard' or not use:
+                raise HTTPException(400, 'Select a Lab 4 threshold with Switchyard and retail tools enabled')
+        elif 'threshold' in body:
+            raise HTTPException(400, 'Threshold selection is available only in the Lab 4 experiment')
+        question = body.get('question')
+        if case == 'custom':
+            if not isinstance(question, str) or not question.strip() or len(question) > 1000:
+                raise HTTPException(400, 'Enter a question of 1 to 1,000 characters')
+            question = question.strip()
+        elif 'question' in body:
+            raise HTTPException(400, 'Choose Ask your own question to submit a question')
         if any(r['status'] not in TERMINAL for r in store.list(p)):raise HTTPException(409,'A participant run is already active')
-        rid=store.create(p,case,policy)
+        rid=store.create(p,case,policy,question,threshold)
         task=asyncio.create_task(runner.run(rid,p,case,policy,use));tasks.add(task);task.add_done_callback(tasks.discard)
         return {'id':rid}
     @app.get('/api/runs/{rid}')
@@ -114,8 +142,8 @@ def create_app(settings=None):
         p,r=owned(req,rid);return JSONResponse({'run':detail(r),'events':store.events(rid)},headers={'Content-Disposition':'attachment; filename=retail-run.json'})
     @app.get('/api/comparisons/{case_id}')
     def compare(case_id:str,req:Request,monthly_tasks:int=1000):
-        if case_id not in {'routine','spanish','bridge','bridge-recovery'} or not 0<=monthly_tasks<=10000000:raise HTTPException(400,'Invalid comparison')
-        rows=[detail(r) for r in store.list(identity(req)) if r['case_id']==case_id and r['status'] in TERMINAL]
+        if case_id not in GUIDED_CASES or not 0<=monthly_tasks<=10000000:raise HTTPException(400,'Invalid comparison')
+        rows=[detail(r) for r in store.comparison_runs(identity(req), case_id)]
         # Compare only the latest recorded configuration/data cohort. Failed runs in
         # that cohort remain included; older incompatible runs stay in run history.
         all_count=len(rows)
@@ -130,7 +158,13 @@ def create_app(settings=None):
             complete=bool(rs) and all(c is not None for c in costs)
             successes=sum(r['verdict'] is not None and r['verdict'].get('passed') is True for r in rs)
             total=sum(costs) if complete else None
+            attempts = [attempt for run in rs for attempt in run['attempts']]
+            model_calls = Counter(attempt.get('model') or 'unknown' for attempt in attempts)
+            def token_total(field):
+                values = [attempt.get(field) for attempt in attempts]
+                return sum(values) if values and None not in values else None
             output.append({'policy':policy,'runs':len(rs),'successes':successes,'quality_assessment':'deterministic constraints only; human review required',
+              'model_calls':dict(model_calls),'input_tokens':token_total('input_tokens'),'output_tokens':token_total('output_tokens'),
               'total_model_cost_usd':total,'cost_per_success_usd':total/successes if total is not None and successes else None,
               'mean_latency_ms':sum(r.get('elapsed_ms',0) for r in rs)/len(rs) if rs else None,
               'projected_monthly_model_usd':total/len(rs)*monthly_tasks if total is not None and rs else None,'coverage':'complete' if complete else 'partial-or-no-runs'})

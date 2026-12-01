@@ -186,6 +186,15 @@ const economics = (() => {
   }
 
   function compare(data) {
+    const drivers = data.policies.map(policy => {
+      const row = tag('tr');
+      const calls = Object.entries(policy.model_calls).map(([model, count]) =>
+        count + ' × ' + model.split('/').pop().replace(/^openai\./, '')).join(', ');
+      for (const value of [policyNames[policy.policy], calls || '—', policy.input_tokens?.toLocaleString() ?? '—', policy.output_tokens?.toLocaleString() ?? '—'])
+        row.append(tag('td', value));
+      return row;
+    });
+    byId('cost-drivers').replaceChildren(...drivers);
     const board = byId('policy-board');
     const maximum = Math.max(0,...data.policies.map(p => p.projected_monthly_model_usd || 0));
     const cards = data.policies.map(p => {

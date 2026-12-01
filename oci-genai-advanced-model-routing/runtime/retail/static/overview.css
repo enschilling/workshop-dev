@@ -70,3 +70,13 @@ body:has(#widget-dialog[open]) { overflow:hidden; }
   #participant-label { display:none; }
   .overview { padding:12px; }
 }
+
+#threshold-lab { flex: 1 1 100%; }
+#threshold-lab p { margin: 3px 0 8px; }
+#threshold-lab label { display:inline-block; margin:6px 12px 0 0; }
+#threshold-lab small { color:var(--muted); }
+#replay-decisions p { margin:4px 0; }
+#question-field { flex: 1 1 100%; min-width: 0; }
+#question-field label { display: block; }
+#question-field textarea { display: block; width: 100%; margin: 3px 0; padding: 8px; border: 1px solid #a6bbb7; border-radius: 6px; resize: vertical; font: inherit; }
+#question-hint { color: var(--muted); }

@@ -26,6 +26,8 @@ python -m pytest tests -q
 python scripts/verify_e2e.py --access-file private-test/access.json --out ../maintainer/validation/runtime-synthetic-e2e.json
 ```
 
+After the guided comparison, select **Ask your own question** to explore the fictional shipment. Custom runs use the selected policy, the existing read-only tool permissions and the same inference allowance. Their answers require human review. The individual trace and usage are retained in participant history. The policy comparison includes only guided cases.
+
 ## Live OCI validation and deployment
 
 Use the [VM deployment runbook](deploy/README.md). The normal gateway requires OCI **instance principals**, signs native OCI requests, and refreshes the instance signer through the SDK. It does not need a user OCI private key. The approved VM identity path and a forced real SDK refresh are now verified. See the machine evidence; natural-expiry soak and full logout/reboot persistence are separate open checks.

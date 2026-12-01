@@ -76,3 +76,9 @@ For cloud cleanup, use the private state ledger to verify each resource belongs 
 - Keep the Dockerfile public-file permission normalization and the single executable health probe. Old podman-compose 1.0.6 misquoted inline Python; do not substitute startup success for healthy HTTP probes.
 - Allow several minutes for the first keep-id image ownership mapping. Preserve image/dependency caches and qualify the first start before a 90-minute class.
 - The pilot uses its existing login and active SSH path. It does not enable user lingering or add an observer account. Prepare any approved persistent service setup separately and verify logout/reboot behavior before an event.
+
+## Optional inventory summary
+
+On the individual learner VM, prepare the loopback Qwen3-1.7B Q8_0 server using the [inventory pilot setup](../../maintainer/validation/qwen-inventory/start.sh) from its own working directory. Keep its model files there. For rootless Podman on the prepared Ubuntu VM, enable lingering for the workshop OS account with `sudo loginctl enable-linger ubuntu` so its services survive SSH logout. On reboot, start the existing container with `podman start inventory-qwen-pilot`. Check `curl -fsS http://127.0.0.1:18087/health` before handoff.
+
+Add the numeric field `inventory_summary_vm_usd_hour` to the top level of the live instance-principal model configuration, using the full VM hourly compute rate for the prepared shape. The validated 1-OCPU, 8-GB A1 VM used 0.022 USD/hour. Recreate the app after updating a bind-mounted config file. The efficient model must be OCI GPT-OSS-20B. Each learner can reopen their latest optional comparison until the app restarts. These results are held separately from the guided run ledger. OCI requests reserve and settle against the shared daily model allowance.

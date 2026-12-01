@@ -8,7 +8,7 @@ const overview = (() => {
   const titles = {
     flight:'Model flight path', 'cost-panel':'Cost by model call', 'policy-panel':'Policy economics',
     'trace-panel':'Live trace', 'answer-panel':'Recommendation & evidence',
-    'history-panel':'Recent runs', 'environment-panel':'Environment'
+    'history-panel':'Recent runs', 'environment-panel':'Environment', 'inventory-panel':'Inventory summary'
   };
   let opener;
 
@@ -85,7 +85,7 @@ const overview = (() => {
     let summary = r.answer || '';
     try {
       const plan = JSON.parse(summary.replace(/^```json\s*|```$/g,''));
-      if (plan.transfer_units !== undefined) {
+      if (r.case_id !== 'custom' && plan.transfer_units !== undefined) {
         id('mini-answer').textContent = plan.transfer_units + ' units from ' + plan.source;
         summary = '$' + plan.freight_usd + ' freight · arrival day ' + plan.arrival_start_day;
       }

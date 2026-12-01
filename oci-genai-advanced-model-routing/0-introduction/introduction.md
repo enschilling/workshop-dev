@@ -8,7 +8,7 @@ Harbor Retail operates stores and a distribution center. Shipment SH-204 is dela
 
 ### Objectives
 
-- Deploy the app on a prepared OCI VM and verify identity-based inference.
+- Connect to your assigned VM and verify identity-based inference on the prepared deployment.
 - Ground a recommendation using policy retrieval and read-only retail tools.
 - Compare **Fixed capable baseline**, **Trained routing** and **NVIDIA Switchyard** through LiteLLM.
 - Evaluate answer quality alongside latency, complete model cost and projected workload cost.
@@ -18,7 +18,7 @@ Harbor Retail operates stores and a distribution center. Shipment SH-204 is dela
 
 - Basic familiarity with HTTP, containers and command-line commands.
 - Your assigned VM connection, application URL, login and prepared deployment bundle.
-- A browser and the SSH terminal or Cloud Shell supplied for your environment.
+- A ready individual LiveLabs reservation, a browser and an SSH terminal on your computer.
 
 No personal model-vendor API key is required. The gateway signs OCI calls with the VM's instance principal.
 

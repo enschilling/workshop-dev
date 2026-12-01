@@ -2,39 +2,55 @@
 
 ## Introduction
 
-Confirm your assigned environment and deployment paths before calling a model. You will use prepared infrastructure, not create a new network, identity or cluster.
+Your LiveLabs reservation provides a prepared VM and a personal app login. Connect from your computer, verify the runtime and find the controls you will use in Lab 2.
 
 **Estimated Time:** 10 minutes
 
 ### Objectives
 
-- Identify your VM, app URL and deployment bundle.
-- Distinguish your app login from the gateway's OCI identity.
-- Locate the scenario and routing controls.
+- Sign in to your assigned VM using its SSH private key.
+- Verify the prepared services and locate the app controls.
 
 ### Prerequisites
 
-- The VM connection, app URL, participant login, bundle path and environment-file path supplied by your instructor.
-- Your assigned model-call allowance and cleanup scope.
+- A ready LiveLabs reservation, a browser and an OpenSSH client on your computer.
 
-## Task 1: Review your access details
+## Task 1: Retrieve your key and connect to the VM
 
-1. Check the following information without putting passwords, hostnames or resource IDs in the shared worksheet:
+1. Open your reservation in LiveLabs. When the environment is ready, open its environment details. Keep that page open alongside the lab.
+1. Find the SSH username, VM address and private key for your reservation. Use the provided download link to save the private key to your Downloads folder. If your reservation supplies the key as text, copy the entire block, including the BEGIN and END lines, into a plain-text file. Save it as `workshop.key`. In Windows Notepad select **All files** when saving so the name ends in `.key`. Keep this file on your computer.
+1. Open **Windows Terminal** and select **PowerShell** on Windows. On macOS open **Terminal** from Applications → Utilities. On Linux open your terminal application. Run `ssh -V`. You should see an OpenSSH version.
+1. In that **local terminal**, set the key path and restrict access to your account. Substitute the filename you downloaded. On macOS or Linux, run:
 
-    | Detail | Purpose |
-    | --- | --- |
-    | Participant login | Scope your sessions, runs and exports |
-    | VM connection | Run your assigned deployment commands |
-    | App URL | Open the dashboard over HTTPS or the supplied SSH tunnel |
-    | Deployment-bundle directory | Locate `compose.yaml` |
-    | Environment-file path | Select the prepared image and configuration |
-    | Source/image revision, allowance and cleanup owner | Identify and bound your work |
+    ```bash
+    KEY="$HOME/Downloads/workshop.key"
+    chmod 600 "$KEY"
+    ```
 
-1. Confirm whether you own a dedicated stack or are using a shared application. Start/stop commands apply only to a stack assigned to you.
+    On Windows, run these PowerShell commands:
+
+    ```powershell
+    $key = (Resolve-Path "$env:USERPROFILE\Downloads\workshop.key").Path
+    $account = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+    icacls.exe "$key" /inheritance:r /grant:r "${account}:(R)"
+    ```
+
+1. Check the app access method in your environment details. For a supplied HTTPS app URL, use the first command below. For access through an SSH tunnel, use the second. Both work in PowerShell and in macOS/Linux terminals after the previous step (use `$KEY` in macOS/Linux). Replace `vm-user@vm-host` with the supplied username and address. Follow the reservation's command if it specifies a different port or forwarding destination.
+
+    ```text
+    ssh -o IdentitiesOnly=yes -i "$KEY" vm-user@vm-host
+    ```
+
+    ```text
+    ssh -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes -i "$KEY" -L 127.0.0.1:8080:127.0.0.1:8080 vm-user@vm-host
+    ```
+
+1. On the first connection, SSH displays the VM host-key fingerprint. Match it with the fingerprint in the reservation before typing `yes`. If it is missing or differs, confirm it with the workshop host.
+1. At the remote prompt, run `whoami` and `hostname`. Check the username and VM against your assignment. Leave this terminal open through Lab 6. Run the following Linux commands **inside this SSH session**.
 
 ## Task 2: Check the prepared runtime
 
-1. Connect to your assigned VM using the supplied method. Run:
+1. In the SSH session, run:
 
     ```bash
     <copy>
@@ -57,11 +73,19 @@ Confirm your assigned environment and deployment paths before calling a model. Y
     </copy>
     ```
 
-    **Expected result:** Both file checks succeed. The bundle path is the directory containing `compose.yaml`, not the workshop root.
+    **Expected result:** Both file checks succeed silently. Confirm both services are running:
+
+    ```bash
+    <copy>
+    podman compose --env-file "$RETAIL_EVENT_ENV" -f "$RETAIL_BUNDLE/compose.yaml" ps
+    </copy>
+    ```
+
+    Look for the app and gateway with healthy status. Keep this shell open so Lab 2 can reuse the two path variables.
 
 ## Task 3: Locate the application controls
 
-1. Open the supplied app URL and sign in with your participant login. A stack that has not started will become available in Lab 2.
+1. In a browser on your computer, open the HTTPS app URL from LiveLabs or, for the tunnel above, `http://127.0.0.1:8080`. Sign in with the app credentials from your reservation.
 
 1. Locate **Scenario**, **Routing policy**, **Use approved retail tools** and **Run request →**. Confirm the three routing choices are available.
 
@@ -73,9 +97,10 @@ Confirm your assigned environment and deployment paths before calling a model. Y
 
 ## Troubleshooting
 
-- Missing path or command: check your assigned handoff with the instructor.
-- App unavailable: complete Lab 2; for an SSH-tunnel URL, keep the supplied tunnel open.
-- Wrong participant or environment: correct the assignment before running a request.
+- **Permission denied (publickey)** — Check the VM username, key filename and reservation together. The SSH client needs the private key. The companion `.pub` file is for the server.
+- **Connection timed out** — Check that the reservation is ready and use its current SSH address and port.
+- **Address already in use** — In the tunnel command change only the first `8080` to `8081`, then open `http://127.0.0.1:8081`.
+- **App unavailable** — Check the tunnel is open and both services report healthy. If the handoff is incomplete, return to the reservation details or contact the workshop host.
 
 ## Completion checkpoint and recap
 

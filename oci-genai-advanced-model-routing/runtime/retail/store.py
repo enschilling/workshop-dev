@@ -22,6 +22,12 @@ class Store:
               status TEXT NOT NULL, cost REAL, input_tokens INTEGER, output_tokens INTEGER, usage_source TEXT,
               elapsed_ms INTEGER, detail TEXT NOT NULL);
             """)
+            db.execute('BEGIN IMMEDIATE')
+            columns = {column['name'] for column in db.execute('PRAGMA table_info(runs)')}
+            if 'threshold' not in columns:
+                db.execute('ALTER TABLE runs ADD COLUMN threshold REAL')
+            if 'question' not in columns:
+                db.execute('ALTER TABLE runs ADD COLUMN question TEXT')
     def connect(self):
         db=sqlite3.connect(self.path,timeout=15);db.row_factory=sqlite3.Row;return db
     def session(self,participant):
@@ -35,9 +41,9 @@ class Store:
         return r['participant'] if r else None
     def logout(self,token):
         with self.connect() as db:db.execute('DELETE FROM sessions WHERE token=?',(hashlib.sha256(token.encode()).hexdigest(),))
-    def create(self,participant,case_id,policy):
+    def create(self,participant,case_id,policy,question=None,threshold=None):
         rid=secrets.token_hex(12)
-        with self.connect() as db:db.execute('INSERT INTO runs(id,participant,case_id,policy,status,created_at) VALUES(?,?,?,?,?,?)',(rid,participant,case_id,policy,'queued',now()))
+        with self.connect() as db:db.execute('INSERT INTO runs(id,participant,case_id,policy,status,created_at,question,threshold) VALUES(?,?,?,?,?,?,?,?)',(rid,participant,case_id,policy,'queued',now(),question,threshold))
         return rid
     def get(self,rid,participant=None):
         with self.connect() as db:r=db.execute('SELECT * FROM runs WHERE id=?',(rid,)).fetchone()
@@ -45,6 +51,13 @@ class Store:
         return dict(r)
     def list(self,participant):
         with self.connect() as db:return [dict(r) for r in db.execute('SELECT * FROM runs WHERE participant=? ORDER BY created_at DESC LIMIT 100',(participant,))]
+    def comparison_runs(self, participant, case_id):
+        with self.connect() as db:
+            rows = db.execute(
+                "SELECT * FROM runs WHERE participant=? AND case_id=? AND status IN ('completed','failed','cancelled') ORDER BY created_at DESC LIMIT 100",
+                (participant, case_id),
+            )
+            return [dict(row) for row in rows]
     def event(self,rid,kind,detail,origin='live',event_id=None):
         eid=event_id or secrets.token_hex(12);stamp=now()
         with self.connect() as db:

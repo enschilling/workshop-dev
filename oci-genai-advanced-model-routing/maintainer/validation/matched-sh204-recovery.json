@@ -1,0 +1,975 @@
+{
+  "scope": "OCI VM, guided SH-204. Each included block has one run per policy on the same case, configuration, data, prompt and price date. Only current rounds enter the current dashboard cohort. Two earlier standalone Switchyard recovery runs are listed separately.",
+  "units": "USD from provider usage and configured model rates. Latency in milliseconds from run creation to terminal state, including all outcomes.",
+  "current_policy_order": [
+    [
+      "baseline",
+      "trained",
+      "switchyard"
+    ],
+    [
+      "trained",
+      "switchyard",
+      "baseline"
+    ],
+    [
+      "switchyard",
+      "baseline",
+      "trained"
+    ]
+  ],
+  "aggregates": {
+    "current": {
+      "bridge": {
+        "baseline": {
+          "n": 3,
+          "passes": 3,
+          "usd": 0.0049137,
+          "usd_per_pass": 0.0016379,
+          "mean_latency_ms": 9185,
+          "calls": 19
+        },
+        "trained": {
+          "n": 3,
+          "passes": 3,
+          "usd": 0.00430962,
+          "usd_per_pass": 0.00143654,
+          "mean_latency_ms": 7680,
+          "calls": 21
+        },
+        "switchyard": {
+          "n": 3,
+          "passes": 3,
+          "usd": 0.00460688,
+          "usd_per_pass": 0.0015356266666666665,
+          "mean_latency_ms": 9419.333333333334,
+          "calls": 19
+        }
+      },
+      "bridge-recovery": {
+        "baseline": {
+          "n": 3,
+          "passes": 3,
+          "usd": 0.0055386,
+          "usd_per_pass": 0.0018462,
+          "mean_latency_ms": 10955.333333333334,
+          "calls": 22
+        },
+        "trained": {
+          "n": 3,
+          "passes": 3,
+          "usd": 0.00503778,
+          "usd_per_pass": 0.0016792600000000001,
+          "mean_latency_ms": 12795.666666666666,
+          "calls": 24
+        },
+        "switchyard": {
+          "n": 3,
+          "passes": 3,
+          "usd": 0.00514622,
+          "usd_per_pass": 0.0017154066666666666,
+          "mean_latency_ms": 10340.333333333334,
+          "calls": 22
+        }
+      },
+      "combined": {
+        "baseline": {
+          "n": 6,
+          "passes": 6,
+          "usd": 0.0104523,
+          "usd_per_pass": 0.00174205,
+          "mean_latency_ms": 10070.166666666666,
+          "calls": 41
+        },
+        "trained": {
+          "n": 6,
+          "passes": 6,
+          "usd": 0.0093474,
+          "usd_per_pass": 0.0015579,
+          "mean_latency_ms": 10237.833333333334,
+          "calls": 45
+        },
+        "switchyard": {
+          "n": 6,
+          "passes": 6,
+          "usd": 0.0097531,
+          "usd_per_pass": 0.0016255166666666668,
+          "mean_latency_ms": 9879.833333333334,
+          "calls": 41
+        }
+      }
+    },
+    "all_matched": {
+      "bridge": {
+        "baseline": {
+          "n": 5,
+          "passes": 5,
+          "usd": 0.0078276,
+          "usd_per_pass": 0.0015655200000000001,
+          "mean_latency_ms": 10401.8,
+          "calls": 31
+        },
+        "trained": {
+          "n": 5,
+          "passes": 4,
+          "usd": 0.00651663,
+          "usd_per_pass": 0.0016291575,
+          "mean_latency_ms": 7202.8,
+          "calls": 34
+        },
+        "switchyard": {
+          "n": 5,
+          "passes": 5,
+          "usd": 0.00759191,
+          "usd_per_pass": 0.001518382,
+          "mean_latency_ms": 9804.8,
+          "calls": 33
+        }
+      },
+      "bridge-recovery": {
+        "baseline": {
+          "n": 4,
+          "passes": 4,
+          "usd": 0.0073665,
+          "usd_per_pass": 0.001841625,
+          "mean_latency_ms": 11270.25,
+          "calls": 29
+        },
+        "trained": {
+          "n": 4,
+          "passes": 4,
+          "usd": 0.00589325,
+          "usd_per_pass": 0.0014733125,
+          "mean_latency_ms": 11057.5,
+          "calls": 31
+        },
+        "switchyard": {
+          "n": 4,
+          "passes": 4,
+          "usd": 0.00739128,
+          "usd_per_pass": 0.00184782,
+          "mean_latency_ms": 10947.25,
+          "calls": 30
+        }
+      },
+      "combined": {
+        "baseline": {
+          "n": 9,
+          "passes": 9,
+          "usd": 0.0151941,
+          "usd_per_pass": 0.0016882333333333333,
+          "mean_latency_ms": 10787.777777777777,
+          "calls": 60
+        },
+        "trained": {
+          "n": 9,
+          "passes": 8,
+          "usd": 0.01240988,
+          "usd_per_pass": 0.001551235,
+          "mean_latency_ms": 8916,
+          "calls": 65
+        },
+        "switchyard": {
+          "n": 9,
+          "passes": 9,
+          "usd": 0.01498319,
+          "usd_per_pass": 0.001664798888888889,
+          "mean_latency_ms": 10312.555555555555,
+          "calls": 63
+        }
+      }
+    }
+  },
+  "matched_runs": [
+    {
+      "round": "learner walkthrough",
+      "case": "bridge",
+      "policy": "switchyard",
+      "id": "356bb6907ec7b4e1e67e4a62",
+      "status": "completed",
+      "config": "e5e616334ae374ae37cb3b7ac391d693d07841c76a238ab11fc0eeee5006f246",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 12793,
+      "usd": 0.00166644,
+      "known_usd": 0.00166644,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-20b": 3,
+        "oci/openai.gpt-oss-120b": 4
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": "learner walkthrough",
+      "case": "bridge",
+      "policy": "baseline",
+      "id": "4c33ac1cd6fe3fe6c8efea5a",
+      "status": "completed",
+      "config": "e5e616334ae374ae37cb3b7ac391d693d07841c76a238ab11fc0eeee5006f246",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 11850,
+      "usd": 0.0014556,
+      "known_usd": 0.0014556,
+      "coverage": "complete",
+      "calls": 6,
+      "models": {
+        "oci/openai.gpt-oss-120b": 6
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": "learner walkthrough",
+      "case": "bridge",
+      "policy": "trained",
+      "id": "00ba9d69abefd0e72e0b0894",
+      "status": "completed",
+      "config": "e5e616334ae374ae37cb3b7ac391d693d07841c76a238ab11fc0eeee5006f246",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": false,
+      "failed_checks": [
+        "valid_json"
+      ],
+      "elapsed_ms": 5978,
+      "usd": 0.00086829,
+      "known_usd": 0.00086829,
+      "coverage": "complete",
+      "calls": 6,
+      "models": {
+        "oci/openai.gpt-oss-20b": 6
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": "initial VM pilot",
+      "case": "bridge-recovery",
+      "policy": "switchyard",
+      "id": "5ca1d76a208b6b19609b4bd0",
+      "status": "completed",
+      "config": "e5e616334ae374ae37cb3b7ac391d693d07841c76a238ab11fc0eeee5006f246",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 12768,
+      "usd": 0.00224506,
+      "known_usd": 0.00224506,
+      "coverage": "complete",
+      "calls": 8,
+      "models": {
+        "oci/openai.gpt-oss-20b": 1,
+        "oci/openai.gpt-oss-120b": 7
+      },
+      "inventory_reads": [
+        false,
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": "initial VM pilot",
+      "case": "bridge-recovery",
+      "policy": "trained",
+      "id": "1743492bf311d38cfcbea030",
+      "status": "completed",
+      "config": "e5e616334ae374ae37cb3b7ac391d693d07841c76a238ab11fc0eeee5006f246",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 5843,
+      "usd": 0.00085547,
+      "known_usd": 0.00085547,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-20b": 7
+      },
+      "inventory_reads": [
+        false,
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": "initial VM pilot",
+      "case": "bridge-recovery",
+      "policy": "baseline",
+      "id": "060ad274514a5455aa177f9f",
+      "status": "completed",
+      "config": "e5e616334ae374ae37cb3b7ac391d693d07841c76a238ab11fc0eeee5006f246",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 12215,
+      "usd": 0.0018279,
+      "known_usd": 0.0018279,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-120b": 7
+      },
+      "inventory_reads": [
+        false,
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": "initial VM pilot",
+      "case": "bridge",
+      "policy": "switchyard",
+      "id": "f077ca65f5f16bbb8d55d411",
+      "status": "completed",
+      "config": "e5e616334ae374ae37cb3b7ac391d693d07841c76a238ab11fc0eeee5006f246",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 7973,
+      "usd": 0.00131859,
+      "known_usd": 0.00131859,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-20b": 3,
+        "oci/openai.gpt-oss-120b": 4
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": "initial VM pilot",
+      "case": "bridge",
+      "policy": "trained",
+      "id": "8c31fd0b0f8b2b2aa090a7a2",
+      "status": "completed",
+      "config": "e5e616334ae374ae37cb3b7ac391d693d07841c76a238ab11fc0eeee5006f246",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 6996,
+      "usd": 0.00133872,
+      "known_usd": 0.00133872,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-20b": 4,
+        "oci/openai.gpt-oss-120b": 3
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": "initial VM pilot",
+      "case": "bridge",
+      "policy": "baseline",
+      "id": "f5ab1dd9846ce18d0b8cc734",
+      "status": "completed",
+      "config": "e5e616334ae374ae37cb3b7ac391d693d07841c76a238ab11fc0eeee5006f246",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 12604,
+      "usd": 0.0014583,
+      "known_usd": 0.0014583,
+      "coverage": "complete",
+      "calls": 6,
+      "models": {
+        "oci/openai.gpt-oss-120b": 6
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "bridge",
+      "policy": "baseline",
+      "id": "b84cfb15dedbf2cf2a57551f",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 13658,
+      "usd": 0.0020265,
+      "known_usd": 0.0020265,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-120b": 7
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "bridge",
+      "policy": "trained",
+      "id": "f210a10c06540f761fb3491b",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 7414,
+      "usd": 0.00144189,
+      "known_usd": 0.00144189,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-20b": 3,
+        "oci/openai.gpt-oss-120b": 4
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "bridge",
+      "policy": "switchyard",
+      "id": "1fb612db66249a5e8752b1ed",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 9780,
+      "usd": 0.00188525,
+      "known_usd": 0.00188525,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-20b": 3,
+        "oci/openai.gpt-oss-120b": 4
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "bridge-recovery",
+      "policy": "baseline",
+      "id": "f237fd3e93f8e2874ceb8175",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 16199,
+      "usd": 0.00244155,
+      "known_usd": 0.00244155,
+      "coverage": "complete",
+      "calls": 8,
+      "models": {
+        "oci/openai.gpt-oss-120b": 8
+      },
+      "inventory_reads": [
+        false,
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "bridge-recovery",
+      "policy": "trained",
+      "id": "2921e98550ea60c39f5be429",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 15834,
+      "usd": 0.00177233,
+      "known_usd": 0.00177233,
+      "coverage": "complete",
+      "calls": 8,
+      "models": {
+        "oci/openai.gpt-oss-20b": 6,
+        "oci/openai.gpt-oss-120b": 2
+      },
+      "inventory_reads": [
+        false,
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "bridge-recovery",
+      "policy": "switchyard",
+      "id": "37fa5e50d0321ed5f8599b98",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 14113,
+      "usd": 0.00212236,
+      "known_usd": 0.00212236,
+      "coverage": "complete",
+      "calls": 8,
+      "models": {
+        "oci/openai.gpt-oss-20b": 1,
+        "oci/openai.gpt-oss-120b": 7
+      },
+      "inventory_reads": [
+        false,
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "bridge-recovery",
+      "policy": "trained",
+      "id": "77a22771b8fb37df40955c51",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 10281,
+      "usd": 0.00161146,
+      "known_usd": 0.00161146,
+      "coverage": "complete",
+      "calls": 8,
+      "models": {
+        "oci/openai.gpt-oss-20b": 5,
+        "oci/openai.gpt-oss-120b": 3
+      },
+      "inventory_reads": [
+        false,
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "bridge-recovery",
+      "policy": "switchyard",
+      "id": "d7a90798226f51ff069559df",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 8922,
+      "usd": 0.00160928,
+      "known_usd": 0.00160928,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-20b": 2,
+        "oci/openai.gpt-oss-120b": 5
+      },
+      "inventory_reads": [
+        false,
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "bridge-recovery",
+      "policy": "baseline",
+      "id": "985e7ef4eea36e8f228c8ea1",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 6362,
+      "usd": 0.0015261,
+      "known_usd": 0.0015261,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-120b": 7
+      },
+      "inventory_reads": [
+        false,
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "bridge",
+      "policy": "trained",
+      "id": "a7bea201157dec082494b850",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 7044,
+      "usd": 0.00138354,
+      "known_usd": 0.00138354,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-20b": 3,
+        "oci/openai.gpt-oss-120b": 4
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "bridge",
+      "policy": "switchyard",
+      "id": "9f338e9d28a2ae573d14aee1",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 8259,
+      "usd": 0.00130584,
+      "known_usd": 0.00130584,
+      "coverage": "complete",
+      "calls": 6,
+      "models": {
+        "oci/openai.gpt-oss-20b": 3,
+        "oci/openai.gpt-oss-120b": 3
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "bridge",
+      "policy": "baseline",
+      "id": "cc7a34225daba3d55d52eb9a",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 7701,
+      "usd": 0.00141765,
+      "known_usd": 0.00141765,
+      "coverage": "complete",
+      "calls": 6,
+      "models": {
+        "oci/openai.gpt-oss-120b": 6
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "bridge",
+      "policy": "switchyard",
+      "id": "d5ea8c0d38da6a12d0744502",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 10219,
+      "usd": 0.00141579,
+      "known_usd": 0.00141579,
+      "coverage": "complete",
+      "calls": 6,
+      "models": {
+        "oci/openai.gpt-oss-20b": 3,
+        "oci/openai.gpt-oss-120b": 3
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "bridge",
+      "policy": "baseline",
+      "id": "a31cf5393999547dfa9db165",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 6196,
+      "usd": 0.00146955,
+      "known_usd": 0.00146955,
+      "coverage": "complete",
+      "calls": 6,
+      "models": {
+        "oci/openai.gpt-oss-120b": 6
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "bridge",
+      "policy": "trained",
+      "id": "8192f9f79831d91db7405a1f",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 8582,
+      "usd": 0.00148419,
+      "known_usd": 0.00148419,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-20b": 3,
+        "oci/openai.gpt-oss-120b": 4
+      },
+      "inventory_reads": [
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "bridge-recovery",
+      "policy": "switchyard",
+      "id": "f6ee72441c1e43e44b9a08b5",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 7986,
+      "usd": 0.00141458,
+      "known_usd": 0.00141458,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-20b": 2,
+        "oci/openai.gpt-oss-120b": 5
+      },
+      "inventory_reads": [
+        false,
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "bridge-recovery",
+      "policy": "baseline",
+      "id": "b4f0da06a4726561bad9957e",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 10305,
+      "usd": 0.00157095,
+      "known_usd": 0.00157095,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-120b": 7
+      },
+      "inventory_reads": [
+        false,
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "bridge-recovery",
+      "policy": "trained",
+      "id": "4d0ada03d77ea9e78044b04f",
+      "status": "completed",
+      "config": "032477b1952e44875de7eb2ea4afd29f49da4ac33fe88a42ea4c213a2c36593f",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 12272,
+      "usd": 0.00165399,
+      "known_usd": 0.00165399,
+      "coverage": "complete",
+      "calls": 8,
+      "models": {
+        "oci/openai.gpt-oss-20b": 6,
+        "oci/openai.gpt-oss-120b": 2
+      },
+      "inventory_reads": [
+        false,
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    }
+  ],
+  "unmatched_runs": [
+    {
+      "round": "unmatched recovery replay",
+      "case": "bridge-recovery",
+      "policy": "switchyard",
+      "id": "f0a1f4584d693e649ca71c42",
+      "status": "completed",
+      "config": "e5e616334ae374ae37cb3b7ac391d693d07841c76a238ab11fc0eeee5006f246",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 17182,
+      "usd": 0.00178508,
+      "known_usd": 0.00178508,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-20b": 2,
+        "oci/openai.gpt-oss-120b": 5
+      },
+      "inventory_reads": [
+        false,
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    },
+    {
+      "round": "unmatched recovery replay",
+      "case": "bridge-recovery",
+      "policy": "switchyard",
+      "id": "0af3895b069aaf8dfb95aa97",
+      "status": "completed",
+      "config": "e5e616334ae374ae37cb3b7ac391d693d07841c76a238ab11fc0eeee5006f246",
+      "data": "5219df3720d605be3243cc445d6995648df94c871dc9808e837945b1afa30f87",
+      "prompt": "a54ae3d92fdf08d60e631ee498bc8496173f34df4f12f26f433745ec1e5c6f1c",
+      "passed": true,
+      "failed_checks": [],
+      "elapsed_ms": 7930,
+      "usd": 0.00157133,
+      "known_usd": 0.00157133,
+      "coverage": "complete",
+      "calls": 7,
+      "models": {
+        "oci/openai.gpt-oss-20b": 2,
+        "oci/openai.gpt-oss-120b": 5
+      },
+      "inventory_reads": [
+        false,
+        true
+      ],
+      "price_dates": [
+        "2026-11-01"
+      ]
+    }
+  ]
+}

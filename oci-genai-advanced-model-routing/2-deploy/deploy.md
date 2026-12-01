@@ -1,14 +1,14 @@
-# Lab 2: Deploy and Verify Cloud Identity
+# Lab 2: Verify the Deployment and Cloud Identity
 
 ## Introduction
 
-Start your assigned app stack and make a real OCI model call. Verify inference separately from service startup.
+Inspect your prepared app stack and make a real OCI model call. Verify inference separately from service startup.
 
 **Estimated Time:** 15 minutes
 
 ### Objectives
 
-- Start the prepared app and gateway containers.
+- Verify the app and gateway deployment supplied by LiveLabs.
 - Inspect a model call, selected model and usage in the dashboard.
 - Explain how instance-principal signing removes the need for a user OCI key.
 
@@ -23,18 +23,9 @@ Start your assigned app stack and make a real OCI model call. Verify inference s
 
 1. Confirm your assigned access method. The app is reached through the supplied HTTPS endpoint or SSH tunnel; the gateway endpoint stays server-side. Do not change firewall or IAM rules.
 
-## Task 2: Start your assigned stack
+## Task 2: Verify the running deployment
 
-1. If you own the stack, run:
-
-    ```bash
-    <copy>
-    podman compose --env-file "$RETAIL_EVENT_ENV" -f "$RETAIL_BUNDLE/compose.yaml" up -d
-    podman compose --env-file "$RETAIL_EVENT_ENV" -f "$RETAIL_BUNDLE/compose.yaml" ps
-    </copy>
-    ```
-
-    **Expected result:** Both services show running and healthy. On a shared stack, inspect the running services with your instructor instead of restarting them.
+1. Use the app and gateway health results from Lab 1. If you reconnected, set the two paths again and repeat the Compose status check. Your environment is already running.
 
 1. Open the app and sign in. The overview has six cards. Open **Live trace** or **Cost by model call** for detail, then choose **Close** or press Escape to return. Signing in reopens the latest available model run. The scenario and routing controls configure your next request.
 

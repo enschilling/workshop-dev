@@ -72,9 +72,9 @@ class Engine:
             self.routers[group]=Router(model_list=models,plugins=plugins,num_retries=0,timeout=120,allowed_fails=100)
     def close(self):
         if self.sender in litellm.callbacks:litellm.callbacks.remove(self.sender)
-    async def complete(self,body,participant):
+    async def complete(self,body,participant,threshold=0.30):
         group=body['model'];rid=body['metadata']['run_id']
-        state={'store':self.store,'run':rid,'origin':self.origin,'attempts':[],'decision':None}
+        state={'store':self.store,'run':rid,'origin':self.origin,'attempts':[],'decision':None,'threshold':threshold}
         token=CURRENT.set(state)
         result=None;error=None
         try:
@@ -137,7 +137,7 @@ def create_app(config_path=None,keys_path=None,db_path=None):
         stamps=rates.setdefault(user['participant'],[]);cut=time.monotonic()-60;stamps[:]=[t for t in stamps if t>cut]
         if len(stamps)>=30:raise HTTPException(429,'Gateway rate limit')
         stamps.append(time.monotonic())
-        return JSONResponse(await engine.complete(body,user['participant']))
+        return JSONResponse(await engine.complete(body,user['participant'],run.get('threshold') or 0.30))
     return app
 
 def main():

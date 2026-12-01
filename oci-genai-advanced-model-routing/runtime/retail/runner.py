@@ -1,6 +1,7 @@
 import asyncio, hashlib, json, secrets, time, os
 import httpx
 from .tools import TOOLS
+from . import experiment
 from pathlib import Path
 
 TERMINAL={'completed','failed','cancelled'}
@@ -33,12 +34,20 @@ class Runner:
             return await self._run(rid,participant,case_id,policy,use_tools)
     async def _run(self,rid,participant,case_id,policy,use_tools):
         origin='synthetic' if self.settings.mode=='test' else 'live'
-        prompt=next(c['prompt'] for c in json.loads((self.settings.data_dir/'evaluation-cases.json').read_text())['cases'] if c['id']==('bridge' if case_id=='bridge-recovery' else case_id))
+        recovery = case_id in ('bridge-recovery', experiment.CASE)
+        if case_id == 'custom':
+            prompt = self.store.get(rid, participant)['question']
+            instruction = ("Answer the learner's question about Harbor Retail's fictional shipment SH-204 and SKU TRAIL-750. "
+                           "Use the available read-only tools for factual claims. If evidence is unavailable, say so. "
+                           "Explain your reasoning briefly and cite sources you actually used. You can recommend, but cannot execute changes.")
+        else:
+            prompt=next(c['prompt'] for c in json.loads((self.settings.data_dir/'evaluation-cases.json').read_text())['cases'] if c['id']==('bridge' if recovery else case_id))
+            instruction = SYSTEM
         keys=json.loads(self.settings.gateway_tokens_file.read_text())
         key=next(x['token'] for x in keys if x['participant']==participant)
-        messages=[{'role':'system','content':SYSTEM},{'role':'user','content':prompt}]
+        messages=[{'role':'system','content':instruction},{'role':'user','content':prompt}]
         self.store.status(rid,'running');started=time.monotonic()
-        self.store.event(rid,'run_started',{'policy':policy,'case_id':case_id,'input_fingerprint':hashlib.sha256(prompt.encode()).hexdigest(),'retrieval_backend':self.settings.retrieval,'configuration_fingerprint':self.config_fingerprint,'data_fingerprint':self.data_fingerprint,'controlled_tool_failure':case_id=='bridge-recovery'},origin)
+        self.store.event(rid,'run_started',{'policy':policy,'case_id':case_id,'input_fingerprint':hashlib.sha256(prompt.encode()).hexdigest(),'retrieval_backend':self.settings.retrieval,'configuration_fingerprint':self.config_fingerprint,'data_fingerprint':self.data_fingerprint,'controlled_tool_failure':recovery},origin)
         successes=set();tool_count=0;inventory_calls=0
         try:
             async with httpx.AsyncClient(timeout=150,trust_env=False) as client:
@@ -46,7 +55,7 @@ class Runner:
                     if self.store.get(rid)['cancelled']:
                         self.store.status(rid,'cancelled');self.store.event(rid,'run_cancelled',{'reason':'Future calls stopped; incurred costs retained'},origin);return
                     body={'model':MODES[policy],'messages':messages,'max_tokens':3000,'metadata':{'run_id':rid}}
-                    if use_tools and case_id.startswith('bridge'):body['tools']=TOOLS
+                    if use_tools and (case_id.startswith('bridge') or case_id == 'custom'):body['tools']=TOOLS
                     response=await client.post(self.settings.gateway_url+'/v1/chat/completions',headers={'Authorization':'Bearer '+key},json=body)
                     if response.status_code!=200:raise RuntimeError('Gateway HTTP '+str(response.status_code))
                     result=response.json()
@@ -69,10 +78,12 @@ class Runner:
                         if self.store.get(rid)['cancelled']:break
                         tool_count+=1;fn=call.get('function',{});name=fn.get('name','')
                         try:
+                            if 'tools' not in body:
+                                raise ValueError('Tools disabled for this run')
                             args=json.loads(fn.get('arguments','{}'))
                             if name=='get_inventory':inventory_calls+=1
-                            if case_id=='bridge-recovery' and name=='get_inventory' and inventory_calls==1:
-                                output={'error':{'type':'ConnectionRefusedError','message':'Controlled fixture read failure; retry once.'},'retryable':True,'controlled':True}
+                            if recovery and name=='get_inventory' and inventory_calls==1:
+                                output=experiment.inventory_failure()
                             else:
                                 output=await asyncio.to_thread(self.tools.execute,name,args,participant)
                                 successes.add(name)

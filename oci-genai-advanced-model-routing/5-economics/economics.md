@@ -33,7 +33,7 @@ Compare complete tasks and preserve their quality outcomes. Keep model inference
 
 ## Task 2: Read the matched comparison
 
-1. Select **Delayed shipment · SH-204**, then open the **Policy economics** card. This section automatically aggregates the selected case's latest compatible configuration/data cohort; there is no manual run-picker.
+1. Select **Delayed shipment · SH-204**, then open the **Policy economics** card. This section automatically aggregates the selected case's latest compatible configuration/data cohort; the sample includes guided runs only. Lab 4 threshold experiments and custom questions have separate run IDs and individual costs.
 
 1. Read the three **Monthly outlook** cards. Each shows the measured total for its sample, projected monthly model spend and the difference from the fixed baseline when the samples are comparable. The bars use the same monthly scale. The illustrations in this lab use the recorded recovery case. Use your normal SH-204 results for the worksheet.
 
@@ -78,9 +78,43 @@ Compare complete tasks and preserve their quality outcomes. Keep model inference
 
 1. State whether each routing policy reduced cost per acceptable task or latency in your observation. Review prose and assumptions as well as the automated critical checks.
 
+1. In **Policy economics**, expand **What drove the cost?** Compare calls by model and input/output tokens. Use **Cost by model call** to find the most expensive turn in an individual run. Later calls can carry earlier tool results in their input.
+
+    **Recorded VM results.** A pass means the recommendation met the automated critical checks. Divide the total model spend for all attempts by the number of passing tasks. Mean task time includes every run from submission to completion, including runs that failed a check.
+
+    | Workload | Policy | Passed / attempted | Model cost / pass | Mean task time |
+    | --- | --- | ---: | ---: | ---: |
+    | Normal SH-204 | Fixed | 5 / 5 | $0.001566 | 10.4 s |
+    | Normal SH-204 | Trained | 4 / 5 | $0.001629 | 7.2 s |
+    | Normal SH-204 | Switchyard | 5 / 5 | $0.001518 | 9.8 s |
+    | Inventory-read recovery | Fixed | 4 / 4 | $0.001842 | 11.3 s |
+    | Inventory-read recovery | Trained | 4 / 4 | $0.001473 | 11.1 s |
+    | Inventory-read recovery | Switchyard | 4 / 4 | $0.001848 | 10.9 s |
+    | Both cases | Fixed | 9 / 9 | $0.001688 | 10.8 s |
+    | Both cases | Trained | 8 / 9 | $0.001551 | 8.9 s |
+    | Both cases | Switchyard | 9 / 9 | $0.001665 | 10.3 s |
+
+    The full sample contains five matched normal-shipment rounds and four matched recovery rounds. Each policy saw the same workload. Three new rounds per case used the current app build, with policy order rotated. The earlier build contributed two normal rounds and one recovery round. Two standalone Switchyard recovery runs lacked a corresponding fixed and trained run. Custom questions are outside the sample.
+
+    **Normal shipment.** Trained routing finished fastest and had the lowest total spend. One answer failed the JSON check. Switchyard passed all five and cost about 7% less per passing task than trained routing, while adding 2.6 seconds per task on average. A workflow that needs a machine-readable recommendation has a reason to pay the higher raw model cost here.
+
+    **Recovery.** All three policies passed four times. Switchyard cost about 25% more per pass than trained routing and saved only 0.11 seconds per task on average. The three rounds on the current build alone showed a different tradeoff: a roughly 2% premium and 2.46 seconds saved. The dashboard shows the current configuration. The table also includes the earlier matched rounds. Would either time saving matter for your workflow?
+
+    **Both cases.** Across nine tasks per policy, Switchyard and fixed each passed nine. Switchyard had slightly lower cost per pass and mean latency than fixed. Against trained routing, Switchyard delivered one additional pass for $0.002573 more total model spend and added about 1.4 seconds per task. Decide what a failed answer costs your business before valuing that extra pass. Repeated runs of one fictional shipment give you an estimate for this workload mix.
+
 1. Explain LiteLLM's common-integration/gateway role separately from Switchyard's history-informed selection. Neither technology requires you to report positive savings.
 
 1. Identify what else you would measure before expanding the workload: repeated cases, different run order, answer quality and all-in hosting costs.
+
+## Optional: Ask your own question
+
+1. Once you have recorded the guided comparison, select **Ask your own question** in **Scenario**. Leave **Use approved retail tools** enabled, choose a routing policy and type a question about the fictional shipment. For example, “For SH-204, why choose the DC transfer if West can also send 60 units?”
+1. Choose **Run request →**. Open **Model flight path** to see the selections, **Live trace** to inspect the tools actually called, and **Cost by model call** for charges and coverage. Different questions can use different tools.
+1. Open **Recommendation & evidence**. Check the answer against the tool results and record your own assessment beside **Human review required**. You can reopen the question from **Recent runs**. **Policy economics** continues to show the guided SH-204 sample. Verify that its run counts and measured totals match your worksheet.
+
+    ![Completed custom question showing five routing decisions, the individual model cost, human review and the separate guided policy totals](images/custom-question.jpg)
+
+    The recorded run read shipment, inventory, demand and policy. It skipped the bridge-options tool. If an answer makes a claim about freight, which source would you check before accepting it?
 
 ## Troubleshooting
 
