@@ -1,6 +1,7 @@
 """Four-model serving and metering for the optional portfolio exercise."""
 import asyncio
 import contextvars
+from copy import deepcopy
 import json
 import os
 import re
@@ -11,7 +12,7 @@ from pathlib import Path
 from decimal import Decimal, InvalidOperation
 
 from fastapi import HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import RedirectResponse
 from litellm import Router
 from litellm.integrations.custom_logger import CustomLogger
 from switchyard.libsy import CustomClassifierConfig, LlmClassifierConfig, LlmResponse, Step, algorithms
@@ -228,8 +229,11 @@ class Portfolio:
                 return selected, reason
         raise ValueError("No Switchyard outcome")
 
-    async def execute(self, policy, case, prompt, expected):
+    async def execute(self, policy, case, prompt, expected, progress=None):
         run = dict(policy=policy,case=case,prompt=prompt,candidates=list(MODELS.values()),calls=[],passed=False)
+        if progress is not None:
+            progress.update(run)
+            run = progress
         token = TRACE.set(run)
         start = time.monotonic()
         try:
@@ -249,7 +253,7 @@ class Portfolio:
 def install(app, identity, tools, config, budget, tasks):
     # Construct live clients only when a learner first requests the experiment.
     pilot = None
-    active = set()
+    active = {}
     db_path = Path(budget.path).with_name("portfolio.sqlite")
     def connect():
         return sqlite3.connect(db_path,timeout=10)
@@ -257,13 +261,18 @@ def install(app, identity, tools, config, budget, tasks):
         db.execute("CREATE TABLE IF NOT EXISTS trials(id INTEGER PRIMARY KEY, participant TEXT, result TEXT)")
     @app.get("/portfolio")
     def page():
-        return FileResponse(Path(__file__).parent/"static"/"portfolio.html")
+        return RedirectResponse("/?scenario=portfolio")
     @app.get("/api/portfolio")
-    def history(req:Request):
+    async def history(req:Request):
         user = identity(req)
         with connect() as db:
             rows = db.execute("SELECT result FROM trials WHERE participant=? ORDER BY id DESC LIMIT 100",(user,)).fetchall()
-        return {"active":user in active,"runs":[json.loads(r[0]) for r in rows]}
+        current = deepcopy(active.get(user))
+        if current:
+            answer = current.pop("answer_attempt", None)
+            if answer and current.get("selected"):
+                current["calls"].append(dict(answer, model=current["selected"]))
+        return {"active":user in active,"current":current,"runs":[json.loads(r[0]) for r in rows]}
     @app.post("/api/portfolio",status_code=202)
     async def submit(req:Request):
         nonlocal pilot
@@ -276,13 +285,13 @@ def install(app, identity, tools, config, budget, tasks):
         prompt,expected=task(body["case"],body["variant"],tools,user)
         async def run():
             try:
-                result=await pilot.execute(body["policy"],body["case"],prompt,expected)
+                result=await pilot.execute(body["policy"],body["case"],prompt,expected,active[user])
                 result["variant"]=body["variant"]
                 with connect() as db:
                     db.execute("INSERT INTO trials(participant,result) VALUES(?,?)",(user,json.dumps(result)))
             finally:
-                active.discard(user)
-        active.add(user)
+                active.pop(user, None)
+        active[user] = dict(variant=body["variant"], case=body["case"], policy=body["policy"], calls=[], status="running")
         future=asyncio.create_task(run())
         tasks.add(future)
         future.add_done_callback(tasks.discard)

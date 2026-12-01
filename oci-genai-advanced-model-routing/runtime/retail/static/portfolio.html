@@ -1,13 +1,1 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Four-model routing · Harbor Retail</title><link rel="stylesheet" href="/static/app.css"><link rel="stylesheet" href="/static/portfolio.css">
-<script defer src="/static/portfolio.js"></script></head><body><header><a class="brand" href="/">H<span>Harbor Retail</span></a><a href="/">Routing control room</a></header>
-<main><h1>Four-model routing</h1><p>Choose a request and compare how the policies select from the same four models.</p>
-<section id="pool" aria-label="Eligible answer models"></section>
-<form id="controls"><label>Request<select id="case"><option value="stock">One-line stock update</option><option value="language">Spanish supplier message</option><option value="extract">Structured shipment record</option><option value="plan">Constrained transfer plan</option></select></label>
-<label>Input<select id="variant"><option value="0">Variant A</option><option value="1">Variant B</option><option value="2">Variant C · alternate wording</option></select></label>
-<label>Policy<select id="policy"><option value="rules">LiteLLM · explicit rules</option><option value="switchyard">Switchyard · four-way classifier</option><option value="fixed">Fixed · GPT-OSS-120B</option></select></label><button id="submit">Run request</button></form>
-<p id="status" role="status"></p><section id="latest" hidden><h2>Latest flight path</h2><p id="reason"></p><div id="path"></div><p id="outcome"></p>
-<details><summary>Request and answer</summary><pre id="answer"></pre></details></section>
-<section><h2>Recent runs</h2><div class="scroll"><table><thead><tr><th>Request</th><th>Policy</th><th>Answer model</th><th>Checks</th><th>Elapsed</th><th>Total USD</th></tr></thead><tbody id="history"></tbody></table></div>
-<p>Cost includes metered classifier and answer tokens plus elapsed time on the shared VM. Spanish checks cover the shipment and arrival facts. Review the wording yourself. Portfolio runs are stored separately from Lab 5.</p></section></main></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/?scenario=portfolio"><title>Routing control room</title></head><body><a href="/?scenario=portfolio">Open four-model routing in the control room</a></body></html>

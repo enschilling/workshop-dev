@@ -21,7 +21,7 @@ Watch the selected model on every call. Hold the case, tools and data constant w
 
 1. Open the **Recent runs** card and select your completed routine request. Open **Live trace**, then **Inspect event** on **Model routing decision**. Find the policy/engine and `selected_model`.
 
-1. Close **Live trace**, then open the **Model flight path** card. Each numbered button represents one recorded routing decision. Select **1** and match the model ID beneath the map to `selected_model` in the trace. The first distinct model seen in a run takes the upper orbit. A second distinct model takes the lower orbit. Repeated selections light the same orbit. Read **After this selection** and check the answer in **Recommendation & evidence**. The routine question needs no inventory lookup and requires human review. In Task 3 you will use the same controls to inspect a failed read and its retry.
+1. Close **Live trace**, then open the **Model flight path** card. Each numbered button represents one recorded routing decision. Select **1** and match the model ID beneath the map to `selected_model` in the trace. Each labeled model has a fixed orbit. The illuminated path shows the selection at this step. Qwen and Gemini are available in the four-model exercise on enabled VMs. Read **After this selection** and check the answer in **Recommendation & evidence**. The routine question needs no inventory lookup and requires human review. In Task 3 you will use the same controls to inspect a failed read and its retry.
 
 1. Compare the responsibilities:
 
@@ -58,7 +58,7 @@ Watch the selected model on every call. Hold the case, tools and data constant w
 
 1. Follow **Inventory** in **Evidence collected** as it moves from **Read failed** to **Recovered**. The five stations show which sources have returned data through the selected step. Select a lit station to jump to its most recent read at that point. Can you find a decision where the model stayed the same but the evidence changed?
 
-    ![Recorded recovery run, decision 2 of 8. After get_inventory returned an error, Switchyard selected GPT-OSS-120B. The highlighted lower orbit and selected button identify the decision.](images/recovery-flight-path.png)
+    ![Recorded recovery run, decision 2 of 8. After get_inventory returned an error, Switchyard selected GPT-OSS-120B. The highlighted GPT-OSS-120B path and selected button identify the decision.](images/recovery-flight-path.png)
 
     In the pictured run, decision 1 selected GPT-OSS-20B. Decision 2 selected GPT-OSS-120B, which stayed selected for the remaining six decisions. Read your own trace to see whether you observed the same sequence.
 
@@ -104,19 +104,19 @@ Watch the selected model on every call. Hold the case, tools and data constant w
 
 ## Optional four-model routing experiment
 
-If your control room shows **Four-model routing** in the header, open it. All four answer models are eligible on every request.
+In the control room, choose **Lab 4 · Four-model routing** under **Scenario** if your VM offers it. LiteLLM rules and Switchyard can select any of the four answer models. Use the same dashboard cards throughout this exercise.
 
 1. Choose **Spanish supplier message**, **Variant A**, and **LiteLLM · explicit rules**. Run the request. Observe the selected model, elapsed time and total cost.
-1. Keep the input and select **Switchyard · four-way classifier**. Run it again. The flight path shows the classifier call and the answering call separately. Flash-Lite can perform both jobs.
+1. Keep the input and select **Switchyard · four-way classifier**. Run it again. Open **Model flight path** and step through **Classifier** and **Answer**. Open **Cost by model call** to inspect each charge and the allocated VM cost. Flash-Lite can perform both jobs.
 1. Switch to **Variant C · alternate wording** and run both policies again. Compare which model served the request and inspect the answer. The LiteLLM policy applies workshop-authored text rules. Switchyard validates a model-generated target against four configured groups. An unfamiliar phrase can send the two policies to different models.
 1. To reproduce the recording below, select **Structured shipment record** and **Variant C · alternate wording**. Run **LiteLLM · explicit rules**, then change only the policy to **Switchyard · four-way classifier** and run it again. Both requests ask for the same three shipment fields.
 
     ![The same SH-204 request goes directly to GPT-OSS-120B under LiteLLM rules. Switchyard calls Gemini Flash-Lite to classify the request, then GPT-OSS-20B to answer. The final frame compares classifier, answer and VM costs.](images/variant-c-shipment-routing.gif)
 
-    In the recording, the classifier added $0.00002790 in model usage, or about $0.00003289 including its share of VM time. The smaller answer model brought the full Switchyard request to $0.00010817, compared with $0.00014644 for the direct 120B call. Both recorded answers passed. If a live run fails, open **Request and answer**. The shipment-record check parses the entire answer as JSON. Markdown code fences cause a failure even when the three fields inside are correct. The final cost breakdown pauses for 14 seconds.
+    In the recording, the classifier added $0.00002790 in model usage, or about $0.00003289 including its share of VM time. The smaller answer model brought the full Switchyard request to $0.00010817, compared with $0.00014644 for the direct 120B call. Both recorded answers passed. If a live run fails, open **Recommendation & evidence**. The shipment-record check parses the entire answer as JSON. Markdown code fences cause a failure even when the three fields inside are correct. The final cost breakdown pauses for 14 seconds.
 
 1. Try a stock update, shipment record or transfer plan. For a cost and quality control, choose **Fixed · GPT-OSS-120B** on the same input. Total cost includes model usage and allocated VM time. Spanish checks cover shipment facts. Review the language yourself.
-1. Select **Routing control room** to resume the guided exercise. Portfolio history is separate from Lab 5.
+1. Select **Delayed shipment · SH-204** under **Scenario** to resume the guided exercise. Portfolio history is separate from Lab 5.
 
 ## Completion checkpoint and recap
 

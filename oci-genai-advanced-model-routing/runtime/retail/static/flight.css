@@ -41,26 +41,26 @@
 }
 .input-label { left: 11.75%; top: 55%; }
 .core-label { left: 40.375%; top: 72%; }
-.first-label { left: 78.125%; top: 33.5%; }
-.second-label { left: 78.125%; top: 85.5%; }
-.orbit-label { color: #b8c6d9; }
-.flight[data-lane="0"] .first-label, .flight[data-lane="1"] .second-label { color: #fff; }
-.destination { opacity: .42; }
-.dest-0, .orbit-0 { color: var(--ice); }
-.dest-1, .orbit-1 { color: var(--ember); }
+.destination { opacity: .75; }
 .selection-ring, .halo, .packet, .incoming { opacity: 0; }
 .orbit path, .incoming path { fill: none; stroke: currentColor; }
 .orbit .track { stroke-width: 1.2; opacity: .32; stroke-dasharray: 4 5; }
 .orbit .halo { filter: url(#beam-halo); stroke-width: 7; }
 .orbit .packet, .incoming path { stroke: #fff9da; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 6 104; stroke-dashoffset: 6; }
-.flight[data-lane="0"] .dest-0, .flight[data-lane="1"] .dest-1,
-.flight[data-lane="0"] .dest-0 .selection-ring, .flight[data-lane="1"] .dest-1 .selection-ring { opacity: 1; }
-.flight[data-lane="0"] .orbit-0 .track, .flight[data-lane="1"] .orbit-1 .track { opacity: 1; stroke-width: 2.5; stroke-dasharray: none; }
-.flight[data-lane="0"] .orbit-0 .halo, .flight[data-lane="1"] .orbit-1 .halo { opacity: .58; }
+.destination.lit, .destination.lit .selection-ring { opacity: 1; }
+.orbit.lit .track { opacity: 1; stroke-width: 2.5; stroke-dasharray: none; }
+.orbit.lit .halo { opacity: .58; }
+.outside:not(.lit):is(.destination,.orbit) { opacity:.24; }
+.sky-model { position:absolute; left:70%; right:1%; transform:translateY(-50%); font:600 clamp(11px,1.2vw,15px)/1.15 system-ui,sans-serif; }
+.sky-model small { display:block; margin-top:2px; font-size:.82em; color:#b8c7d9; }
+.sky-model.lit small { color:white; }
+.flight-scope,.portfolio-total { margin:0; padding:8px 24px; color:#d5e4f3; font-size:12px; background:#17253a; }
+.control-strip [hidden] { display:none !important; }
+@media(max-width:600px) { .flight-field { min-height:205px; } .flight-sky { position:absolute; inset:0; } }
 @media (prefers-reduced-motion: no-preference) {
   .flight.pulse .incoming { opacity: 1; }
   .flight.pulse .incoming path { animation: flight-packet .45s ease-in forwards; }
-  .flight.pulse[data-lane="0"] .orbit-0 .packet, .flight.pulse[data-lane="1"] .orbit-1 .packet {
+  .flight.pulse .orbit.lit .packet {
     opacity: 1; animation: flight-packet .95s .4s ease-out both;
   }
 }
