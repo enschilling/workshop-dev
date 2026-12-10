@@ -1,0 +1,18 @@
+{
+  "workshoptitle": "Build AI Agents with SQL, RAG, and Ontologies in Oracle AI Data Platform",
+  "help": "",
+  "tutorials": [
+    {
+      "title": "Introduction",
+      "filename": "../../introduction.md"
+    },
+    {
+      "title": "Foundation Lab 2: Build and Deploy the Agent",
+      "filename": "../../pilot-guide.md"
+    },
+    {
+      "title": "Lab 3 Handoff",
+      "filename": "../../lab-3-handoff.md"
+    }
+  ]
+}
