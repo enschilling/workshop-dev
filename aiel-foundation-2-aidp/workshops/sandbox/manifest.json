@@ -1,18 +1,39 @@
 {
   "workshoptitle": "Build AI Agents with SQL, RAG, and Ontologies in Oracle AI Data Platform",
-  "help": "",
+  "help": "livelabs-help-oci_us@oracle.com",
   "tutorials": [
     {
       "title": "Introduction",
       "filename": "../../introduction.md"
     },
     {
-      "title": "Foundation Lab 2: Build and Deploy the Agent",
-      "filename": "../../pilot-guide.md"
+      "title": "Get Started",
+      "filename": "https://livelabs.oracle.com/cdn/common/labs/cloud-login/cloud-login-livelabs2.md"
     },
     {
-      "title": "Lab 3 Handoff",
-      "filename": "../../lab-3-handoff.md"
+      "title": "Lab 1: Connect to the Lakehouse",
+      "filename": "../../1-connect-lakehouse/connect-lakehouse.md"
+    },
+    {
+      "title": "Lab 2: Build the Agent Flow",
+      "filename": "../../2-build-agent-flow/build-agent-flow.md"
+    },
+    {
+      "title": "Lab 3: Validate Engineering Evidence",
+      "filename": "../../3-validate-evidence/validate-evidence.md"
+    },
+    {
+      "title": "Lab 4: Deploy the Agent and Save the Handoff",
+      "filename": "../../4-deploy-agent/deploy-agent.md"
+    },
+    {
+      "title": "Workshop Recap",
+      "filename": "../../99-workshop-recap/workshop-recap.md"
+    },
+    {
+      "title": "Need Help?",
+      "filename": "https://livelabs.oracle.com/cdn/common/labs/need-help/need-help-freetier.md"
     }
-  ]
+  ],
+  "description": "Start in a prepared LiveLabs Sandbox. Build and deploy an AI Data Platform agent that uses Oracle SQL, RAG and an ontology to investigate Asterion Racing engineering evidence."
 }

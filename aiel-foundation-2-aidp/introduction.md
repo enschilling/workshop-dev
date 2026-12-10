@@ -1,18 +1,38 @@
 # Build AI Agents with SQL, RAG, and Ontologies in Oracle AI Data Platform
 
-## Foundation Lab 2 · 75 minutes
+## Introduction
 
-Asterion Racing needs an evidence-backed design choice after a fuel pump exceeded its temperature limit. Use the view you created in Lab 1 to build a visual Oracle AI Data Platform agent that retrieves the observed lap, compares prepared simulations, and cites the checks that apply to each Design B kit.
+Asterion Racing needs an evidence-backed design choice after a fuel pump exceeded its temperature limit. Use the Lakehouse view in your reservation to build a visual Oracle AI Data Platform agent that retrieves the observed lap, compares prepared simulations, and cites the checks that apply to each Design B kit.
 
-### What you will do
+Estimated Workshop Time: 75 minutes
 
-1. Connect the Lab 1 Lakehouse view through the AIDP external catalog.
+### Objectives
+
+1. Connect the saved Lakehouse view through the AIDP external catalog.
 2. Build an Agent Flow with three Oracle SQL tools and a RAG tool.
 3. Trace Design B through a prepared ontology, verify its test-plan citation, and check a Deep Insights comparison against SQL.
-4. Deploy the Agent Flow and save its editable reference and Chat endpoint for Lab 3.
+4. Deploy the Agent Flow and save its editable reference and Chat endpoint for the next Foundation session.
 
-### Before you begin
+### Prerequisites
 
-Keep the same assigned reservation from Lab 1. Have your Lab 1 checkpoint available, including the assigned schema and the AIEL_PUMP_LAPS view. The facilitator will provide the catalog name, active AI Compute, model, knowledge base, prepared ontology, Deep Insights agent, and endpoint test client. If you are joining an independent rehearsal without Lab 1, use the facilitator's recovery view.
+An assigned LiveLabs Sandbox reservation and basic familiarity with SQL are enough to start. The reservation supplies the Lakehouse schema and `AIEL_PUMP_LAPS` view, along with an external catalog, active AI Compute, the assigned model, and an indexed knowledge base. The facilitator provides the demo and endpoint access details. Attendees who bring a compatible view from Foundation Session 1 may use that view in the same reservation.
 
 **Review draft.** The guided path and workshop fixtures are ready for review. OCI console labels, screenshots, and run time will be captured during the live rehearsal.
+
+### Workshop sequence
+
+Complete the shared **Get Started** instructions before the facilitated session. Open the reservation assigned to this workshop. If the Foundation track uses the same reservation across sessions, reopen that reservation.
+
+| Lab | Estimated Time |
+| --- | ---: |
+| Lab 1: Connect to the Lakehouse | 5 minutes |
+| Lab 2: Build the Agent Flow | 30 minutes |
+| Lab 3: Validate Engineering Evidence | 20 minutes |
+| Lab 4: Deploy the Agent and Save the Handoff | 20 minutes |
+
+This workshop is the second session of the Foundation track. Its four LiveLabs lab numbers are local to this workshop.
+
+## Acknowledgements
+
+- AIEL AI Builders Foundation workshop team
+- Workbench workflow adapted from the WMS 12046 Construction Engineering workshop
