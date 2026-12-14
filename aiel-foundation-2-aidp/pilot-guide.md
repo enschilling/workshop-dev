@@ -4,11 +4,11 @@
 
 Use the [LiveLabs Sandbox draft](workshops/sandbox/index.html) or open the individual lab guides below.
 
-Estimated Time: 75 minutes
+Estimated Time: 85–90 minutes of active work, plus service waits. The delivery target is 75 minutes, pending manual review.
 
 ### Objectives
 
-- Connect the Lakehouse data, build and validate the Agent Flow, and save its deployed endpoint for the next session.
+- Build and deploy an Agent Flow, create and test an ontology-backed Deep Insights Agent, and save the Agent Flow endpoint for the next session.
 
 ### Prerequisites
 
@@ -16,10 +16,9 @@ Estimated Time: 75 minutes
 
 ## Labs
 
-1. [Connect to the Lakehouse](1-connect-lakehouse/connect-lakehouse.md)
-2. [Build the Agent Flow](2-build-agent-flow/build-agent-flow.md)
-3. [Validate Engineering Evidence](3-validate-evidence/validate-evidence.md)
-4. [Deploy the Agent and Save the Handoff](4-deploy-agent/deploy-agent.md)
+1. [Build the Agent Flow](1-build-agent-flow/build-agent-flow.md)
+2. [Validate Evidence with an Ontology and Deep Insights](2-validate-evidence/validate-evidence.md)
+3. [Deploy the Agent and Save the Handoff](3-deploy-agent/deploy-agent.md)
 
 ## Acknowledgements
 

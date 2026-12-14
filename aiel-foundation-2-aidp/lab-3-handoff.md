@@ -1,6 +1,6 @@
 # Bring your deployed agent to Foundation Session 3
 
-Estimated Time: Included in the final 5 minutes of Lab 4
+Estimated Time: Included in the final 5 minutes of Lab 3
 
 ### Objectives
 

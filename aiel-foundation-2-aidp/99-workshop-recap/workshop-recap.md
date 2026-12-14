@@ -4,7 +4,7 @@
 
 Review the evidence you collected and check the artifacts you will use in the next Foundation session.
 
-Estimated Time: Included in the final 5 minutes of Lab 4
+Estimated Time: Included in the final 5 minutes of Lab 3
 
 ### Objectives
 
@@ -13,16 +13,15 @@ Estimated Time: Included in the final 5 minutes of Lab 4
 
 ### Prerequisites
 
-- Complete Lab 4 and save your private Foundation checkpoint.
+- Complete Lab 3 and save your private Foundation checkpoint.
 
 ## What you built
 
 | Lab | Evidence or artifact |
 | --- | --- |
-| Lab 1 | The existing Lakehouse view is reachable from the assigned AIDP external catalog. |
-| Lab 2 | The editable agent connects three SQL tools and a RAG tool. Its first test returns 138 °C against a 125 °C limit. |
-| Lab 3 | SQL, the ontology and TP-B-01 agree on the required bracket and both checks. The simulation shows B is the lightest qualifying design. |
-| Lab 4 | The flow is deployed, verified through the authenticated client where available, and saved in the learner checkpoint. |
+| Lab 1 | You checked the prepared data in Workbench and built an Agent Flow that returns 138 °C against a 125 °C limit. |
+| Lab 2 | You verified the required bracket and checks, deployed your simulation ontology and used your Deep Insights Agent to confirm that B is the lightest qualifying design. |
+| Lab 3 | You deployed the SQL-and-RAG Agent Flow, verified its endpoint and saved the learner checkpoint. |
 
 ## Finish the workshop
 

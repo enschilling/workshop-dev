@@ -1,4 +1,4 @@
-# Lab 4: Deploy the Agent and Save the Handoff
+# Lab 3: Deploy the Agent and Save the Handoff
 
 ## Introduction
 
@@ -14,15 +14,15 @@ Estimated Time: 20 minutes
 
 ### Prerequisites
 
-- The validated Agent Flow from Lab 3 of this workshop.
+- The validated Agent Flow from Lab 2 of this workshop.
 - Assigned AI Compute, deployment authorization and the event endpoint test client.
 - The private checkpoint location assigned with your reservation.
 
 ## Task 1: Deploy and verify the Agent Flow
 
-1. Reopen your editable `Asterion Design Review` flow and click **Deploy**. Select the assigned AI Compute and the facilitator’s authorization option. For an AIDP-authorized deployment, select **AIDP** and confirm the **Run as** identity supplied for the reservation. [Oracle agent deployment documentation](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/agent-flow-deployment.html)
-2. Wait for deployment. On **Details**, verify **DEPLOYED** and copy the **Chat endpoint URL**. Keep the editable Workbench flow link or assigned flow reference as well.
-3. In the facilitator’s authenticated endpoint client, select your Chat endpoint and ask “For Design B, which bracket and physical checks should we plan for, and which document defines the checks?” Verify `BRACKET-B`, both checks, and `TP-B-01`. If the client is unavailable, use the Playground to verify the content and record the endpoint invocation as pending.
+1. In the Workbench navigation under **Workspace**, click **Agents**, then click `Asterion_Design_Review`. Click **Deploy** to open **Deploy Agent**. Open **Active AI compute** and click the compute assigned to your reservation. Select **AIDP**. Under **Run as**, select the identity assigned by the facilitator. The rehearsal used `asterion_compute` and **Yourself**. Click **Deploy** in the dialog. [Oracle agent deployment documentation](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/agent-flow-deployment.html)
+2. Wait for the deployment success notification. Click the flow's **Details** tab. Confirm **Status** is **DEPLOYED**, **Deployed AI Compute** shows the assigned compute as active, and **Agent flow authentication & authorization** shows **AIDP**. Copy **Chat endpoint URL**. Keep the editable Workbench flow link or assigned flow reference as well.
+3. In the facilitator’s OCI-authenticated endpoint client, select your Chat endpoint and ask “For Design B, which bracket and physical checks should we plan for, and which document defines the checks?” Verify `BRACKET-B`, both checks, and `TP-B-01`. If the client is unavailable, use Playground to verify the content and record the endpoint invocation as pending. [Oracle instructions for invoking a deployed agent](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/invoke-deployed-agent.html)
 
 ## Task 2: Save the handoff for the next Foundation session
 
