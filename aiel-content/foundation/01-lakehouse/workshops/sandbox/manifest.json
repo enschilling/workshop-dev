@@ -1,0 +1,15 @@
+{
+  "workshoptitle": "Prepare and Explore Data with SQL and AI in Oracle AI Lakehouse",
+  "help": "livelabs-help-oci_us@oracle.com",
+  "tutorials": [
+    {
+      "title": "Prepare and Explore Data with SQL and AI in Oracle AI Lakehouse",
+      "filename": "../../lab.md"
+    },
+    {
+      "title": "Need Help?",
+      "filename": "https://livelabs.oracle.com/cdn/common/labs/need-help/need-help-freetier.md"
+    }
+  ],
+  "description": "Transform Iceberg telemetry, save a learner-owned SQL view and verify an engineering sourcing decision."
+}

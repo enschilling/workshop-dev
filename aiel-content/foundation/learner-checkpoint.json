@@ -1,0 +1,14 @@
+{
+  "version": "2026-12-09.1",
+  "case_id": "ASTERION-R1",
+  "review_id": "EC-204",
+  "learner_id": "",
+  "foundation": {
+    "schema": "",
+    "view": "AIEL_PUMP_LAPS",
+    "telemetry_path": "",
+    "external_catalog": "",
+    "flow_ref": "",
+    "endpoint": ""
+  }
+}
