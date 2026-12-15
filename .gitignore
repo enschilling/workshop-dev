@@ -1,0 +1,9 @@
+.venv*/
+
+/aiel-content/shared/
+/aiel-content/**/HANDOFF.md
+/aiel-content/**/handoff.json
+/aiel-content/**/SESSION_CHECKPOINT.md
+/aiel-content/**/*checkpoint*.json
+/aiel-content/**/requirements*.txt
+/aiel-content/**/requirements*.in

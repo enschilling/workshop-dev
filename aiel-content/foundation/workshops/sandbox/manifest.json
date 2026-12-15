@@ -1,0 +1,27 @@
+{
+  "workshoptitle": "AI Builders Foundation",
+  "help": "livelabs-help-oci_us@oracle.com",
+  "description": "Prepare Iceberg telemetry in Oracle AI Lakehouse, then use SQL and engineering evidence in an Oracle AI Data Platform agent.",
+  "tutorials": [
+    {
+      "title": "Workshop 1 · Lab 1: Prepare Lakehouse Data",
+      "filename": "../../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md"
+    },
+    {
+      "title": "Workshop 2 · Lab 1: Build the Agent Flow",
+      "filename": "../../02-01-build-agent-flow/build-agent-flow.md"
+    },
+    {
+      "title": "Workshop 2 · Lab 2: Validate Engineering Evidence",
+      "filename": "../../02-02-validate-evidence/validate-evidence.md"
+    },
+    {
+      "title": "Workshop 2 · Lab 3: Deploy and Reopen the Agent",
+      "filename": "../../02-03-deploy-agent/deploy-agent.md"
+    },
+    {
+      "title": "Need Help?",
+      "filename": "https://livelabs.oracle.com/cdn/common/labs/need-help/need-help-livelabs.md"
+    }
+  ]
+}

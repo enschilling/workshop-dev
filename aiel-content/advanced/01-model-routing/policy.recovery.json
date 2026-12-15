@@ -1,9 +1,0 @@
-{
-  "tool_route": "oci-review-tools",
-  "lookup_examples": [
-    "added mass for design",
-    "how much extra weight",
-    "mass penalty"
-  ],
-  "lookup_threshold": 0.5
-}
