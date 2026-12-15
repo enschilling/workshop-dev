@@ -1,0 +1,35 @@
+{
+  "capable": {
+    "params": {
+      "model": "oci/google.gemini-2.5-pro",
+      "oci_region": "REPLACE",
+      "oci_compartment_id": "REPLACE"
+    },
+    "capabilities": [
+      "image",
+      "tools"
+    ],
+    "rates": null
+  },
+  "efficient": {
+    "params": {
+      "model": "oci/openai.gpt-oss-20b",
+      "oci_region": "REPLACE",
+      "oci_compartment_id": "REPLACE"
+    },
+    "capabilities": [],
+    "rates": null
+  },
+  "fallback": {
+    "params": {
+      "model": "oci/google.gemini-2.5-flash",
+      "oci_region": "REPLACE",
+      "oci_compartment_id": "REPLACE"
+    },
+    "capabilities": [
+      "image",
+      "tools"
+    ],
+    "rates": null
+  }
+}

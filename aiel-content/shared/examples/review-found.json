@@ -1,0 +1,16 @@
+{
+  "case_id": "ASTERION-R1",
+  "learner_id": "example-learner",
+  "review_id": "EC-204",
+  "design": "B",
+  "decision_sources": [
+    "SIM-B",
+    "EC-204"
+  ],
+  "plan_status": "found",
+  "plan_id": "TP-B-01",
+  "required_checks": [
+    "Mounting inspection",
+    "Leak test"
+  ]
+}

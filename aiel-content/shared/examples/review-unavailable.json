@@ -1,0 +1,13 @@
+{
+  "case_id": "ASTERION-R1",
+  "learner_id": "example-learner",
+  "review_id": "EC-204",
+  "design": "B",
+  "decision_sources": [
+    "SIM-B",
+    "EC-204"
+  ],
+  "plan_status": "unavailable",
+  "plan_id": null,
+  "required_checks": []
+}

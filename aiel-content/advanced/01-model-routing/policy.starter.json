@@ -1,0 +1,8 @@
+{
+  "tool_route": "oci-review-tools",
+  "lookup_examples": [
+    "how much added mass",
+    "what is the extra weight"
+  ],
+  "lookup_threshold": 1
+}

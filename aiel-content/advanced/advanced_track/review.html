@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asterion Design Review</title>
+<style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#183137;background:#eef4f3}
+  body{margin:0}
+  main{max-width:760px;margin:8vh auto;padding:clamp(24px,6vw,52px);background:white;border-top:5px solid #16705f}
+  h1,h2{line-height:1.2}
+  form{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  input,button{font:inherit;padding:8px 12px;border:1px solid #758e8b;border-radius:4px}
+  button{background:#146759;color:white;cursor:pointer}
+  #sources{font-family:ui-monospace,monospace}
+  section{border-top:1px solid #cddbd8;margin-top:24px;padding-top:16px}
+</style>
+<main>
+  <h1>Asterion Design Review</h1>
+  <form id="open"><label for="id">Review ID</label><input id="id" required pattern="[a-f0-9]{32}" autocomplete="off"><button>Open review</button></form>
+  <p id="status" role="status"></p>
+  <section id="review" hidden>
+    <h2 id="design"></h2>
+    <p id="owner"></p>
+    <h3>Decision sources</h3>
+    <p id="sources"></p>
+    <h3>Current test plan</h3>
+    <p id="plan"></p>
+    <ul id="checks"></ul>
+  </section>
+</main>
+<script>
+  const get = id => document.getElementById(id);
+  let activeRequest = 0;
+
+  async function load(id) {
+    const request = ++activeRequest;
+    get('review').hidden = true;
+    get('status').textContent = 'Loading review…';
+    try {
+      const response = await fetch('./api/reviews/' + encodeURIComponent(id), {cache:'no-store'});
+      if (!response.ok) {
+        throw new Error(response.status === 404 ? 'Review not found.' : 'Review service unavailable.');
+      }
+      const data = await response.json();
+      if (request !== activeRequest) return;
+      get('design').textContent = 'Design ' + data.design;
+      get('owner').textContent = data.case_id + ' · ' + data.learner_id;
+      get('sources').textContent = data.decision_sources.join(', ');
+      get('plan').textContent = {found:data.plan_id, absent:'No current plan found.', unavailable:'Plan lookup unavailable.'}[data.plan_status];
+      get('checks').replaceChildren(...data.required_checks.map(check => {
+        const item = document.createElement('li');
+        item.textContent = check;
+        return item;
+      }));
+      get('status').textContent = '';
+      get('review').hidden = false;
+    } catch (error) {
+      if (request === activeRequest) get('status').textContent = error.message;
+    }
+  }
+
+  get('open').addEventListener('submit', event => {
+    event.preventDefault();
+    const id = get('id').value;
+    history.replaceState(null, '', '?id=' + encodeURIComponent(id));
+    load(id);
+  });
+  const saved = new URLSearchParams(location.search).get('id');
+  if (saved && /^[a-f0-9]{32}$/.test(saved)) {
+    get('id').value = saved;
+    load(saved);
+  }
+</script>
+</html>

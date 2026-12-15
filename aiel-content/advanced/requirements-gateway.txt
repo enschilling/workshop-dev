@@ -1,0 +1,4 @@
+litellm==1.102.0
+oci==2.193.0
+fastapi==0.165.0
+uvicorn==0.55.0
