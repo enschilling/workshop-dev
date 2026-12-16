@@ -1,39 +1,39 @@
 {
   "workshoptitle": "AI Builders Advanced",
   "help": "livelabs-help-oci_us@oracle.com",
-  "description": "Optimize OCI inference with LiteLLM, then use Oracle AI Database vector search and memory in a Python agent.",
+  "description": "Build one Asterion agent with OCI Enterprise AI and Oracle AI Database 26ai, then optimize its OCI inference with LiteLLM.",
   "tutorials": [
     {
       "title": "Overview and Highlights",
       "filename": "../../00-overview/overview.md"
     },
     {
-      "title": "Workshop 1 · Lab 1: Verify Evidence and Create the Structured Store",
-      "filename": "../../01-01-benchmark-inference/benchmark-inference.md"
+      "title": "Workshop 1 · Lab 1: Verify OCI Enterprise AI Evidence",
+      "filename": "../../01-01-verify-enterprise-evidence/verify-enterprise-evidence.md"
     },
     {
-      "title": "Workshop 1 · Lab 2: Launch the Asterion Sample App",
-      "filename": "../../01-02-edit-routing-policy/edit-routing-policy.md"
+      "title": "Workshop 1 · Lab 2: Build the Asterion Agent",
+      "filename": "../../01-02-build-asterion/build-asterion.md"
     },
     {
-      "title": "Workshop 1 · Lab 3: Compare Three LiteLLM Routing Configurations",
-      "filename": "../../01-03-verify-fallback/verify-fallback.md"
+      "title": "Workshop 1 · Lab 3: Follow the Graph and Save a Review",
+      "filename": "../../01-03-save-asterion-review/save-asterion-review.md"
     },
     {
-      "title": "Workshop 2 · RAG and Memory",
+      "title": "Workshop 2 · Model Routing",
       "filename": "../../02-00-workshop-transition/workshop-transition.md"
     },
     {
-      "title": "Workshop 2 · Lab 1: Ground the Python Agent",
-      "filename": "../../02-01-ground-python-agent/ground-python-agent.md"
+      "title": "Workshop 2 · Lab 1: Open Asterion and Measure the Baseline",
+      "filename": "../../02-01-open-routing-app/open-routing-app.md"
     },
     {
-      "title": "Workshop 2 · Lab 2: Compare Durable Recall",
-      "filename": "../../02-02-compare-durable-recall/compare-durable-recall.md"
+      "title": "Workshop 2 · Lab 2: Compare Three LiteLLM Configurations",
+      "filename": "../../02-02-compare-routing/compare-routing.md"
     },
     {
-      "title": "Workshop 2 · Lab 3: Reopen the Saved Review",
-      "filename": "../../02-03-reopen-saved-review/reopen-saved-review.md"
+      "title": "Workshop 2 · Lab 3: Verify the Tool Route and Reopen Asterion",
+      "filename": "../../02-03-review-routing/review-routing.md"
     },
     {
       "title": "End-of-Day Recap",

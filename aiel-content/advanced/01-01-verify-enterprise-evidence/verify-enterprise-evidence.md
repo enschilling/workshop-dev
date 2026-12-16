@@ -1,10 +1,8 @@
-# Workshop 1 Lab 1: Verify Evidence and Create the Structured Store
+# Workshop 1 Lab 1 — Verify OCI Enterprise AI Evidence
 
 ## Introduction
 
-In **Optimize AI Inference Cost and Performance with LiteLLM on OCI**, you launch an Asterion engineering review app and compare routing configurations on the same engineering requests. The app reads PDF passages from OCI Generative AI and simulation rows from a governed Oracle AI Database view. LiteLLM selects the OCI deployment that generates the answer.
-
-The managed unstructured store lets the Launch app search its small PDF collection without a custom embedding pipeline. The structured semantic store helps the app generate SQL against the governed simulation view. The resulting rows still come from Oracle AI Database. Keep those two evidence paths fixed as you change the inference route. In Workshop 2, you’ll use the same engineering sources and implement retrieval and memory in the Python agent. [OCI Generative AI vector stores](https://docs.oracle.com/en-us/iaas/Content/generative-ai/use-vector-store.htm)
+In **Build AI Agents in Python with Oracle AI Database for RAG and Memory**, you build one Asterion engineering review app. Start by giving it a managed path to the private Asterion PDFs and a governed simulation view. The unstructured vector store handles document ingestion and search. The structured semantic store generates SQL from the view semantics, and Oracle AI Database supplies the rows. These same paths will remain fixed for the Workshop 2 model routing experiment. [OCI Generative AI vector stores](https://docs.oracle.com/en-us/iaas/Content/generative-ai/use-vector-store.htm)
 
 Estimated Time: 20 minutes of the 75-minute workshop.
 
@@ -21,9 +19,8 @@ Open the assigned Sandbox. Use the supplied project and vector store details, Da
 
 Spend the first five minutes in the facilitator's **Finished reference app**.
 
-1. Select **Pump chart** under **Try a prompt** and click **Send**. Find 138 °C at lap 46 and the 125 °C limit in the displayed chart.
-2. Select **Sourcing recommendation**. Expand **Engineering evidence** and see which passage and simulation rows the app supplied to the model.
-3. Find the deployment ID and gateway call ID under **Inference metrics and gateway trace identifiers**. You will use those values to identify the serving deployment during your own tests.
+1. Open **Agent journey**. Run **OCI Enterprise AI** and inspect its two evidence paths.
+2. Run **Saved review** using the facilitator's sample review link. Inspect the selected design, current test plan, and the two release checks.
 
 ## Task 2: Verify the Terraform resources
 
@@ -42,9 +39,15 @@ Open the assigned region and the reservation compartment in the OCI Console. The
 4. Test both connections, then create the store. Wait until the store is **Active** and semantic enrichment is complete. The Asterion schema exposes `ASTERION_GOLD_SIMULATIONS` to the semantic store.
 5. Copy the full structured semantic store OCID from its details page. It begins with `ocid1.generativeaisemanticstore`. Keep it with the project OCID and unstructured vector store ID in your reservation notes.
 
+6. If enrichment is still pending when Lab 2 begins, use the facilitator's enriched recovery store for the same reservation schema. Record the store OCID you actually use.
+
 [Oracle documentation for creating vector stores](https://docs.oracle.com/en-us/iaas/Content/generative-ai/create-vector-store.htm)
 
-Continue to [Lab 2](../01-02-edit-routing-policy/edit-routing-policy.md).
+## Check your work
+
+You have an active project, three completed document files, and an enriched structured store. Keep both store IDs and the project OCID with your private Launch configuration.
+
+Continue to [Lab 2](../01-02-build-asterion/build-asterion.md).
 
 ## Acknowledgements
 
