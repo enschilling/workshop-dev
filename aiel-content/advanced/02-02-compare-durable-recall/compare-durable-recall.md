@@ -4,13 +4,17 @@
 
 Approve Design B using the engineering evidence. Compare two fresh conversations and follow the current test-plan requirements back to Oracle AI Database.
 
-**Time** | 35 minutes
+Estimated Time: 35 minutes
 
 ### Objectives
 
 - Save the verified decision using Oracle AI Agent Memory and retain its evidence in the review.
 - Hold inference settings fixed while testing durable recall.
 - Identify the requirements in the current test-plan passage.
+
+### Prerequisites
+
+Complete Lab 1 in the assigned notebook. Keep the simulation results and report passage available, and use the provisioned Agent Memory store.
 
 ## Task 1: Verify and save the sourcing decision
 
@@ -38,3 +42,7 @@ Approve Design B using the engineering evidence. Compare two fresh conversations
 3. Run the prepared absent-plan check for Design A. Verify the returned requirements list is empty. A lookup failure also leaves the checks list empty and reports the plan unavailable.
 
 Continue to [Lab 3](../02-03-reopen-saved-review/reopen-saved-review.md).
+
+## Acknowledgements
+
+- AI Experience Live workshop team and Oracle LiveLabs.

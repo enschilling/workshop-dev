@@ -4,12 +4,16 @@
 
 Open your saved Design B review through the live Python agent. Verify that the review belongs to your authenticated learner and supplies the current plan on every read.
 
-**Time** | 15 minutes
+Estimated Time: 15 minutes
 
 ### Objectives
 
 - Reopen a saved review from a fresh browser session.
 - Check learner isolation and leave the working review available for Tech Trek.
+
+### Prerequisites
+
+Save the review in Lab 2. Have its review ID and your assigned Sandbox review credentials.
 
 ## Task 1: Open the live review
 
@@ -23,4 +27,8 @@ Open your saved Design B review through the live Python agent. Verify that the r
 2. If your own review cannot be reopened, use the recovery review supplied for your learner. Confirm its decision and sources, and record that you used recovery.
 3. Finish the notebook and keep the same reservation, saved review ID, and authenticated URL for Tech Trek.
 
-You have a saved inference route and a callable Asterion review.
+When you finish Tech Trek, continue to the [end-of-day recap](../99-end-of-day-recap/end-of-day-recap.md).
+
+## Acknowledgements
+
+- AI Experience Live workshop team and Oracle LiveLabs.

@@ -4,28 +4,40 @@
   "description": "Optimize OCI inference with LiteLLM, then use Oracle AI Database vector search and memory in a Python agent.",
   "tutorials": [
     {
-      "title": "Workshop 1 \u00b7 Lab 1: Benchmark Inference",
+      "title": "Overview and Highlights",
+      "filename": "../../00-overview/overview.md"
+    },
+    {
+      "title": "Workshop 1 · Lab 1: Benchmark Inference",
       "filename": "../../01-01-benchmark-inference/benchmark-inference.md"
     },
     {
-      "title": "Workshop 1 \u00b7 Lab 2: Edit the LiteLLM Routing Policy",
+      "title": "Workshop 1 · Lab 2: Edit the LiteLLM Routing Policy",
       "filename": "../../01-02-edit-routing-policy/edit-routing-policy.md"
     },
     {
-      "title": "Workshop 1 \u00b7 Lab 3: Verify Fallback and Save the Route",
+      "title": "Workshop 1 · Lab 3: Verify Fallback and Save the Route",
       "filename": "../../01-03-verify-fallback/verify-fallback.md"
     },
     {
-      "title": "Workshop 2 \u00b7 Lab 1: Ground the Python Agent",
+      "title": "Workshop 2 · RAG and Memory",
+      "filename": "../../02-00-workshop-transition/workshop-transition.md"
+    },
+    {
+      "title": "Workshop 2 · Lab 1: Ground the Python Agent",
       "filename": "../../02-01-ground-python-agent/ground-python-agent.md"
     },
     {
-      "title": "Workshop 2 \u00b7 Lab 2: Compare Durable Recall",
+      "title": "Workshop 2 · Lab 2: Compare Durable Recall",
       "filename": "../../02-02-compare-durable-recall/compare-durable-recall.md"
     },
     {
-      "title": "Workshop 2 \u00b7 Lab 3: Reopen the Saved Review",
+      "title": "Workshop 2 · Lab 3: Reopen the Saved Review",
       "filename": "../../02-03-reopen-saved-review/reopen-saved-review.md"
+    },
+    {
+      "title": "End-of-Day Recap",
+      "filename": "../../99-end-of-day-recap/end-of-day-recap.md"
     },
     {
       "title": "Need Help?",

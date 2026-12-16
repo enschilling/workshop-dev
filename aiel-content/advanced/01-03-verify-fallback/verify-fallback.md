@@ -4,12 +4,16 @@
 
 Trigger a controlled primary failure, inspect the compatible fallback, and verify that a fresh Python process can use your exported tool route.
 
-**Time** | 23 minutes
+Estimated Time: 23 minutes
 
 ### Objectives
 
 - Verify the attempted route and actual serving model after a controlled failure.
 - Save your policy and validate a simulation tool-call continuation from a fresh client.
+
+### Prerequisites
+
+Complete Lab 2 and keep the active routing policy and the fixed-model results in your assigned Sandbox.
 
 ## Task 1: Trigger a controlled fallback
 
@@ -42,4 +46,8 @@ Trigger a controlled primary failure, inspect the compatible fallback, and verif
 
 Keep `state/handoff.json`, `state/policy.json`, and the trace evidence in your reservation. If your active policy becomes unusable, restore the facilitator-approved recovery policy from `01-model-routing/policy.recovery.json` into `state/active-policy.json`. Export the restored configuration and repeat the fresh-client check before moving on.
 
-Continue to [Workshop 2 Lab 1](../02-01-ground-python-agent/ground-python-agent.md).
+Continue to the [Workshop 2 transition](../02-00-workshop-transition/workshop-transition.md).
+
+## Acknowledgements
+
+- AI Experience Live workshop team and Oracle LiveLabs.

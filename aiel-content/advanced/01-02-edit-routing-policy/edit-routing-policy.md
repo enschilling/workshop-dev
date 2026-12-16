@@ -4,12 +4,16 @@
 
 Change the learner gateway's policy so the efficient model handles the added-mass lookup. The rule runs in the LiteLLM router. The application sends the same case payloads to the policy group.
 
-**Time** | 34 minutes
+Estimated Time: 34 minutes
 
 ### Objectives
 
 - Edit the LiteLLM policy and verify which deployment handled each request.
 - Compare the baseline and routed answers against the same quality rubric, latency measure, and price basis.
+
+### Prerequisites
+
+Complete Lab 1 and keep the three baseline results. Use the same learner gateway and Python workspace.
 
 ## Task 1: Edit the learner policy
 
@@ -43,3 +47,7 @@ Keep the prompts, evidence, and generation settings fixed. Use the [same rubric 
 Use the rate that applies to each serving model and its reported input and output usage. If a case includes chargeable retries, count their reported usage in the estimate. Keep missing data marked **Unknown**. Explain one routing choice you would keep based on quality, latency, and estimated cost.
 
 Continue to [Lab 3](../01-03-verify-fallback/verify-fallback.md).
+
+## Acknowledgements
+
+- The routing exercise is adapted from WMS 12107 by Julien Lehmann and Yanir Shahak, Oracle LiveLabs.

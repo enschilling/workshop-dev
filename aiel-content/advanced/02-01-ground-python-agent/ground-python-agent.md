@@ -4,7 +4,7 @@
 
 In **Build AI Agents in Python with Oracle AI Database for RAG and Memory**, you reuse the route from Workshop 1. The Python agent retrieves the engineering report using document vectors in Oracle AI Database 26ai, calls a real simulation lookup, and sends the tool result to an on-demand OCI Generative AI model through LiteLLM.
 
-**Time** | 25 minutes of the 75-minute workshop
+Estimated Time: 25 minutes of the 75-minute workshop
 
 ### Objectives
 
@@ -30,3 +30,7 @@ Use the same Sandbox and extracted Asterion project from Workshop 1. Your notebo
 5. Read the answer and compare its cited evidence with the report and the simulation rows.
 
 Continue to [Lab 2](../02-02-compare-durable-recall/compare-durable-recall.md).
+
+## Acknowledgements
+
+- AI Experience Live workshop team and Oracle LiveLabs.

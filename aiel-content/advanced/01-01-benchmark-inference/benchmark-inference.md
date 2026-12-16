@@ -4,7 +4,7 @@
 
 In **Optimize AI Inference Cost and Performance with LiteLLM on OCI**, you compare a fixed OCI Generative AI deployment with a routing policy in the Asterion design-review app. You will keep the evidence and generation settings fixed, measure each completed request, and carry a tested tool route into Workshop 2.
 
-**Time** | 18 minutes of the 75-minute workshop
+Estimated Time: 18 minutes of the 75-minute workshop
 
 ### Objectives
 
@@ -47,3 +47,7 @@ Spend the first five minutes in the **Finished reference app**.
 4. Verify the same model served all three completed requests.
 
 Continue to [Lab 2](../01-02-edit-routing-policy/edit-routing-policy.md).
+
+## Acknowledgements
+
+- The sample-app workflow is adapted from WMS 12107 by Julien Lehmann and Yanir Shahak, Oracle LiveLabs.
