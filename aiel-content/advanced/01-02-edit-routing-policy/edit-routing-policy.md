@@ -1,79 +1,39 @@
-# Workshop 1 Lab 2: Edit the LiteLLM Routing Policy
+# Workshop 1 Lab 2: Launch the Asterion Sample App
 
 ## Introduction
 
-In WMS 12107, the sample app shows why an image request and a bounded text request can benefit from different deployments. Here you edit the policy in LiteLLM and also test a text-only design decision. The choice depends on the capability the task requires and whether the prompt matches the lookup rule.
+Launch the prebuilt Gradio app on OCI Container Instances using the Construction Engineering Launch pattern from WMS 12107. The Container Instance uses OCI resource-principal authentication to read the two configured Vault secrets and call the evidence services. The separately prepared LiteLLM gateway gets a scoped application key and manages model routing.
 
-Estimated Time: 34 minutes
+**Estimated time** | 20 minutes
 
-### Objectives
+## Task 1: Confirm readiness
 
-- Change an example in the LiteLLM policy and verify the effective model in the gateway trace.
-- Compare equivalent tasks by answer quality, end-to-end latency, and estimated inference cost.
+1. Verify that the project is active, that all three PDFs are complete in the unstructured store, and that the structured store is active with completed enrichment.
+2. Open the Sandbox's **LiteLLM UI** link. In **Model Management**, locate the two deployments for `asterion-text`, the deployment for `asterion-vision`, and `oci-review-tools`. Leave their starting settings in place until Lab 3.
+3. Open **Developer tools → Cloud Shell** in the OCI Console. Use the prepared workspace with the extracted Launch package and your **Reservation configuration** JSON. Compare the project's OCID and the `vs_` store ID in that JSON with the values you verified. Keep the reservation's private URL and OCIR image settings.
 
-### Prerequisites
+## Task 2: Run the Launch helper
 
-Complete Lab 1 and keep the three baseline results. Use the same learner gateway and Python workspace.
-
-## Task 1: Edit the learner policy
-
-1. In the Sandbox workspace, open `state/active-policy.json`. Find `lookup_examples`, `lookup_threshold`, and `tool_route`.
-2. Add the exact mass question as the third string in `lookup_examples`. Keep the existing threshold at `1`.
-
-    ```json
-    "lookup_examples": [
-      "how much added mass",
-      "what is the extra weight",
-      "What is the added mass for Design B?"
-    ]
-    ```
-
-3. Save the file. On the next request, the gateway reads the new policy. It scores the request against the example phrases after normalizing case, spacing, and punctuation. A threshold of `1` requires an exact match after normalization.
-4. Predict the model role for each request. Image input and tool calling have a capability requirement. The ordinary text route moves to the efficient deployment only when the lookup rule matches. A text request that misses the lookup rule uses the capable deployment. The dedicated tool group uses a tool-capable deployment for both turns of the tool exchange.
-
-## Task 2: Repeat the same three requests
-
-1. In the learner app, choose **Policy**. Repeat the chart, mass lookup, and sourcing recommendation in the baseline order. If you used the terminal for your baseline, use the terminal here as well.
+1. From the extracted project root, run the helper using the file supplied with your reservation and the structured semantic store OCID you created.
 
     ```bash
     <copy>
-    python -m advanced_track.lab1 policy
+    python launch.py --reservation reservation.json --semantic-store '<structured-semantic-store-ocid>'
     </copy>
     ```
 
-    Terminal results are saved to `state/policy-run.json`.
+2. Wait for the existing or newly created Container Instance to become **Active**. Open the printed **Browser URL**. The private backend address is for the reservation ingress.
+3. Keep the Container Instance OCID from the helper output. The same command checks the existing instance on rerun. If the launch fails, give the facilitator that OCID and the error before starting a replacement.
 
-2. Open the traces and record the requested group, actual serving model, and policy revision. Verify that all three policy requests share a revision and that the added-mass lookup has a `lookup_score` of `1`.
+## Task 3: Verify both evidence paths
 
-    | Request | Expected policy behavior |
-    | --- | --- |
-    | Pump chart | Uses the vision-capable deployment because the payload includes an image. |
-    | Added mass | Uses the efficient deployment because the text matches the new example. |
-    | Sourcing recommendation | Uses the capable deployment because this text does not match the lookup rule. |
+1. Run **Current inspection requirements**. Under **Engineering evidence**, find a passage from `TP-B-01`. Compare the answer with the two checks in the passage: mounting inspection and leak test.
+2. Run **Design B mass lookup**. Look for SQL evidence from `ASTERION_GOLD_SIMULATIONS`, the NL2SQL request ID, and the returned `SIM-B` row. Verify the answer reports +0.4 kg.
+3. Run **Sourcing recommendation**. Confirm both PDF and SQL evidence are present. A at 112% fails the thermal limit. B at 96% and C at 94% qualify. B advances for sourcing because it adds +0.4 kg, compared with C's +1.1 kg.
+4. Under **Inference metrics and gateway trace identifiers**, copy one gateway call ID and paste it into **Search logs by ID** in LiteLLM **Logs**. Use the deployment ID and its configured model to identify which OCI model served the call. The response model field can show the public group alias.
 
-3. If the mass lookup stayed on the capable deployment, first check the revision and `lookup_score`. If the score is `1`, inspect `attempts` for a failed efficient deployment and a completed fallback. Record the observed outcome with the comparison.
+The [Asterion Launch package](files/asterion-launch.zip) contains the sample app, Terraform, and gateway configuration. The facilitator supplies the published image and reservation-specific values.
 
-## Task 3: Compare the economics of a completed request
-
-1. Apply the [baseline evidence checks](../01-01-benchmark-inference/benchmark-inference.md#task-2-run-the-fixed-model-baseline) to each routed answer. Record the same latency measure in both modes.
-
-    | Case | Baseline pass or fail / client ms / est. USD | Policy pass or fail / client ms / est. USD | Actual models and trace IDs |
-    | --- | --- | --- | --- |
-    | Pump chart | | | |
-    | Added mass | | | |
-    | Sourcing recommendation | | | |
-
-2. For the mass lookup, open `attempts` in both traces. Find `usage.prompt_tokens`, `usage.completion_tokens`, `rate`, and `estimated_usd`. Record the rate date and region supplied for your reservation. With rates in USD per million tokens, the estimate for one model call is:
-
-    ```text
-    (input tokens × input rate + output tokens × output rate) ÷ 1,000,000
-    ```
-
-3. Compare per-request totals. Include any chargeable attempts. If usage or a rate is missing, keep the affected total unknown. Use baseline cost minus policy cost for the signed difference and label a negative difference as an increase. The exercise estimates model inference spend.
-4. Decide whether you would keep the efficient route for Asterion's mass lookups. Use the evidence check first, then compare latency and cost. State what you would measure again before projecting savings for a workload. Keep the controlled fallback in Lab 3 separate from the matched normal requests.
+[WMS 12107 Construction Engineering Launch source](https://github.com/enschilling/oci/blob/ens-consteng-direct-ingest-launch-first/oci-model-optimize-enterprise-ai/7-sample-application/sample-application-launch-sandbox-consteng.md)
 
 Continue to [Lab 3](../01-03-verify-fallback/verify-fallback.md).
-
-## Acknowledgements
-
-- The routing exercise is adapted from WMS 12107 by Julien Lehmann and Yanir Shahak, Oracle LiveLabs.

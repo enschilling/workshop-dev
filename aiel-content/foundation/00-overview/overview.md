@@ -2,6 +2,8 @@
 
 ## Introduction
 
+Welcome to AI Experience Live. We’re glad you’re here. Oracle brings AI Experience to cities around the world so builders can try the technology hands-on and compare approaches with other teams. Today, we’ll work through one case together: an engineering review for Asterion Racing. [Oracle AI Experience](https://www.oracle.com/artificial-intelligence/ai-experience/) · [Oracle AI Experience in Europe](https://www.oracle.com/europe/artificial-intelligence/ai-experience/)
+
 Asterion Racing needs to investigate an overheated fuel pump and decide which design to source. In Workshop 1, you turn Iceberg telemetry into a SQL view and compare design evidence. In Workshop 2, you build an agent that queries that exact view, explains the sourcing decision, and cites the current test plan.
 
 Use one assigned Sandbox throughout the day. The Lakehouse view you create in Workshop 1 stays in your schema for Workshop 2.
@@ -16,6 +18,12 @@ Estimated Time: 5 minutes for the overview and access check during the welcome. 
 ### Prerequisites
 
 Basic SQL familiarity. Have your assigned LiveLabs Sandbox details ready.
+
+## One engineering case across the builder tracks
+
+In Foundation, you start with Oracle Autonomous AI Lakehouse, where you prepare the telemetry and save a queryable view. Then you use Oracle AI Data Platform (AIDP) to build a visual agent flow. Its SQL tool reads your exact Lakehouse view through the external catalog, and its document tool uses an AIDP knowledge base backed by 26ai Vector Search. The flow ties the lap, simulation comparison, and current test plan together. [AIDP agent tools](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/agent-flow-tools.html)
+
+The Advanced team works with the same Asterion evidence. They run a hosted review app to measure model routing and then build a Python agent that controls evidence retrieval and durable review state directly. Both teams can explain why Design B advances for sourcing and point to the current test plan for the required checks.
 
 ## Today's agenda
 

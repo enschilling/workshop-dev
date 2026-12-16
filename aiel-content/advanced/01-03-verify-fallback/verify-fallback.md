@@ -1,100 +1,50 @@
-# Workshop 1 Lab 3: Verify Fallback and Save the Route
+# Workshop 1 Lab 3: Compare Three LiteLLM Routing Configurations
 
 ## Introduction
 
-An inexpensive primary route helps only if the application can still complete the task when a deployment fails. Test recovery with a chart that requires vision. Then reopen the saved tool route from a fresh Python client and verify a complete simulation tool exchange.
+Use LiteLLM's Web UI to change the order and weights of the two deployments behind `asterion-text`. Keep the application, prompts, evidence, and generation settings fixed. The image request uses a vision group and the cross-workshop tool check uses its own tool-capable group.
 
-Estimated Time: 23 minutes
+**Estimated time** | 35 minutes
 
-### Objectives
+## Task 1: Measure the capable-first baseline
 
-- Trace a controlled failure and confirm the fallback retained the request's image capability.
-- Export the tested policy and verify both turns of a live tool exchange from a fresh client.
-- Explain the observed routing and cost tradeoff.
+1. In LiteLLM **Model Management**, open the details of the two `asterion-text` deployments. Check their IDs so you can distinguish the capable and efficient entries.
+2. Verify that the capable deployment has `order: 1` and the efficient deployment has `order: 2` under LiteLLM parameters. Lower order takes priority.
+3. In your app, run **Pump chart**, **Design B mass lookup**, and **Sourcing recommendation**. Record each answer, call ID, deployment ID, application latency, and available inference estimate. In LiteLLM **Logs**, match your gateway call IDs to the actual OCI deployment.
+4. Verify both text answers came from the capable deployment. If recovery occurred, record it separately and rerun the baseline when the capable deployment is available.
 
-### Prerequisites
+## Task 2: Try efficient-first
 
-Complete Lab 2 and keep the active routing policy and the fixed-model results in your assigned Sandbox.
+1. In **Model Management**, open the database-backed `asterion-text-capable` deployment. Scroll to **Model Settings**, click **Edit Settings**, then open **LiteLLM Params** and set `order` to `2`. Keep the provider and authentication fields supplied for the reservation.
+2. Edit `asterion-text-efficient` and set `order` to `1`. Save both deployments before making requests. Verify the saved orders in the model details.
+3. Repeat the same three app cases. Look for the efficient deployment on the two text cases and the same vision deployment on the chart case. Check each against the engineering evidence. For sourcing, verify that the answer filters designs for eligibility before comparing added mass.
 
-## Task 1: Trigger a controlled fallback
+## Task 3: Try weighted traffic
 
-1. From the extracted project root, run the fallback drill.
+1. In the same deployment editor, set both text deployments to `order: 1`. Set `weight: 1` on the capable deployment and `weight: 3` on the efficient deployment. Keep the gateway on `simple-shuffle`. The weights apply across deployments with equal priority.
+2. Repeat the mass lookup at least six times and count which deployment served each request. Record what you observe. The weights describe traffic allocation over many requests. This small sample can differ from the target proportions.
+3. Run the sourcing recommendation again. Use the serving deployment and evidence check when deciding which policy you would retain. Keep the two capability-specific groups untouched during the experiment.
 
-    ```bash
-    <copy>
-    python -m advanced_track.lab1 fallback
-    </copy>
-    ```
+[LiteLLM model management](https://docs.litellm.ai/docs/proxy/model_management) · [LiteLLM deployment order and weights](https://docs.litellm.ai/docs/routing#deployment-ordering-priority)
 
-2. Open `state/fallback.json`. Find the primary `injected_before_dispatch` attempt and the completed recovery attempt. Note `requested_group`, `selected_group`, `serving_model`, and the full request latency.
-3. Score the fallback's chart answer against the Lab 1 rubric. Ask whether the fallback preserved the capability and answer quality that made the primary route suitable.
-4. Inspect the estimated cost of each attempt. The injected primary stopped before any provider dispatch, so this drill records zero model cost for that attempt. The recovery call may carry inference cost. A provider failure that occurs after dispatch can have unknown usage.
+## Task 4: Compare results and save the route
 
-## Task 2: Save and verify the tool route
+| Case | Passing answer |
+| --- | --- |
+| Pump chart | 138 °C at lap 46 against a 125 °C limit |
+| Design B mass lookup | B adds +0.4 kg |
+| Sourcing recommendation | A fails at 112%. B and C qualify, and B is lighter at +0.4 kg versus +1.1 kg for C |
 
-1. Export the active LiteLLM policy and route from your learner gateway.
-
-    ```bash
-    <copy>
-    python -m advanced_track.lab1 export
-    </copy>
-    ```
-
-2. Start the fresh Python client. It loads the saved revision and asks, “Which Asterion design should advance for sourcing, and why?”
+1. Compare latency, answer quality, and the estimated model cost per request. Use the same case and app latency measure each time. Keep retry or recovery evidence with the request. Mark cost unknown when usage, the applied price, or the charge for an attempt cannot be verified. Explain whether your smaller-model savings justify the observed answer quality.
+2. Record your final `order` and `weight` values and matching call IDs in private reservation notes. Keep the models and their role mappings available for the next workshop.
+3. From a fresh workspace process with the assigned scoped gateway key, verify the dedicated tool route.
 
     ```bash
     <copy>
-    python -m advanced_track.client state/handoff.json
+    python check_tool_route.py
     </copy>
     ```
 
-3. Open `state/route-check.json`. Find the model's tool-call ID, followed by the three simulation rows from the tool. Verify that the final answer uses the tool result to recommend B.
-4. Check both trace IDs. Match each `policy_revision` to your saved revision and read each `serving_model` to see which deployment handled that turn. Keep these values with your private `state/handoff.json` and `state/policy.json`.
+4. Open `state/launch-route-check.json`. Verify that the model requested the simulation tool, the tool returned three rows, and the next model turn used them to recommend B. Match both call IDs and deployment IDs to LiteLLM logs. Keep this evidence with your private routing notes for Workshop 2.
 
-If your active policy becomes unusable, restore the facilitator-approved policy from `01-model-routing/policy.recovery.json` into `state/active-policy.json`. Export it and repeat the fresh-client check.
-
-## Task 3: Check your understanding
-
-Complete this knowledge check before carrying the saved route to the second workshop.
-
-```quiz-config
-passing: 80
-```
-
-```quiz score
-Q: Which measurement shows which OCI deployment gave the answer?
-- The group selected in the browser.
-* The serving model in the gateway trace.
-- The policy revision alone.
-> The trace identifies the deployment that completed the request.
-
-Q: Which of the Asterion requests should use the efficient route in the tested policy?
-- Interpret the pump chart.
-* Look up the added mass of Design B.
-- Decide which design qualifies and should advance.
-> The added-mass request is a bounded text lookup and matches the policy example.
-
-Q: What must the chart fallback support?
-* Image input.
-- A vector search index.
-- An exact match against the lookup example.
-> The recovery deployment receives the same image payload.
-
-Q: How should you record a completed request if one chargeable attempt has missing usage?
-- Set the charge for that attempt to zero.
-- Use the published price without an estimated usage value.
-* Mark the full request cost unknown.
-> A partial subtotal is useful evidence, but it does not account for the whole request.
-
-Q: What verifies the saved tool route?
-- The export command completes.
-- The model returns a tool-call ID.
-* A fresh client loads the revision, executes the requested tool, sends its result, and checks the traces for both turns.
-> The second turn verifies the model can consume the tool output over the saved route.
-```
-
-Continue to the [Workshop 2 transition](../02-00-workshop-transition/workshop-transition.md).
-
-## Acknowledgements
-
-- AI Experience Live workshop team and Oracle LiveLabs.
+Continue to [Workshop 2 Lab 1](../02-01-ground-python-agent/ground-python-agent.md).

@@ -2,7 +2,7 @@
 
 ## Introduction
 
-In **Build AI Agents in Python with Oracle AI Database for RAG and Memory**, you reuse the route from Workshop 1. The Python agent retrieves the engineering report using document vectors in Oracle AI Database 26ai, calls a real simulation lookup, and sends the tool result to an on-demand OCI Generative AI model through LiteLLM.
+In **Build AI Agents in Python with Oracle AI Database for RAG and Memory**, you build an agent for the same Asterion case as Foundation’s visual AIDP flow. Your Python code retrieves the engineering report with Oracle AI Database 26ai document vectors, calls a simulation lookup, and sends the result to an on-demand OCI Generative AI model through LiteLLM.
 
 Estimated Time: 25 minutes of the 75-minute workshop
 
@@ -13,13 +13,13 @@ Estimated Time: 25 minutes of the 75-minute workshop
 
 ### Prerequisites
 
-Use the same Sandbox and extracted Asterion project from Workshop 1. Your notebook kernel, Oracle schema, report embeddings, and Agent Memory store are provisioned in that reservation. Keep your private policy files under `state/`. If the active policy changed, restore the tested recovery policy with the facilitator and rerun the check in [Workshop 1 Lab 3](../01-03-verify-fallback/verify-fallback.md).
+Use the same Sandbox and open the assigned Jupyter workspace with its Oracle schema, report embeddings, and Agent Memory store. Bring your Workshop 1 Proxy evidence and confirm the notebook has a compatible route checkpoint using the [Workshop 2 divider](../02-00-workshop-transition/workshop-transition.md).
 
 ## Task 1: Reopen the tested route
 
 1. In Jupyter, open `02-rag-memory/Asterion.ipynb`. Start a fresh kernel for the exercise.
 2. Run the first code cell. It loads your checkpoint and sends the same sourcing question through the saved tool group.
-3. Match the gateway policy revision and serving OCI deployment to the two traces saved at the end of Workshop 1.
+3. Confirm that the notebook traces match the revision in its checkpoint. Compare the case, tool behavior, and serving deployment with your saved Workshop 1 Proxy evidence.
 
 ## Task 2: Retrieve the report and run the SQL tool
 

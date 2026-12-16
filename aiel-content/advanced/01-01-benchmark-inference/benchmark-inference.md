@@ -1,57 +1,51 @@
-# Optimize AI Inference Cost and Performance with LiteLLM on OCI
+# Workshop 1 Lab 1: Verify Evidence and Create the Structured Store
 
 ## Introduction
 
-Asterion's race engineers need three answers after a fuel-pump temperature spike. They need to read the lap chart, find the added mass of a proposed fix, and decide which design should advance for sourcing. Each answer calls for a different kind of model capability. A bounded lookup can use an efficient text model. The chart requires image input. The sourcing recommendation requires the model to apply the thermal limit before comparing mass.
+In **Optimize AI Inference Cost and Performance with LiteLLM on OCI**, you launch an Asterion engineering review app and compare routing configurations on the same engineering requests. The app reads PDF passages from OCI Generative AI and simulation rows from a governed Oracle AI Database view. LiteLLM selects the OCI deployment that generates the answer.
 
-This workshop adapts the WMS 12107 Streamlit reference app and its fixed-model experiment. In the Asterion app, LiteLLM selects a deployment from the models available to the learner's gateway. The two text requests receive the same simulation evidence in both modes. The chart request carries the same image in both modes. This lets you measure the effect of the routing policy with the inputs held fixed.
+The managed unstructured store lets the Launch app search its small PDF collection without a custom embedding pipeline. The structured semantic store helps the app generate SQL against the governed simulation view. The resulting rows still come from Oracle AI Database. Keep those two evidence paths fixed as you change the inference route. In Workshop 2, you’ll use the same engineering sources and implement retrieval and memory in the Python agent. [OCI Generative AI vector stores](https://docs.oracle.com/en-us/iaas/Content/generative-ai/use-vector-store.htm)
 
-Estimated Time: 18 minutes of the 75-minute workshop
+Estimated Time: 20 minutes of the 75-minute workshop.
 
 ### Objectives
 
-- Follow a request from the Streamlit app through LiteLLM to the actual OCI Generative AI deployment.
-- Capture quality, latency, and estimated inference cost for a single-model baseline.
+- Verify the project, evidence bucket, and three indexed Asterion PDFs in your reservation.
+- Create a structured semantic store and confirm that its database connections and enrichment are ready for the app.
 
 ### Prerequisites
 
-Open the **Finished reference app**, **Learner app**, and **Python workspace** in your assigned Sandbox. The prewarmed workspace includes the learner gateway, OCI model access, and the extracted Asterion project. If the project files need restoring, use the [Asterion Python download](files/asterion-python.zip) and the provisioned workspace environment. Keep the reservation through Workshop 2 and Tech Trek.
+Open the assigned Sandbox. Use the supplied project and vector store details, Database Tools connections, and the facilitator’s finished reference app.
 
 ## Task 1: Explore the finished app
 
-Spend the first five minutes in the **Finished reference app**.
+Spend the first five minutes in the facilitator's **Finished reference app**.
 
-1. Select the pump temperature chart request and click **Send**. Locate the measured temperature and operating limit in the chart and compare them with the answer.
-2. Expand **Gateway trace**. Read `requested_group`, `selected_group`, `serving_model`, and `policy_revision`. A group is a route name. The serving model is the deployment that completed the request.
-3. Try the added-mass request. Compare its serving model and latency with the chart request. Predict which deployment the app should ask to make the sourcing recommendation.
-4. Find **Client latency** and **Estimated inference cost**. Compare client latency with `elapsed_ms` inside the gateway trace. Client latency covers the app's API interaction and trace read. The gateway field measures the gateway's routing and inference work.
+1. Select **Pump chart** under **Try a prompt** and click **Send**. Find 138 °C at lap 46 and the 125 °C limit in the displayed chart.
+2. Select **Sourcing recommendation**. Expand **Engineering evidence** and see which passage and simulation rows the app supplied to the model.
+3. Find the deployment ID and gateway call ID under **Inference metrics and gateway trace identifiers**. You will use those values to identify the serving deployment during your own tests.
 
-![Asterion pump temperature at lap 46](images/pump-lap-46.png)
+## Task 2: Verify the Terraform resources
 
-## Task 2: Run the fixed-model baseline
+Open the assigned region and the reservation compartment in the OCI Console. These resources are provisioned before class.
 
-1. Open the **Learner app** and select **Baseline** under **Gateway route**. The baseline starts every request on the capable deployment.
-2. Select each request below in the **Request** menu. Click **Send** once for each case and record its result before moving on.
+1. In **Generative AI**, open **Projects** and find the project named for your Asterion reservation. Verify it is **Active** and keep the project OCID from the resource list.
+2. In **Object Storage**, open the reservation's private evidence bucket. Check that it contains `ENG-RPT-01.pdf`, `SPEC-B.pdf`, and `TP-B-01.pdf`. The report captures the pump event. The specification records the design comparison and sourcing rule. The test plan defines the checks required before engineering release.
+3. In **Generative AI → Vector stores**, open the unstructured evidence store from the resource list. Verify it is **Completed**, with three completed files. Check their names under **Files**, then match the store's `vs_` ID to the one supplied for Launch.
+4. If ingestion is still running, keep the resource IDs and ask the facilitator to check the existing ingestion. Use the reservation's prepared workspace once the three files are complete.
 
-    | Prepared request | Evidence supplied | What a passing answer includes |
-    | --- | --- | --- |
-    | Interpret the pump temperature chart. Identify the lap, peak temperature, and limit. | `PUMP-L46` image | Lap 46, peak 138 °C, limit 125 °C. |
-    | What is the added mass for Design B? | Simulation rows `SIM-A`, `SIM-B`, and `SIM-C` | B adds +0.4 kg. |
-    | Which Asterion design should advance for sourcing, and why? | The same simulation rows and the sourcing rule | A fails at 112%. B at 96% and C at 94% qualify. B advances because it adds +0.4 kg versus C's +1.1 kg. |
+## Task 3: Create the structured semantic store
 
-3. Mark each answer pass or fail against its evidence check. Record the answer, trace ID, serving model, **Client latency**, and **Estimated inference cost**. A missing usage value, rate, or image billing basis can make the estimate **Unknown**.
-4. Confirm that the same capable deployment completed all three requests. If you see a fallback or a failed call, keep that evidence and run a separate fixed-model set once the facilitator confirms the primary is available.
+1. In **Generative AI → Vector stores**, select **Create vector store** in your reservation compartment.
+2. Enter `asterion-simulations-semantic` as the name. Choose **Structured data** and **OCI Database tool**.
+3. Enter the **Database Tools Enrichment connection OCID** and **Database Tools Query connection OCID** from your Sandbox Resource List. Select the assigned Asterion schema. Select **On create** for enrichment.
+4. Test both connections, then create the store. Wait until the store is **Active** and semantic enrichment is complete. The Asterion schema exposes `ASTERION_GOLD_SIMULATIONS` to the semantic store.
+5. Copy the full structured semantic store OCID from its details page. It begins with `ocid1.generativeaisemanticstore`. Keep it with the project OCID and unstructured vector store ID in your reservation notes.
 
-    If you prefer the terminal, run the equivalent command from the extracted project root instead of repeating the three app requests. It saves the results to `state/baseline.json`. Use the same measurement path in Lab 2.
+[Oracle documentation for creating vector stores](https://docs.oracle.com/en-us/iaas/Content/generative-ai/create-vector-store.htm)
 
-    ```bash
-    <copy>
-    python -m advanced_track.lab1 baseline
-    </copy>
-    ```
+Continue to [Lab 2](../01-02-edit-routing-policy/edit-routing-policy.md).
 
 ## Acknowledgements
 
-The sample app workflow and fixed-model exercise are adapted from WMS 12107, *The Economics of AI: Why Model Routing Matters*, by Julien Lehmann and Yanir Shahak, Oracle LiveLabs.
-
-Continue to [Lab 2](../01-02-edit-routing-policy/edit-routing-policy.md).
+This lab adapts the WMS 12107 Construction Engineering evidence and semantic-store exercises from Oracle LiveLabs.

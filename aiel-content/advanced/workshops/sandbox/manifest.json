@@ -8,15 +8,15 @@
       "filename": "../../00-overview/overview.md"
     },
     {
-      "title": "Workshop 1 · Lab 1: Benchmark Inference",
+      "title": "Workshop 1 · Lab 1: Verify Evidence and Create the Structured Store",
       "filename": "../../01-01-benchmark-inference/benchmark-inference.md"
     },
     {
-      "title": "Workshop 1 · Lab 2: Edit the LiteLLM Routing Policy",
+      "title": "Workshop 1 · Lab 2: Launch the Asterion Sample App",
       "filename": "../../01-02-edit-routing-policy/edit-routing-policy.md"
     },
     {
-      "title": "Workshop 1 · Lab 3: Verify Fallback and Save the Route",
+      "title": "Workshop 1 · Lab 3: Compare Three LiteLLM Routing Configurations",
       "filename": "../../01-03-verify-fallback/verify-fallback.md"
     },
     {

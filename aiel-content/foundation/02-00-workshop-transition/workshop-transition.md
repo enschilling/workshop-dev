@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Workshop 1 produced `AIEL_PUMP_LAPS` in your own Lakehouse schema. In Workshop 2, your agent will query that same view through the AIDP external catalog and combine the result with simulations and engineering documents.
+Workshop 1 produced `AIEL_PUMP_LAPS` in your own Lakehouse schema. In Workshop 2, you use AIDP’s visual builder to turn that prepared data into a callable agent. Its SQL tool reads your exact view through the external catalog. Its document tool uses a 26ai-backed knowledge base to retrieve engineering passages. Your flow combines those results with simulation and requirements rows. [AIDP agent tools](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/agent-flow-tools.html)
 
 Estimated Time: 3 minutes during the workshop transition.
 

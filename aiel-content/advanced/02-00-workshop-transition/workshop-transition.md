@@ -2,13 +2,14 @@
 
 ## Introduction
 
-Workshop 1 measured which OCI Generative AI deployment served each request and verified that the saved LiteLLM route completed a tool exchange. Workshop 2 uses that same route to answer with Oracle AI Database evidence, save the sourcing decision, and reopen the review with current test-plan information.
+The Foundation team built an AIDP flow over the Asterion case. In this workshop, you build the Python version using the same case and source IDs. Workshop 1 showed how to ground a hosted app with OCI Generative AI retrieval services and change its inference route in LiteLLM. Here you’ll control the evidence queries and review state directly in Oracle AI Database 26ai and continue to use OCI for model inference. [Oracle AI Database 26ai feature highlights](https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/intro_feature_highlights.html)
 
 Estimated Time: 3 minutes during the workshop transition.
 
 ### Objectives
 
-- Locate the tested route and confirm it is ready for the Python agent.
+- Locate the Workshop 1 Proxy evidence and the checkpoint used by the current notebook.
+- Identify the common Asterion evidence used by the AIDP flow and the Python agent.
 
 ### Prerequisites
 
@@ -16,9 +17,9 @@ Complete Workshop 1 or obtain the approved recovery route. Use the same Sandbox,
 
 ## Task 1: Check what you saved
 
-1. In your private project workspace, find `state/handoff.json`, `state/policy.json`, and `state/route-check.json`.
-2. Confirm that your route check shows the simulation tool call, the tool's return, and the final model answer. Keep the saved policy revision and both gateway traces available for the notebook.
-3. If the route is missing or unusable, use the facilitator-approved recovery policy and repeat the [fresh-client verification](../01-03-verify-fallback/verify-fallback.md) before continuing.
+1. In the Launch workspace, open `state/launch-route-check.json`. Confirm that it shows the simulation call, returned rows, final model answer, and both LiteLLM deployment IDs. Keep it with your routing notes. See the [fresh-client verification](../01-03-verify-fallback/verify-fallback.md).
+2. In the Jupyter workspace, confirm the facilitator has supplied the notebook-compatible `state/handoff.json` and its referenced policy file. Use the approved recovery route if the notebook checkpoint is missing.
+3. Check that the notebook uses case `ASTERION-R1`. The expected engineering sources include `ENG-RPT-01`, simulations `SIM-A` through `SIM-C`, and `TP-B-01`.
 
 ## Task 2: Open the notebook
 

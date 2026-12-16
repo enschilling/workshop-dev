@@ -19,7 +19,7 @@ Gather your routing results and the saved Asterion review from the two workshops
 
 | Workshop | What to look at | What it shows |
 | --- | --- | --- |
-| Optimize AI Inference Cost and Performance with LiteLLM on OCI | Baseline and routed responses, gateway traces, and the verified policy revision | Which deployments handled the requests, how the route affected quality, latency, and estimated cost, and whether the fallback retained image capability. |
+| Optimize AI Inference Cost and Performance with LiteLLM on OCI | Responses from capable-first, efficient-first, and weighted routing, plus gateway call IDs and the tool-route check | Which deployments handled the requests, how routing affected quality, latency, and estimated cost, and which vision deployment served the chart. |
 | Build AI Agents in Python with Oracle AI Database for RAG and Memory | Sourcing evidence, the recall-off and recall-on comparison, and your authenticated review | The SQL tool and documents support Design B. Memory recalls the selected design. The current plan, `TP-B-01`, supplies the mounting inspection and leak test. |
 
 ## Discuss what you observed
@@ -28,7 +28,7 @@ Gather your routing results and the saved Asterion review from the two workshops
 2. If the test plan changes after you save a decision, what should the agent recall and what should it look up again?
 3. What happened when the same review URL was opened under a different learner identity?
 
-Keep the saved policy revision, review ID, and authenticated review URL in your private workspace through Tech Trek. Follow the facilitator's instructions when the reservation is no longer needed.
+Keep the routing settings, gateway call IDs, review ID, and authenticated review URL in your private workspace through Tech Trek. Follow the facilitator's instructions when the reservation is no longer needed.
 
 ## Acknowledgements
 
