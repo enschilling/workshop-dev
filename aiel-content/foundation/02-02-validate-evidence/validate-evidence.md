@@ -4,13 +4,17 @@
 
 Ask your flow about the observed lap and the Design B sourcing decision. Use the SQL and document traces to verify its answer. Then compare the prepared ontology and Deep Insights results with the same engineering evidence.
 
-**Time** | 25 minutes
+Estimated Time: 25 minutes
 
 ### Objectives
 
 - Trace the lap result to your Lakehouse view and verify the simulation and document citations.
 - Follow Design B to its revised bracket and required checks in the prepared ontology.
 - Verify a Deep Insights comparison against the simulation rows.
+
+### Prerequisites
+
+Complete Lab 1 with your four-tool Agent Flow. Use the prepared requirements ontology and Deep Insights agent assigned to your Sandbox.
 
 ## Task 1: Verify both answers in Playground
 
@@ -49,3 +53,7 @@ Use these fixture results when you need to recover. Design B requires the revise
 | C | SIM-C | 94% | 1.1 kg | Yes |
 
 Continue to [Lab 3](../02-03-deploy-agent/deploy-agent.md).
+
+## Acknowledgements
+
+- AI Experience Live workshop team and Oracle LiveLabs.

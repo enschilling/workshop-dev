@@ -4,7 +4,7 @@
 
 In **Prepare and Explore Data with SQL and AI in Oracle AI Lakehouse**, you investigate an overheated Asterion Racing fuel pump. Transform Iceberg telemetry, compare the observed lap with the engineering report, and use Select AI and SQL to recommend a design. In Workshop 2, your agent will query the exact view you save here.
 
-**Time** | 75 minutes, including a five-minute finished-product preview
+Estimated Time: 75 minutes, including a five-minute finished-product preview
 
 ### Objectives
 
@@ -86,4 +86,8 @@ Spend the first five minutes with the finished reference flow.
 1. In your reservation's private notes, record the case, your database schema, `AIEL_PUMP_LAPS`, and how you populated the target.
 2. Open the assigned AIDP Workbench. Go to **Data → Master catalog** and find the view under the assigned external catalog and your exact schema. If it is missing, ask the facilitator to refresh the catalog and recheck. Record the catalog name alongside the schema and view.
 
-Keep the reservation and continue to [Workshop 2 Lab 1](../02-01-build-agent-flow/build-agent-flow.md).
+Keep the reservation and continue to the [Workshop 2 transition](../02-00-workshop-transition/workshop-transition.md).
+
+## Acknowledgements
+
+- AI Experience Live workshop team and Oracle LiveLabs.

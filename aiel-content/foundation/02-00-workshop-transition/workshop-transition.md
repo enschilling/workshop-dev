@@ -1,0 +1,30 @@
+# Workshop 2: Build AI Agents with SQL, RAG, and Ontologies in Oracle AI Data Platform
+
+## Introduction
+
+Workshop 1 produced `AIEL_PUMP_LAPS` in your own Lakehouse schema. In Workshop 2, your agent will query that same view through the AIDP external catalog and combine the result with simulations and engineering documents.
+
+Estimated Time: 3 minutes during the workshop transition.
+
+### Objectives
+
+- Locate the catalog, schema, and view that your agent will query.
+- Check that you can resume in the same Sandbox and Workbench workspace.
+
+### Prerequisites
+
+Complete Workshop 1. Keep the catalog, learner schema, view name, and any telemetry recovery notes available in your private workspace. Use the same Sandbox reservation and learner identity.
+
+## Task 1: Confirm the saved view
+
+1. Open the assigned Workbench workspace from the same Sandbox. Go to **Data → Master catalog** and open the assigned **External catalog**.
+2. Under your exact saved schema, find `AIEL_PUMP_LAPS`. Confirm the catalog, schema, and view match the values you recorded.
+3. If the view is missing, ask the facilitator to refresh the catalog. If the view was never created, return to [Workshop 1’s view creation step](../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md#task-3-save-and-check-your-telemetry-view). Carry forward any recovery notes.
+
+## Task 2: Open the agent lab
+
+When your view is visible, continue to [Workshop 2 Lab 1](../02-01-build-agent-flow/build-agent-flow.md) and test the lap with your own flow.
+
+## Acknowledgements
+
+- AI Experience Live workshop team and Oracle LiveLabs.

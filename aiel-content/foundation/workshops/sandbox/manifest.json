@@ -4,8 +4,16 @@
   "description": "Prepare Iceberg telemetry in Oracle AI Lakehouse, then use SQL and engineering evidence in an Oracle AI Data Platform agent.",
   "tutorials": [
     {
+      "title": "Overview and Highlights",
+      "filename": "../../00-overview/overview.md"
+    },
+    {
       "title": "Workshop 1 · Lab 1: Prepare Lakehouse Data",
       "filename": "../../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md"
+    },
+    {
+      "title": "Workshop 2 · SQL, RAG, and Ontologies",
+      "filename": "../../02-00-workshop-transition/workshop-transition.md"
     },
     {
       "title": "Workshop 2 · Lab 1: Build the Agent Flow",
@@ -18,6 +26,10 @@
     {
       "title": "Workshop 2 · Lab 3: Deploy and Reopen the Agent",
       "filename": "../../02-03-deploy-agent/deploy-agent.md"
+    },
+    {
+      "title": "End-of-Day Recap",
+      "filename": "../../99-end-of-day-recap/end-of-day-recap.md"
     },
     {
       "title": "Need Help?",

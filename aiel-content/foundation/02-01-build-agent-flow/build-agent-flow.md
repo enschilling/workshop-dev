@@ -4,7 +4,7 @@
 
 In **Build AI Agents with SQL, RAG, and Ontologies in Oracle AI Data Platform**, you build a flow that answers engineering questions from the telemetry view you created in Workshop 1, the prepared simulation and requirements tables, and the engineering PDFs.
 
-**Time** | 35 minutes of the 75-minute workshop
+Estimated Time: 35 minutes of the 75-minute workshop
 
 ### Objectives
 
@@ -92,3 +92,7 @@ Test with `B`. Verify two rows for `BRACKET-B` with plan ID `TP-B-01`, one for l
 4. Connect the node to the Executor and verify **Tools (4)**. Use **Organize graph → Fit to viewport** if you need to see both ends of a connection.
 
 Continue to [Lab 2](../02-02-validate-evidence/validate-evidence.md).
+
+## Acknowledgements
+
+- The Workbench flow adapts the WMS 12046 Construction Engineering workshop, Oracle LiveLabs.

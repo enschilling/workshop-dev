@@ -4,13 +4,17 @@
 
 Deploy the flow you tested. Reopen the same editable flow from your saved link and use the endpoint saved in your private workspace to ask for the Design B checks.
 
-**Time** | 15 minutes
+Estimated Time: 15 minutes
 
 ### Objectives
 
 - Deploy the Agent Flow using the assigned compute and authorization.
 - Reopen the editable flow and invoke its endpoint from saved values.
 - Keep the working flow and endpoint available for Tech Trek.
+
+### Prerequisites
+
+Complete the Playground checks in Lab 2. Have the assigned AI Compute, deployment authorization, and provisioned Python workspace with your OCI profile.
 
 ## Task 1: Deploy and save your flow
 
@@ -32,3 +36,9 @@ Deploy the flow you tested. Reopen the same editable flow from your saved link a
 ## Task 3: Check your work
 
 Confirm that the agent uses your saved Lakehouse view for the observed lap and can cite the evidence for Design B and its required checks. Keep the same reservation, editable flow link and callable endpoint for Tech Trek.
+
+After Tech Trek, continue to the [end-of-day recap](../99-end-of-day-recap/end-of-day-recap.md).
+
+## Acknowledgements
+
+- The Workbench deployment sequence adapts the WMS 12046 Construction Engineering workshop, Oracle LiveLabs.
