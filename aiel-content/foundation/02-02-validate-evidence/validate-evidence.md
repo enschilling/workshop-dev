@@ -42,6 +42,14 @@ Complete Lab 1 with your four-tool Agent Flow. Use the prepared requirements ont
 
 3. Verify each row against `compare_designs`. If Deep Insights is unavailable, use the prepared SQL comparison below and record that you used it.
 
+## Discuss business ontologies in your organization
+
+**Count what you maintain.** Count one ontology object per workspace. Keep deployment snapshots in that object's history and group sandbox and production copies under the same business model where useful. Report how many ontologies exist, how many are deployed in production, and how many support a production workflow in a defined period. [Oracle AIDP Ontologies](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/ontology.html)
+
+**Validate usefulness.** Start with questions the business needs to answer and compare the results with trusted SQL or documents. In Asterion, the simulation answer should recommend B after applying the thermal limit. The requirements ontology should link B to its bracket and both checks in TP-B-01. A kit's test outcome requires a recorded result. Use the same questions, data, and agent settings when comparing ontology revisions. Deep Insights Evaluations supports reusable question sets and known-good answers or queries. Compare time to a verified answer or the number of corrections with the team's current workflow. [Deep Insights answer evaluation](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/deep-insights-agent-answer-evaluation.html)
+
+Which decision would your team start with? Who owns the definitions, and what evidence would justify maintaining the ontology?
+
 ## Prepared comparison
 
 Use these fixture results when you need to recover. Design B requires the revised mounting bracket `BRACKET-B`. The current [test plan](files/TP-B-01.pdf) requires mounting inspection and leak test for each completed kit.
