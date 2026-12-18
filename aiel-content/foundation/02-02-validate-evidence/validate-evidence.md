@@ -18,19 +18,21 @@ Complete Lab 1 with your four-tool Agent Flow. Use the prepared requirements ont
 
 ## Task 1: Verify both answers in Playground
 
-1. Open **Flow → Playground** and ask for the measured fuel-pump temperature, limit and excess for car `01` on lap `46` in case `ASTERION-R1`.
-2. In **Test details → Show traces**, open `get_pump_lap`. Confirm that it uses text `01` and integer `46`, binds to the catalog and schema you recorded, and returns 138 °C against 125 °C, a 13 °C excess.
-3. Ask which design should advance for sourcing under `EC-204` and which bracket and checks each Design B kit needs. Request citations from simulations, the specification and the test plan.
-4. Inspect `compare_designs`, `get_design_requirements` and `search_engineering_docs`. Check that A is excluded at 112%. B and C qualify, and B adds 0.7 kg less. Open [SPEC-B](files/SPEC-B.pdf) for the revised mounting bracket and sourcing approval. Open [TP-B-01](files/TP-B-01.pdf) for mounting inspection and leak test on **each completed kit** before engineering release. The structured requirements should identify `BRACKET-B` for both checks. Determine whether the answer includes a recorded result for any kit.
+1. In the Workbench left pane, open **Agents** under your assigned workspace and click `Asterion_Design_Review`. On the **Flow** tab, click **Playground** next to **Development**.
+2. When **Ask a question** appears, enter a question about the measured fuel-pump temperature, limit, and excess for car `01` on lap `46` in case `ASTERION-R1`. Click **Send**.
+3. In **Test details → Show traces**, open `get_pump_lap`. Confirm that it uses text `01` and integer `46`, binds to the catalog and schema you recorded, and returns 138 °C against 125 °C, a 13 °C excess.
+4. Ask which design should advance for sourcing under `EC-204` and which bracket and checks each Design B kit needs. Request citations from simulations, the specification and the test plan.
+5. Inspect `compare_designs`, `get_design_requirements` and `search_engineering_docs`. Check that A is excluded at 112%. B and C qualify, and B adds 0.7 kg less. Open [SPEC-B](files/SPEC-B.pdf) for the revised mounting bracket and sourcing approval. Open [TP-B-01](files/TP-B-01.pdf) for mounting inspection and leak test on **each completed kit** before engineering release. The structured requirements should identify `BRACKET-B` for both checks. Determine whether the answer includes a recorded result for any kit.
 
 ## Task 2: Trace the prepared ontology
 
-1. In **Ontologies**, open the requirements ontology supplied with your reservation. Follow Design B to `BRACKET-B` and to the mounting inspection and leak test.
-2. Compare each relationship with the two SQL requirements rows and the current plan. If the ontology does not open, use the [prepared comparison](#prepared-comparison) and record that you used recovery.
+1. Return to the Workbench left pane and click **Ontologies**. In the list, use **Search** to find the requirements ontology named in your reservation and click its name.
+2. Open the deployed diagram. Find **Design B** and follow its relationships to `BRACKET-B`, mounting inspection, and leak test.
+3. Compare each relationship with the two SQL requirements rows and the current plan. If the ontology does not open, use the [prepared comparison](#prepared-comparison) and record that you used recovery.
 
 ## Task 3: Compare designs in Deep Insights
 
-1. Open the assigned agent in **Deep Insights** and check that it uses the deployed simulation ontology. Start a fresh session in **Thinking** mode.
+1. In the Workbench navigation, click **Deep Insights** and open your assigned simulation agent by name. Check that the agent uses the deployed simulation ontology. Click **Create session** and select **Thinking** before entering your comparison prompt.
 2. Send the comparison prompt.
 
     ```text

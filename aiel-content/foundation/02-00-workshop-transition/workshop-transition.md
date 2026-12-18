@@ -17,8 +17,8 @@ Complete Workshop 1. Keep the catalog, learner schema, view name, and any teleme
 
 ## Task 1: Confirm the saved view
 
-1. Open the assigned Workbench workspace from the same Sandbox. Go to **Data → Master catalog** and open the assigned **External catalog**.
-2. Under your exact saved schema, find `AIEL_PUMP_LAPS`. Confirm the catalog, schema, and view match the values you recorded.
+1. Return to the Workbench tab from Workshop 1 and confirm that your assigned workspace is selected. If you closed it, use the [illustrated Workbench sign-in and catalog steps](../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md#task-6-find-your-view-in-aidp) to reopen it from the same Sandbox.
+2. Open **Master catalog**. Select the external catalog and schema you recorded, then click **Tables** and find `AIEL_PUMP_LAPS`.
 3. If the view is missing, ask the facilitator to refresh the catalog. If the view was never created, return to [Workshop 1’s view creation step](../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md#task-3-save-and-check-your-telemetry-view). Carry forward any recovery notes.
 
 ## Task 2: Open the agent lab

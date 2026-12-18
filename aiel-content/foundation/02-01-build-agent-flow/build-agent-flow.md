@@ -18,15 +18,20 @@ Reopen the same Sandbox. Bring the catalog, schema and view you recorded in Work
 
 ## Task 1: Confirm the data and compute
 
-1. Open the Workbench link in **View Login Info** and select the assigned **Workspace**. If you start in the OCI Console, select the reservation's region and search for the assigned **AI Data Platform** instance. Open the active instance and click **Go To**.
-2. Go to **Data → Master catalog**. Open the assigned **External catalog** and your saved schema. Find `AIEL_PUMP_LAPS`, `AIEL_SIMS` and `AIEL_REQUIREMENTS`. If the view is missing, ask the facilitator to refresh the catalog and check your exact schema again.
-3. In the assigned **Standard catalog**, open **Knowledge Bases** under the supplied schema and find the engineering knowledge base. Under **Compute → AI Compute**, confirm your assigned compute is **Active**.
+1. Return to the Workbench tab from the [Workshop 2 transition](../02-00-workshop-transition/workshop-transition.md). If you need to reopen the service, follow the [illustrated OCI menu and compartment steps](../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md#task-6-find-your-view-in-aidp). Confirm that the workspace selector in the left pane shows your assigned workspace.
+2. Open **Data → Master catalog**. In **Catalogs**, click the external catalog you recorded in Workshop 1. Click your saved schema under **Schemas**, then click **Tables**. Find `AIEL_PUMP_LAPS`, `AIEL_SIMS`, and `AIEL_REQUIREMENTS`. If the view is missing, ask the facilitator to refresh the catalog and recheck the same schema.
+3. Return to the top-level **Master catalog**. In **Catalogs**, click the assigned **Standard catalog** for the knowledge base. Open the supplied schema and select **Knowledge Bases**. Record the engineering knowledge base name and the catalog and schema that contain it.
+4. Return to the Workbench left navigation and click **Compute**. Click the **AI Compute** tab. Find your assigned compute by name and confirm its state is **Active**.
+
+    ![AI Compute tab highlighted on the Workbench Compute page](images/aidp-ai-compute-tab.png)
 
 ## Task 2: Create the Agent Flow
 
-1. In **Workspace → Agents**, click **Create**. Name the flow `Asterion_Design_Review`. Select **Visual builder** and the assigned **AI Compute**, then click **Create**.
-2. On the **Flow** tab, check that **Development** is selected. Drag **Chat Trigger** and **Executor Agent** onto the canvas. Connect the trigger's output to the Executor's input.
-3. Under the Executor's **Configuration**, choose the assigned Generative AI region and model. Open **Agent Instructions**, paste the instructions below, then click the field label and confirm the text stays in place.
+1. In the Workbench left pane under **Workspace**, click **Agents** and then **Create**.
+2. In **Name**, enter `Asterion_Design_Review`. Select **Visual builder**, choose the active **AI Compute** you checked in Task 1, and click **Create**.
+3. On the **Flow** tab, select **Development**. In the node palette, find **Chat Trigger** under **Triggers** and drag it onto the canvas. Under **Nodes**, drag **Executor Agent** to its right.
+4. Drag a connection from the circle at the bottom of **Chat Trigger** to the input at the top of **Executor Agent**. Confirm a line now connects the two nodes.
+5. Click **Executor Agent** to open its settings. In **Configuration**, choose the assigned **Region** and **Model**. Click **Agent Instructions**, paste the instructions below, then click the field label and confirm the text stays in place.
 
     ```text
     <copy>You are an engineering evidence assistant for Asterion Racing case ASTERION-R1.
@@ -41,9 +46,11 @@ Reopen the same Sandbox. Bring the catalog, schema and view you recorded in Work
 
 ## Task 3: Add and test the SQL tools
 
-1. Right-click the canvas and choose **Add Node → Tools → SQL**. Set the name and description from the tool definition below.
-2. In **Parameters**, select **Oracle SQL**. Choose the assigned external catalog and the exact schema from Task 1. Paste the query and set each parameter type and description under **AI Tool definition**.
-3. Open **Test**. Use **Submit** for a parameterized query or **Run test** for a query without parameters. Check the result. Close the settings and connect the SQL node to the connector beneath the Executor's **Tools** badge. Repeat for all three tools.
+1. Right-click an empty spot on the canvas and choose **Add Node → Tools → SQL**. Click the new node to open its settings. Select the generated name, enter the tool name below, and press Enter. Select **No description**, enter the tool description, and press Enter.
+2. Open **Parameters** and select **Oracle SQL**. In the catalog and schema selector, choose the assigned external catalog and the exact schema from Task 1. Verify both values before pasting the statement into **Query**.
+3. Under **AI Tool definition**, set each parameter's **Type** and description using the tool definition. For `get_pump_lap`, keep `car_id` a **String** so `01` keeps its leading zero.
+4. Open **Test**. Enter the test values and click **Submit** for a parameterized query. Use **Run test** for a query without parameters. Compare the output with the expected rows for that tool.
+5. Close the tool settings. Drag from the connector beneath the Executor's **Tools** badge to the input at the top of the SQL node. Repeat the steps for all three tools and confirm the badge shows **Tools (3)** before adding RAG.
 
 ### get_pump_lap
 
@@ -86,10 +93,11 @@ Test with `B`. Verify two rows for `BRACKET-B` with plan ID `TP-B-01`, one for l
 
 ## Task 4: Add and test the RAG tool
 
-1. Drag **RAG** from **Tool templates** onto the canvas. Name it `search_engineering_docs` and describe it as `Retrieve the engineering report, design specification and physical test plan.`
-2. In **Parameters**, keep **OCI Generative AI service** selected and choose the assigned response synthesizer region and model. Under **Knowledge base → Search**, expand the standard catalog and schema, then double-click the assigned knowledge base. Confirm its qualified name appears in the field. Set the retrieval limit to `3`.
-3. In **Test**, ask which checks `TP-B-01` requires for each completed Design B kit before engineering release. Verify that the returned plan passage identifies both checks and applies to each completed kit.
-4. Connect the node to the Executor and verify **Tools (4)**. Use **Organize graph → Fit to viewport** if you need to see both ends of a connection.
+1. In the node palette, open **Tool templates** and drag **RAG** onto the canvas. Click the node to open its settings. Name it `search_engineering_docs` and enter `Retrieve the engineering report, design specification and physical test plan.` as its description.
+2. In **Parameters**, keep **OCI Generative AI service** selected and choose the assigned response synthesizer region and model.
+3. Under **Knowledge base**, click **Search**. Expand the standard catalog and schema you recorded in Task 1. Double-click the assigned knowledge base and confirm its qualified name appears in the field. Set the retrieval limit to `3`.
+4. Open **Test** and enter the question in **Query**. Ask which checks `TP-B-01` requires for each completed Design B kit before engineering release. Click **Submit** and verify that the returned passage identifies both checks and applies to each completed kit.
+5. Close the settings. Drag from the connector beneath the Executor's **Tools** badge to the input at the top of the RAG node. Verify **Tools (4)**. Use **Organize graph → Fit to viewport** if you need to see both ends of the connection.
 
 Continue to [Lab 2](../02-02-validate-evidence/validate-evidence.md).
 
