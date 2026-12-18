@@ -115,6 +115,24 @@ As a quick debrief, decide where you would go for each answer. Use the ontology 
 
 If authoring is blocked by permissions or service availability, ask the facilitator to record which step failed. Use the facilitator’s prepared agent to complete the comparison while the issue is addressed. If the model response is unavailable, check the labeled prepared comparison against SQL.
 
+## Discuss business ontologies in your organization
+
+A business ontology makes shared definitions and relationships explicit. The Asterion requirements ontology connects Design B to its bracket and required checks. The simulation ontology gives Deep Insights the context to apply the thermal limit and rank qualifying designs by added mass.
+
+**Count what you maintain.** Start with one inventory entry per ontology object in each in-scope workspace. Record its owner, business scope, environment, deployment status and consuming agents. Track deployment snapshots in the object's history. Group sandbox and production copies under the same business model where appropriate. For the same scope, report how many ontologies are inventoried, how many are deployed in production and how many were used in a production workflow in the last 30 days. An authorized auditor can map Deep Insights agent activity to the ontology each agent used. That shows adoption. [Oracle AIDP Ontologies](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/ontology.html) · [Deep Insights audit logs](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/deep-insights-agent-audit-logs.html)
+
+**Test the questions the business depends on.**
+
+| What to check | Asterion example |
+| --- | --- |
+| Model quality | Trace Design B to BRACKET-B and both checks. Verify the relationships against SQL and TP-B-01. |
+| Answer quality | Ask for the lightest qualifying design in two ways. Verify the agent applies the 100% limit first, selects B, cites the simulations and gives the 0.7 kg difference. Ask whether a specific kit passed and check that it calls for a recorded result. |
+| Workflow value | Compare time to a verified answer, corrections and escalations with the team's current workflow. |
+
+For a repeatable test, the Deep Insights **Evaluations** tab supports saved questions with expected answers or reference queries and golden questions paired with human-validated queries. Compare ontology revisions with the questions, source data, response mode, agent settings and scoring criteria held constant. Review pass rate alongside execution failures and scoring coverage. [Deep Insights answer evaluation](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/deep-insights-agent-answer-evaluation.html)
+
+Discuss which decision your team would start with, who owns its definitions, and what evidence would justify maintaining the ontology.
+
 ## Verify your results
 
 Record BRACKET-B, both checks and TP-B-01. Confirm your simulation ontology is deployed and your Deep Insights Agent uses it. Explain why Thinking fits the comparison, why B wins under the stated rule, and what additional evidence would establish whether a kit passed. Bring your SQL-and-RAG Agent Flow to Lab 3 for deployment.

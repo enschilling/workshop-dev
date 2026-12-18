@@ -16,6 +16,8 @@ Your benchmark runs, access to edit deployment settings, your Python workspace, 
 
 ## Task 1: Trigger and verify controlled recovery
 
+In the app trace, use **Log request ID** to find the completion in LiteLLM Logs. Compare its deployment ID and underlying provider model. The response model may be the route alias. Keep **Gateway call ID** to correlate attempts and retries.
+
 1. In **Model Management**, set the capable deployment to order 1 and the efficient deployment to order 2.
 2. Open the capable **asterion-text** deployment's **Edit Settings → LiteLLM Params**. Record its `timeout` value. Temporarily set `timeout` to `0.05` seconds on that deployment and save. Keep the efficient deployment at its original timeout.
 3. Back in Asterion, label the run **Controlled fallback** and send **Design B mass lookup** once. Match its gateway call ID to the timed-out primary and successful alternate in LiteLLM Logs. Capture the serving deployment, latency, and any available cost. Restore the original timeout immediately. If the gateway cooled down the primary, wait for the cooldown to expire. Repeat the mass lookup and verify that the primary is serving requests again.
