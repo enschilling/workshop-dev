@@ -14,12 +14,12 @@ Estimated Time: 35 minutes of the 75-minute workshop
 
 ### Prerequisites
 
-Reopen the same Sandbox. Bring the catalog, schema and view you recorded in Workshop 1. Use the assigned Workbench workspace, AI Compute, models and knowledge base.
+Reopen the same Sandbox. Bring the external catalog name, the private `F1` checkpoint and your Workshop 1 lap result. Use the assigned Workbench workspace, AI Compute, models and knowledge base.
 
 ## Task 1: Confirm the data and compute
 
 1. Return to the Workbench tab from the [Workshop 2 transition](../02-00-workshop-transition/workshop-transition.md). If you need to reopen the service, follow the [illustrated OCI menu and compartment steps](../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md#task-6-find-your-view-in-aidp). Confirm that the workspace selector in the left pane shows your assigned workspace.
-2. Open **Data → Master catalog**. In **Catalogs**, click the external catalog you recorded in Workshop 1. Click your saved schema under **Schemas**, then click **Tables**. Find `AIEL_PUMP_LAPS`, `AIEL_SIMS`, and `AIEL_REQUIREMENTS`. If the view is missing, ask the facilitator to refresh the catalog and recheck the same schema.
+2. Open **Data → Master catalog**. In **Catalogs**, click the external catalog you recorded in Workshop 1. Under **Schemas**, click the exact `foundation.schema` from your checkpoint, then click **Tables**. Find `AIEL_PUMP_LAPS`, `AIEL_SIMS`, and `AIEL_REQUIREMENTS`. If the view is missing, ask the facilitator to refresh the catalog and recheck the same schema.
 3. Return to the top-level **Master catalog**. In **Catalogs**, click the assigned **Standard catalog** for the knowledge base. Open the supplied schema and select **Knowledge Bases**. Record the engineering knowledge base name and the catalog and schema that contain it.
 4. Return to the Workbench left navigation and click **Compute**. Click the **AI Compute** tab. Find your assigned compute by name and confirm its state is **Active**.
 
@@ -64,7 +64,10 @@ WHERE case_id = {{case_id}}
   AND lap_no = {{lap_no}}</copy>
 ```
 
-Test with `ASTERION-R1`, `01` and `46`. Expect `01 | 46 | 138 | 125 | 13`. Try lap `99` and check that it returns no rows. Record the catalog, schema and view used for the successful query.
+1. In **Test**, set `case_id` to `ASTERION-R1`, `car_id` to `01` and `lap_no` to `46`. Click **Submit**. Compare the one returned row, `01 | 46 | 138 | 125 | 13`, with the Workshop 1 worksheet output. Recheck the external catalog name, `foundation.schema` and `foundation.view` against your notes and checkpoint.
+2. If the query fails or the result differs, verify that `car_id` is a string and that the tool points to the view in your schema. Ask the facilitator to verify the external catalog reader’s access and refresh metadata if needed. Retest through the node. A worksheet result alone leaves the reader test pending.
+3. With the full nine-lap data, change only `lap_no` to `41` and confirm `124 | 125 | -1` for the temperature, limit and difference. Skip this check for single-row recovery and note the gap. Test lap `99` for no rows, then restore `46` and run it again.
+4. Keep the successful catalog name for the Workshop 2 save step. Record the reader result separately from the owner query, including any use of prepared data.
 
 ### compare_designs
 

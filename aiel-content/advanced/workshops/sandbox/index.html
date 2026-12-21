@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="Optimize OCI inference with LiteLLM, then use Oracle AI Database vector search and memory in a Python agent.">
+        content="Build a Python agent with Oracle AI Database 26ai, optimize inference with LiteLLM, and extend the review with OpenAI coding assistance.">
     <title>AI Builders Advanced | Oracle LiveLabs</title>
 
     <script src="https://livelabs.oracle.com/cdn/common/redwood-hol/js/jquery-1.11.0.min.js"></script>
@@ -78,6 +78,23 @@
             </div>
         </div>
     </footer>
+    <script>
+        // Keep relative links readable in the source and follow the LiveLabs
+        // table of contents when the same chapter is open in the Sandbox.
+        function wireChapterLinks() {
+            for (const link of document.querySelectorAll('#module-content a[href$=".md"]')) {
+                const url = new URL(link.href);
+                if (url.origin !== location.origin) continue;
+                const slug = url.pathname.split('/').pop().slice(0, -3);
+                const entry = document.getElementById('tut-' + slug);
+                const route = entry?.querySelector('a[href*="lab="]');
+                if (route) link.href = route.href;
+            }
+        }
+        const chapters = new MutationObserver(wireChapterLinks);
+        chapters.observe(document.getElementById('container'), {childList: true, subtree: true});
+        wireChapterLinks();
+    </script>
 </body>
 
 </html>

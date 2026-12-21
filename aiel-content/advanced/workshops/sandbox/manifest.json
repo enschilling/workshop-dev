@@ -1,7 +1,7 @@
 {
   "workshoptitle": "AI Builders Advanced",
   "help": "livelabs-help-oci_us@oracle.com",
-  "description": "Build one Asterion agent with OCI Enterprise AI and Oracle AI Database 26ai, then optimize its OCI inference with LiteLLM.",
+  "description": "Build an Asterion agent with OCI Enterprise AI and Oracle AI Database 26ai, optimize inference with LiteLLM, then extend the saved review with OpenAI coding assistance.",
   "tutorials": [
     {
       "title": "Overview and Highlights",
@@ -34,6 +34,22 @@
     {
       "title": "Workshop 2 · Lab 3: Verify the Tool Route and Reopen Asterion",
       "filename": "../../02-03-review-routing/review-routing.md"
+    },
+    {
+      "title": "Workshop 3 · Tech Trek Guided Challenge",
+      "filename": "../../03-00-tech-trek/tech-trek.md"
+    },
+    {
+      "title": "Workshop 3 · Lab 1: Establish the Review Baseline",
+      "filename": "../../03-01-review-baseline/review-baseline.md"
+    },
+    {
+      "title": "Workshop 3 · Lab 2: Extend the Saved Review with OpenAI",
+      "filename": "../../03-02-extend-review/extend-review.md"
+    },
+    {
+      "title": "Workshop 3 · Lab 3: Verify the Change and Inference Cost",
+      "filename": "../../03-03-verify-review/verify-review.md"
     },
     {
       "title": "End-of-Day Recap",

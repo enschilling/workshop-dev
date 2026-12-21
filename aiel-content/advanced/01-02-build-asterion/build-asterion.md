@@ -34,6 +34,8 @@ Your assigned Sandbox, ready Enterprise AI stores from Lab 1, and the provisione
 2. Choose **RAG**, click **Activate RAG**, and run the same sourcing question. Verify `ENG-RPT-01` in Evidence. Open the notebook `asterion-journey.ipynb` and run through **Vector retrieval**. Find the learner and case filters before the cosine-distance ranking. Change the notebook's probe question to “What happened to the pump at lap 46?” and inspect the passage order. Restore the original sourcing question before running Agent tools.
 3. Activate **Workflow** and click **Run experiment**. Inspect **Evidence** for lap 46 and the three simulation rows. A exceeds the 100% limit at 112%. B and C qualify, and B advances for sourcing because it adds 0.4 kg versus 1.1 kg for C.
 
+In **Workflow**, open **Evidence → View JSON** and find `lap`. Compare the pressure and flow with the report. Use the [Advanced evidence reference](../00-overview/files/asterion-evidence.pdf) to check your interpretation after the run.
+
 ## Task 3: Let the model call the tool
 
 1. Select **Agent**, click **Activate Agent**, and run the experiment. Compare the two calls in **Execution trace**. In **Evidence**, find the simulation tool call ID and the SQL rows that Python returned to the model.

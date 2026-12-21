@@ -1,7 +1,7 @@
 {
   "workshoptitle": "AI Builders Foundation",
   "help": "livelabs-help-oci_us@oracle.com",
-  "description": "Prepare Iceberg telemetry in Oracle AI Lakehouse, then use SQL and engineering evidence in an Oracle AI Data Platform agent.",
+  "description": "Prepare telemetry in Oracle AI Lakehouse, build an AI Data Platform agent, then extend one with an OpenAI-assisted readiness check.",
   "tutorials": [
     {
       "title": "Overview and Highlights",
@@ -26,6 +26,22 @@
     {
       "title": "Workshop 2 · Lab 3: Deploy and Reopen the Agent",
       "filename": "../../02-03-deploy-agent/deploy-agent.md"
+    },
+    {
+      "title": "Workshop 3 · Tech Trek Guided Challenge",
+      "filename": "../../03-00-workshop-transition/workshop-transition.md"
+    },
+    {
+      "title": "Workshop 3 · Lab 1: Inspect the Pre-Release Ledger",
+      "filename": "../../03-01-inspect-prerelease-ledger/inspect-prerelease-ledger.md"
+    },
+    {
+      "title": "Workshop 3 · Lab 2: Build a Readiness Check",
+      "filename": "../../03-02-build-readiness-check/build-readiness-check.md"
+    },
+    {
+      "title": "Workshop 3 · Lab 3: Verify and Reset",
+      "filename": "../../03-03-verify-and-reset/verify-and-reset.md"
     },
     {
       "title": "End-of-Day Recap",

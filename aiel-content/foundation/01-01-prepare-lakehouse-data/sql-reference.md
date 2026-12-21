@@ -12,20 +12,15 @@ Use these results to follow the five-minute preview if the reference flow is una
 
 ## SQL transform
 
+Use this recovery only after the facilitator confirms the flow has stopped and the target belongs to your assigned schema. In SQL Worksheet, rerun the [source check](prepare-lakehouse-data.md#task-2-run-the-iceberg-transform). If the source is readable, run this mapping once. It keeps the supplied car identifier as text and updates existing rows by case, car and lap.
+
 ```sql
--- Executes the same mapping in SQL if the Data Transforms UI cannot run.
--- AIEL_PUMP_ICEBERG must resolve to the assigned Iceberg external table.
-MERGE INTO aiel_pump_transformed t
+<copy>MERGE INTO aiel_pump_source t
 USING (
-    SELECT TRIM(case_id) AS case_id,
-           CAST(LPAD(TRIM(car_number), 2, '0') AS VARCHAR2(8)) AS car_id,
-           CAST(lap_no AS INTEGER) AS lap_no,
-           CAST(pump_temp_c AS NUMBER) AS pump_temp_c,
-           CAST(limit_c AS NUMBER) AS limit_c,
-           CAST(pressure_bar AS NUMBER) AS pressure_bar,
-           CAST(flow_lph AS NUMBER) AS flow_lph
-    FROM aiel_pump_iceberg
-    WHERE TRIM(case_id) = 'ASTERION-R1'
+    SELECT UPPER(TRIM(case_id)) AS case_id, TRIM(car_id) AS car_id,
+           lap_no, pump_temp_c, limit_c, pressure_bar, flow_lph
+    FROM bronze_fuel_pump_iceberg
+    WHERE UPPER(TRIM(case_id)) = 'ASTERION-R1' AND TRIM(car_id) = '01'
 ) s
 ON (t.case_id = s.case_id AND t.car_id = s.car_id AND t.lap_no = s.lap_no)
 WHEN MATCHED THEN UPDATE SET
@@ -35,41 +30,37 @@ WHEN NOT MATCHED THEN INSERT
     (case_id, car_id, lap_no, pump_temp_c, limit_c, pressure_bar, flow_lph)
 VALUES
     (s.case_id, s.car_id, s.lap_no, s.pump_temp_c, s.limit_c, s.pressure_bar, s.flow_lph);
-COMMIT;
+COMMIT;</copy>
 ```
+
+Return to the [target checks in Task 2](prepare-lakehouse-data.md#task-2-run-the-iceberg-transform) and record **SQL recovery**. If Iceberg is unavailable, ask the facilitator for the single supplied lap in your assigned schema. Record **prepared row** and leave the mapping and nine-lap checks pending.
 
 ## Create the pump laps view
 
-```sql
--- Run as the assigned learner after AIEL_PUMP_TRANSFORMED is populated.
-CREATE VIEW aiel_pump_laps
-    (case_id, car_id, lap_no, pump_temp_c, limit_c, pressure_bar, flow_lph, delta_c)
-AS
-SELECT case_id, car_id, lap_no, pump_temp_c, limit_c, pressure_bar, flow_lph,
-       pump_temp_c - limit_c
-FROM aiel_pump_transformed;
-```
+Use the [reviewed definition and ownership checks in Task 3](prepare-lakehouse-data.md#task-3-save-and-check-your-telemetry-view). Preserve any existing view until its owner and source are confirmed.
 
 ## Verify the engineering evidence
 
+Run this query in SQL Worksheet to check the Select AI output. The first eligible row is the lightest qualifying design. Keeping all rows lets you explain why A fails.
+
 ```sql
-SELECT SYS_CONTEXT('USERENV', 'SESSION_USER') AS learner_schema FROM dual;
-
-SELECT referenced_owner, referenced_name
-FROM user_dependencies
-WHERE name = 'AIEL_PUMP_LAPS' AND type = 'VIEW'
-  AND referenced_name = 'AIEL_PUMP_TRANSFORMED';
-
-SELECT car_id, lap_no, pump_temp_c, limit_c, pressure_bar, flow_lph, delta_c
-FROM aiel_pump_laps
-WHERE case_id = 'ASTERION-R1' AND car_id = '01' AND lap_no = 46 AND delta_c > 0;
-
-SELECT design, peak_pct, added_kg, source_id
+<copy>SELECT design, peak_pct, added_kg, source_id,
+       CASE WHEN peak_pct <= 100 THEN 'ELIGIBLE' ELSE 'OVER LIMIT' END AS thermal_status
 FROM aiel_sims
-ORDER BY design;
-
-SELECT design, peak_pct, added_kg, source_id
-FROM aiel_sims
-WHERE peak_pct <= 100
-ORDER BY added_kg, design;
+ORDER BY CASE WHEN peak_pct <= 100 THEN 0 ELSE 1 END, added_kg, design;</copy>
 ```
+
+Expect B, C, then A. Return to the [sourcing decision](prepare-lakehouse-data.md#task-5-compare-the-simulated-designs).
+
+## Check the requirements
+
+Run this query if the database agent is unavailable. Compare both rows with [TP-B-01](../02-02-validate-evidence/files/TP-B-01.pdf).
+
+```sql
+<copy>SELECT part_id, check_name, plan_id
+FROM aiel_requirements
+WHERE design = 'B'
+ORDER BY check_name;</copy>
+```
+
+Expect two rows for `BRACKET-B` under `TP-B-01`. This confirms the required checks in SQL. Leave the agent trace unverified and continue to [Task 6](prepare-lakehouse-data.md#task-6-find-your-view-in-aidp).

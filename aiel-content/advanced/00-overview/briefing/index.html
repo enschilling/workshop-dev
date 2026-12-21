@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asterion Racing | AI Experience Live</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory}
+body{margin:0;font:clamp(18px,2vw,42px)/1.4 Arial,sans-serif;color:#102842;background:#fcfbf7}
+section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;padding:6vh 7vw;justify-content:space-between}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:1em;font-size:.8em}
+header{font-weight:bold}
+h1,h2,h3,p{margin:0}
+h1,h2{font-size:2.25em;line-height:1.08;letter-spacing:-.035em;margin-bottom:.36em}
+h3{font-size:1.3em;margin-bottom:.4em}
+.lead{max-width:44em}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;margin:1.2em 0}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+#case{background:white}
+#case strong{color:#b13321}
+#case .columns p{max-width:24em}
+#case .columns p+p{margin-top:1.25em}
+#tracks{color:#fff;background:#102842}
+#tracks h3{color:#84e0d4}
+#tracks .columns{align-items:start}
+#tracks article p+p{margin-top:.9em}
+header span,footer span{opacity:.8}
+a:focus-visible{outline:3px solid #ea754b;outline-offset:6px}
+@media screen and (max-aspect-ratio:6/5),screen and (max-height:480px){
+html{scroll-snap-type:none}section{gap:1.8em}.columns{grid-template-columns:1fr;gap:1.2em}h1,h2{font-size:1.8em}
+}
+@page{size:13.333in 7.5in;margin:0}
+@media print{body{font-size:24px;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{height:7.5in;break-inside:avoid}a{display:none}}
+</style>
+</head>
+<body>
+<section id="case" aria-labelledby="case-title">
+<header>AI Experience Live <span>Asterion Racing</span></header>
+<div>
+<h1 id="case-title">One week to respond</h1>
+<p class="lead">Both cars reduced power. The team needs your advice on which fuel pump to source.</p>
+<div class="columns">
+<img src="../../02-01-open-routing-app/images/pump-lap-46.png" alt="On lap 46 the fuel pump reached 138 °C against a 125 °C limit.">
+<div>
+<h3>Observed lap</h3>
+<p>On lap 46, car 01’s fuel pump ran <strong>13 °C above its limit</strong>. What else would you need to know before you could explain why?</p>
+<p>Which design should the team source, and what must the crew check before release?</p>
+</div>
+</div>
+</div>
+<footer><span>Source: Asterion Racing engineering report (ENG-RPT-01)</span><a href="#tracks">Compare the tracks →</a></footer>
+</section>
+<section id="tracks" aria-labelledby="tracks-title">
+<header>AI Experience Live <span>Asterion Racing</span></header>
+<div>
+<h2 id="tracks-title">What can the next engineer verify?</h2>
+<p class="lead">Both teams use the same lap, simulations and test plan to explain a sourcing decision and identify the required checks.</p>
+<div class="columns">
+<article><h3>Foundation</h3><p>Build a visual agent that can read the race data and search engineering documents.</p><p>Which checks did the crew record for each kit? What still needs attention?</p></article>
+<article><h3>Advanced</h3><p>Build a Python agent with memory. Compare answer quality and cost.</p><p>Can the next engineer verify the sources or tell when the test plan is missing?</p></article>
+</div>
+</div>
+<footer><span>Keep your own Sandbox open for all three workshops.</span><a href="#case">Back to the incident</a></footer>
+</section>
+</body>
+</html>

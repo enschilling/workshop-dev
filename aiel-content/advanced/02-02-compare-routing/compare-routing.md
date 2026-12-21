@@ -36,7 +36,7 @@ The fixed baseline from Lab 1, the Asterion app, and the reservation's LiteLLM U
 | Design B mass lookup | B adds +0.4 kg |
 | Sourcing recommendation | A fails at 112%. B and C qualify, and B is lighter at +0.4 kg versus +1.1 kg for C |
 
-Compare answer quality, app latency, and available cost across the three runs. Check serving deployment IDs in LiteLLM Logs. Keep retries with the original request. Mark cost unknown when usage, applicable pricing, or the price of an attempt cannot be verified.
+Use the [Advanced evidence reference](../00-overview/files/asterion-evidence.pdf) to check disputed answers. Keep the original chart and prompts fixed. Compare answer quality, app latency, and available cost across the three runs. Check serving deployment IDs in LiteLLM Logs. Keep retries with the original request. Mark cost unknown when usage, applicable pricing, or the price of an attempt cannot be verified.
 
 ## Check your work
 
