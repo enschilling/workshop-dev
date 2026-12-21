@@ -17,10 +17,10 @@ Complete Workshop 1. Keep the catalog, learner schema, view name, and any teleme
 
 ## Task 1: Confirm the saved view
 
-1. Reopen your private `checkpoint.json`. Match `learner_id` to your assignment, `case_id` to `ASTERION-R1` and `completed` to the saved `F1` step. Confirm `foundation.schema` is the owner you verified and `foundation.view` is `AIEL_PUMP_LAPS`. If the file is missing, use your private notes and [repeat the save step](../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md#task-6-find-your-view-in-aidp). If it belongs to someone else, stop and ask for your own workspace.
-2. Return to the Workbench tab from Workshop 1 and confirm that your assigned workspace is selected. If you closed it, use the [illustrated Workbench sign-in and catalog steps](../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md#task-6-find-your-view-in-aidp) to reopen it from the same Sandbox.
+1. Reopen your private `checkpoint.json`. Match `learner_id` to your assignment, `case_id` to `ASTERION-R1` and `completed` to the saved `F1` step. Confirm `foundation.schema` is the owner you verified and `foundation.view` is `AIEL_PUMP_LAPS`. If the file is missing, use your private notes and [repeat the save step](../01-03-recommend-design/recommend-design.md#task-3-find-your-view-in-aidp). If it belongs to someone else, stop and ask for your own workspace.
+2. Return to the Workbench tab from Workshop 1 and confirm that your assigned workspace is selected. If you closed it, use the [illustrated Workbench sign-in and catalog steps](../01-03-recommend-design/recommend-design.md#task-3-find-your-view-in-aidp) to reopen it from the same Sandbox.
 3. Open **Data → Master catalog**. Select the external catalog from your notes and the schema from the file. Click **Tables** and find `AIEL_PUMP_LAPS`, `AIEL_SIMS` and `AIEL_REQUIREMENTS`.
-4. If the view is missing, ask the facilitator to refresh the catalog. If the view was never created, return to [Workshop 1’s view creation step](../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md#task-3-save-and-check-your-telemetry-view). Carry forward any recovery notes.
+4. If the view is missing, ask the facilitator to refresh the catalog. If the view was never created, return to [Workshop 1’s view creation step](../01-02-validate-lakehouse-data/validate-lakehouse-data.md#task-2-save-your-telemetry-view). Carry forward any recovery notes.
 
 ## Task 2: Open the agent lab
 

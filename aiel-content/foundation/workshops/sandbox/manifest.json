@@ -8,8 +8,20 @@
       "filename": "../../00-overview/overview.md"
     },
     {
-      "title": "Workshop 1 · Lab 1: Prepare Lakehouse Data",
+      "title": "Workshop 1 · Prepare and Explore Data with SQL and AI",
+      "filename": "../../01-00-workshop-transition/workshop-transition.md"
+    },
+    {
+      "title": "Workshop 1 · Lab 1: Explore Asterion Racing and Transform Iceberg Data",
       "filename": "../../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md"
+    },
+    {
+      "title": "Workshop 1 · Lab 2: Prepare and Validate Data with AI Assist",
+      "filename": "../../01-02-validate-lakehouse-data/validate-lakehouse-data.md"
+    },
+    {
+      "title": "Workshop 1 · Lab 3: Investigate Engineering Evidence and Recommend a Design",
+      "filename": "../../01-03-recommend-design/recommend-design.md"
     },
     {
       "title": "Workshop 2 · SQL, RAG, and Ontologies",

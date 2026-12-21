@@ -37,7 +37,7 @@ Return to the [target checks in Task 2](prepare-lakehouse-data.md#task-2-run-the
 
 ## Create the pump laps view
 
-Use the [reviewed definition and ownership checks in Task 3](prepare-lakehouse-data.md#task-3-save-and-check-your-telemetry-view). Preserve any existing view until its owner and source are confirmed.
+Use the [reviewed definition and ownership checks in Lab 2](../01-02-validate-lakehouse-data/validate-lakehouse-data.md#task-2-save-your-telemetry-view). Preserve any existing view until its owner and source are confirmed.
 
 ## Verify the engineering evidence
 
@@ -50,7 +50,7 @@ FROM aiel_sims
 ORDER BY CASE WHEN peak_pct <= 100 THEN 0 ELSE 1 END, added_kg, design;</copy>
 ```
 
-Expect B, C, then A. Return to the [sourcing decision](prepare-lakehouse-data.md#task-5-compare-the-simulated-designs).
+Expect B, C, then A. Return to the [sourcing decision](../01-03-recommend-design/recommend-design.md#task-2-compare-the-simulated-designs).
 
 ## Check the requirements
 
@@ -63,4 +63,4 @@ WHERE design = 'B'
 ORDER BY check_name;</copy>
 ```
 
-Expect two rows for `BRACKET-B` under `TP-B-01`. This confirms the required checks in SQL. Leave the agent trace unverified and continue to [Task 6](prepare-lakehouse-data.md#task-6-find-your-view-in-aidp).
+Expect two rows for `BRACKET-B` under `TP-B-01`. This confirms the required checks in SQL. Leave the agent trace unverified and continue to [Lab 3, Task 3](../01-03-recommend-design/recommend-design.md#task-3-find-your-view-in-aidp).

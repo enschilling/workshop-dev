@@ -24,7 +24,7 @@ Complete the Playground checks in Lab 2. Have the assigned AI Compute, deploymen
 
     ![Details tab highlighted next to Flow on the Workbench agent page](images/aidp-flow-details-tab.png)
 
-4. Open the same private Python workspace. Confirm that `checkpoint.json` contains your learner ID, `F1`, your schema and `AIEL_PUMP_LAPS`. If you used private notes, [save F1 first](../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md#task-6-find-your-view-in-aidp). Keep credentials in the assigned OCI profile.
+4. Open the same private Python workspace. Confirm that `checkpoint.json` contains your learner ID, `F1`, your schema and `AIEL_PUMP_LAPS`. If you used private notes, [save F1 first](../01-03-recommend-design/recommend-design.md#task-3-find-your-view-in-aidp). Keep credentials in the assigned OCI profile.
 5. In a terminal, use the same script path, checkpoint path and learner ID as in Workshop 1. Replace `CATALOG_NAME` with the external catalog used by the successful SQL tools. Replace `EDITABLE_FLOW_URL` with the Workbench flow address and `CHAT_ENDPOINT_URL` with the unsigned HTTPS Chat endpoint from **Details**. Keep the quotes around each argument.
 
     ```bash

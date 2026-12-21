@@ -47,7 +47,7 @@ Follow the event agenda for local start times and breaks.
 
 ## Check your work
 
-You can open Asterion Racing, identify your assigned schema and find your private workspace. Start [Workshop 1 Lab 1](../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md).
+You can open Asterion Racing, identify your assigned schema and find your private workspace. Start the [Workshop 1 introduction and finished-agent preview](../01-00-workshop-transition/workshop-transition.md).
 
 ## Acknowledgements
 

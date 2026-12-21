@@ -18,7 +18,7 @@ Reopen the same Sandbox. Bring the external catalog name, the private `F1` check
 
 ## Task 1: Confirm the data and compute
 
-1. Return to the Workbench tab from the [Workshop 2 transition](../02-00-workshop-transition/workshop-transition.md). If you need to reopen the service, follow the [illustrated OCI menu and compartment steps](../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md#task-6-find-your-view-in-aidp). Confirm that the workspace selector in the left pane shows your assigned workspace.
+1. Return to the Workbench tab from the [Workshop 2 transition](../02-00-workshop-transition/workshop-transition.md). If you need to reopen the service, follow the [illustrated OCI menu and compartment steps](../01-03-recommend-design/recommend-design.md#task-3-find-your-view-in-aidp). Confirm that the workspace selector in the left pane shows your assigned workspace.
 2. Open **Data → Master catalog**. In **Catalogs**, click the external catalog you recorded in Workshop 1. Under **Schemas**, click the exact `foundation.schema` from your checkpoint, then click **Tables**. Find `AIEL_PUMP_LAPS`, `AIEL_SIMS`, and `AIEL_REQUIREMENTS`. If the view is missing, ask the facilitator to refresh the catalog and recheck the same schema.
 3. Return to the top-level **Master catalog**. In **Catalogs**, click the assigned **Standard catalog** for the knowledge base. Open the supplied schema and select **Knowledge Bases**. Record the engineering knowledge base name and the catalog and schema that contain it.
 4. Return to the Workbench left navigation and click **Compute**. Click the **AI Compute** tab. Find your assigned compute by name and confirm its state is **Active**.
