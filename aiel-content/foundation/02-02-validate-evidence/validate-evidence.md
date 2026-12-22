@@ -56,24 +56,36 @@ Allow ten minutes. You tested each node separately. Now check whether the execut
 
 ## Task 2: Trace the prepared ontology
 
-Allow six minutes. An [ontology](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/ontology.html) names business concepts and the relationships between them. A SQL query gives you two rows for B. The diagram lets you ask which part and which inspections the design requires.
+Allow six minutes. An [ontology](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/ontology.html) names business concepts and the relationships between them. A SQL query gives you two rows for B. Use the enriched column descriptions to interpret the two rows, then draw the relationships yourself.
 
-1. Keep the flow available in its tab or save its Workbench address privately. In the left navigation under **Workspace**, select **Ontologies**. Use **Search** to locate the assigned **requirements** ontology. Select its name or **Actions (…) → View**.
-2. Open the deployed diagram. Locate **Design B**, identified by `B`. Follow its part relationship to `BRACKET-B`. Compare the ID with both SQL rows and the description with [SPEC-B](files/SPEC-B.pdf).
-3. Return to **Design B** and follow its check relationships to **Mounting inspection** and **Leak test**. For each relationship, identify the matching SQL row and confirm its plan ID against [TP-B-01](files/TP-B-01.pdf).
-4. In your notes, draw the three connections from B. Label one “requires part” and the other two “requires check.” Ask a partner which additional record would support the statement “This kit passed its leak test.”
+1. Keep the agent flow available in its tab or save its Workbench address privately. Under **Workspace**, select **Ontologies**. Select the assigned **requirements** ontology. On **Deployment History**, verify that a successful deployment is listed.
+2. Select **Enriched Data**. Check for **Enriched**, then select the table name **aiel_requirements**. If the details panel is narrow, widen the browser window or scroll horizontally to see the examples.
+3. Read **Summary**. What does one row represent? Select **Columns** and compare the **Description** and **Examples** for `DESIGN`, `PART_ID`, `CHECK_NAME` and `PLAN_ID`. You may see different wording in the generated descriptions.
+
+    ![Enriched column examples for Design B with its bracket, two required checks and test plan](images/di-requirements-columns.png)
+
+4. Compare the examples with the two `get_design_requirements` rows for B. Both rows should identify `BRACKET-B` and `TP-B-01`. Check the part against [SPEC-B](files/SPEC-B.pdf) and match **Mounting inspection** and **Leak test** to the [test plan](files/TP-B-01.pdf). Column examples can combine values from several rows, so use SQL to confirm which values occur together.
+5. In your notes, draw three connections from B. Label the bracket connection “requires part” and the other two “requires check.” What additional record would support the claim that a particular kit passed its leak test?
 
 **Expected result:** Your diagram contains one part and two required checks. You can explain why a requirement applies to a design while a result belongs to an inspected kit.
 
-**If needed:** If you see only design metrics, verify the ontology name. If relationships are missing or differ from SQL, record the discrepancy and ask the facilitator to check the deployed version. If **Enriched Data** is unavailable, open **Asterion → Serve AI → Design relationships**. Select **B**, match the part and each check to the tool rows, then select **A**. Notice that absent requirements for A tell you nothing about completed inspections. Record **Local relationship exercise** and leave the Workbench ontology check pending. The [prepared comparison](#prepared-comparison) is also available.
+**If needed:** If you see only design metrics, verify the ontology name. If the required columns are missing or examples conflict with SQL, record the discrepancy and ask the facilitator to check the deployed version. If **Enriched Data** is unavailable, open **Asterion → Serve AI → Design relationships**. Select **B**, match the part and each check to the tool rows, then select **A**. Notice that absent requirements for A tell you nothing about completed inspections. Record **Local relationship exercise** and leave the Workbench ontology check pending. The [prepared comparison](#prepared-comparison) is also available.
 
 ## Task 3: Compare designs in Deep Insights
 
 Allow seven minutes. The event provides a separate [Deep Insights agent](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/deep-insights-agent.html) that uses a simulation ontology. You can check how well it applies the decision rule by comparing its answer with the same SQL rows you used in Playground.
 
-1. In Workbench, select **Workspace → Deep Insights**. Open the assigned simulation agent by name. Check that the selected ontology matches the deployed **simulation** ontology in your reservation instructions. Leave its settings unchanged.
-2. Open the agent’s playground. Choose **Create session** if a previous conversation appears. Select **Thinking** for a question that requires both filtering and comparison.
-3. Predict the winner from the SQL rows before you send this prompt.
+**Deep Insights is already enabled for this workshop.** Leave the instance settings unchanged and use the simulation agent listed in your reservation. If you see **Enable** or cannot find the agent, ask your facilitator to check the workspace.
+
+**When you use your own AIDP instance**, open **Workbench → Home** and find the **Enable DI Agent** card. Select **Enable** once and wait for the card to show **Enabled**. This provisions the service-managed compute that Deep Insights uses. The separate **Enable AI features** card can already show **Enabled** while DI still needs to be enabled.
+
+![The Enable DI Agent card on Workbench Home with the Enable button available](images/enable-di-agent.png)
+
+On your own instance, enabling the service is only the first step. Deploy an ontology for your data, then open **Workspace → Deep Insights** and create an agent that uses that ontology.
+
+1. In Workbench, select **Workspace → Deep Insights**. Select the assigned simulation agent by name. The agent opens directly in a chat. Leave its settings unchanged.
+2. If an earlier conversation appears, select **Start new session**. Choose **Thinking** below the **Message** field. The question asks the agent to apply a limit before ranking the remaining designs.
+3. Predict the winner from the SQL rows. Paste this prompt into **Message** and select **Send message**.
 
     ```text
     <copy>Compare Asterion designs A, B and C using the prepared simulations.
@@ -83,10 +95,14 @@ Allow seven minutes. The event provides a separate [Deep Insights agent](https:/
     between the qualifying designs and cite the IDs behind your answer.</copy>
     ```
 
-4. Check the source, units and values for **each** design against your `compare_designs` rows. If the answer selects A, identify which filter was missed. If it selects C, identify which measure it minimized. Write the subtraction that explains the difference.
+4. Wait for the answer. If **Run DFL** appears, expand the tool details and look for three result rows. Check the source, units and values for **each** design against your `compare_designs` rows. If the answer selects A, identify which filter was missed. If it selects C, identify which measure it minimized. Write the subtraction that explains the difference.
 5. Record whether both agents used the correct reasoning. If you had to clarify the prompt, keep the first answer and the correction separate in your notes.
 
-**Expected result:** Both qualifying designs stay within the limit. B adds `1.1 − 0.4 = 0.7 kg` less than C. You can defend or correct the Deep Insights answer with the SQL evidence.
+**Expected result:** Compare your answer with this example from a live run. The layout and explanation can vary.
+
+![Deep Insights identifies SIM-A above the limit and SIM-B and SIM-C within it](images/di-simulation-result.png)
+
+Both qualifying designs stay within the limit. B adds `1.1 − 0.4 = 0.7 kg` less than C. You can defend or correct the Deep Insights answer with the SQL evidence.
 
 **If needed:** If the simulation agent, its ontology or the requested mode is unavailable, ask the facilitator to confirm the assignment. In **Asterion → Serve AI → Design relationships**, read **Simulation comparison**. Apply the same 100% threshold and break ties by added mass. Use the reference below to check your reasoning. Record **Local comparison** and leave the Deep Insights result pending.
 
