@@ -2,46 +2,50 @@
 
 ## Introduction
 
-Imagine the next engineer opening your review. What can they verify for themselves, and what would they still need to ask the crew?
+A mechanic wants to fit the new assembly. Walk through your engineering team’s recommendation, its cost and the evidence that your Quality Assurance agent still needs.
 
-Estimated Time: 5 minutes, included in Workshop 3’s 75 minutes.
+Estimated Time: 4 minutes
 
 ### Objectives
 
-- Explain one thing you learned from testing your review.
-- Choose a question to explore with a colleague and a way to measure whether your idea helps.
+- Explain one recommendation and its supporting evidence.
+- Choose one outcome to measure in a small trial with a colleague.
 
 ### Prerequisites
 
-Have your review, test results and reviewed changes handy. If you joined Tech Trek directly, use your prepared review and seed trace.
+Have your review and test results available. Direct entrants can use the prepared review and seed trace for this discussion.
 
-## Task 1: Pick one thing worth sharing (2 minutes)
+## Task 1: Reconstruct the decision
 
-Think back to your demo. What did your source links or missing-plan alert help someone check? Memory recalled Design B. The current test plan supplied the mounting inspection and leak test. What evidence would you still need to say a kit passed?
+A reviewer needs to distinguish measurements, recalled choices and current requirements.
 
-Use your test results to explain whether the change added any model calls. If you tried the routing policies, which would you keep given the answers, response times and estimated costs?
+1. Open your engineering report if you completed Workshop 1. Explain how you handled the supplier email. Use [the evidence reference](../00-overview/files/asterion-evidence.pdf) to explain why B qualifies and why C's lower peak does not make it the preferred choice.
+2. Trace the handoff from the Race Engineer through Design to Manufacturing. Which fact did memory supply? Which requirements came from the current plan? Identify the checks that still need kit-specific evidence.
+3. Use your scorecard and team comparison or the prepared trace. Would the quickest lookup also give you the best complete investigation? Cite the serving deployment and one observed tradeoff.
+4. Compare the Quality Assurance agent’s responses to KIT-101 and KIT-102. Which inspection result is missing for KIT-102? Explain why even a complete set of passing records still goes to a human for review. Which steps used a model and which checks ran locally?
 
-## Task 2: Compare notes with a friend in Foundation (2 minutes)
+**Expected result:** You can trace B to a decision rule and name the evidence required before release. You can distinguish a model request from a local rule check.
 
-When you reconnect with a friend or colleague who took Foundation, you’ll have a story in common. They checked which test results the crew recorded for each kit. You made it easier for the next engineer to check a recommendation. Pick a question now to start that conversation later.
+**If needed:** If you lack a real cost or serving trace, name the missing measurement. Leave the comparison open until you have it.
 
-- “What did you learn that changed how you think about using AI?”
-- “We both looked at the same pump problem. Where did we agree, and what could you see that I couldn’t?”
-- “What could you teach me from your approach? I’ll share what I tried, and we can see what we might do differently together.”
-- “Where do we run into something similar at work? What could we try together, and how would we know it helped?”
+## Task 2: Take a question to a colleague
 
-For example, could you help a reviewer find missing test records sooner? Compare time spent chasing records and the number of missed checks before and after a small trial. Engineering still decides whether to release each kit.
+Foundation participants used AIDP to examine recorded test results. Advanced participants compared a sourcing recommendation with the current requirements and tested a Quality Assurance agent on synthetic kit records. Together those perspectives can expose missing evidence.
 
-If you don’t know anyone in Foundation, try a question with a teammate who uses the results of your work.
+1. Ask a Foundation participant or teammate which result they would look for before releasing a kit.
+2. Choose one small trial at work. For example, give reviewers links to test records and measure how long they spend finding the records.
+3. Pair the time measurement with a quality check such as the number of missing inspections reviewers catch.
 
-## Task 3: Save your work (1 minute)
+**Expected result:** You have one question, one measurable improvement and one way to detect a regression.
 
-Keep the reviewed changes, test report and permitted, redacted metrics in your approved workspace. Note any prepared examples, patches or live checks still pending. Leave private links, checkpoints, raw traces and credentials in the reservation. Stop the Tech Trek server with **Ctrl+C** in terminal one. Event operators close the environment.
+**If needed:** If you are working alone, write your question down for the next engineering review.
 
-## Check your work
+## Completion check
 
-You can explain what changed, name one question for a colleague and suggest one result you could measure together.
+Compare your approved plan to the change and its test. Show the test that prevents an unsupported release recommendation and name the person responsible for the final decision.
+
+[Next: Closing](../99-closing/closing.md)
 
 ## Acknowledgements
 
-AI Experience Live Builders Track · Advanced. The track draws on the Oracle LiveLabs agent, model routing and Vibe Coding workshops.
+AI Experience Live · Foundation and Advanced teams, with Oracle LiveLabs agent and model routing exercises.

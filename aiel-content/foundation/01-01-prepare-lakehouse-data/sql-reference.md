@@ -1,5 +1,7 @@
 # Lakehouse SQL reference
 
+Use only the section that matches the blocked step. For SQL, return to the worksheet in your assigned schema, replace the entire worksheet text with one block and select **Run Script**. Read **Script Output** before moving on. If your browser opens this reference as plain Markdown, copy the SQL inside the copy markers and omit the markers and backticks.
+
 ## Prepared evidence
 
 Use these results to follow the five-minute preview if the reference flow is unavailable.
@@ -10,9 +12,13 @@ Use these results to follow the five-minute preview if the reference flow is una
 | Which design advances? | `SIM-A` at 112% fails. `SIM-B` at 96% adds 0.4 kg and `SIM-C` at 94% adds 1.1 kg. B adds 0.7 kg less and advances for sourcing under `EC-204` in `SPEC-B`. |
 | What changes and what must be checked? | `SPEC-B` describes the revised mounting bracket, `BRACKET-B` in the requirements. `TP-B-01` requires mounting inspection and leak test for every completed kit before engineering release. |
 
+Return to the [Workshop 1 preview](../01-00-workshop-transition/prepare-and-explore.md) with these values labeled **Prepared evidence**.
+
 ## SQL transform
 
-Use this recovery only after the facilitator confirms the flow has stopped and the target belongs to your assigned schema. In SQL Worksheet, rerun the [source check](prepare-lakehouse-data.md#task-2-run-the-iceberg-transform). If the source is readable, run this mapping once. It keeps the supplied car identifier as text and updates existing rows by case, car and lap.
+Use this recovery only after the facilitator confirms the flow has stopped and the target belongs to your assigned schema. In the assigned SQL Worksheet, repeat the [user and source checks](prepare-lakehouse-data.md#task-2-run-the-iceberg-transform). Confirm nine rows, one per lap from 41 through 49, with the incident on lap 46. If the source is unavailable, skip this mapping and ask the facilitator for the single supplied row instead.
+
+This mapping keeps the car identifier as text. Each matching case, car and lap updates its four measurements. A new key inserts one row. Use a session with no other pending changes. Run the merge once.
 
 ```sql
 <copy>MERGE INTO aiel_pump_source t
@@ -29,11 +35,18 @@ WHEN MATCHED THEN UPDATE SET
 WHEN NOT MATCHED THEN INSERT
     (case_id, car_id, lap_no, pump_temp_c, limit_c, pressure_bar, flow_lph)
 VALUES
-    (s.case_id, s.car_id, s.lap_no, s.pump_temp_c, s.limit_c, s.pressure_bar, s.flow_lph);
-COMMIT;</copy>
+    (s.case_id, s.car_id, s.lap_no, s.pump_temp_c, s.limit_c, s.pressure_bar, s.flow_lph);</copy>
 ```
 
-Return to the [target checks in Task 2](prepare-lakehouse-data.md#task-2-run-the-iceberg-transform) and record **SQL recovery**. If Iceberg is unavailable, ask the facilitator for the single supplied lap in your assigned schema. Record **prepared row** and leave the mapping and nine-lap checks pending.
+Check for nine merged rows and no errors. If a count or measurement differs, leave the commit step pending and ask the facilitator to review the job and session. Otherwise compare the [target counts and the lap-46 row](prepare-lakehouse-data.md#task-2-run-the-iceberg-transform) in the same worksheet. Expect `9 | 9 | 41 | 49` and a single incident reading of 138 °C against a 125 °C limit, with 3.2 bar and 74 L/h.
+
+After the checks pass, commit the mapping in the same session so other connections can see the rows.
+
+```sql
+<copy>COMMIT;</copy>
+```
+
+Record **SQL recovery** and leave the Data Transforms execution pending. If you used the single supplied lap, record **Prepared row** and leave the mapping and nine-lap checks pending. Return to [Lab 1](prepare-lakehouse-data.md#completion-check).
 
 ## Create the pump laps view
 
@@ -50,7 +63,7 @@ FROM aiel_sims
 ORDER BY CASE WHEN peak_pct <= 100 THEN 0 ELSE 1 END, added_kg, design;</copy>
 ```
 
-Expect B, C, then A. Return to the [sourcing decision](../01-03-recommend-design/recommend-design.md#task-2-compare-the-simulated-designs).
+Expect B, C, then A. Confirm that B and C are eligible, B adds 0.4 kg, C adds 1.1 kg and the lighter A exceeds the limit. Keep the Select AI check pending if you used this query as a fallback. Return to the [sourcing decision](../01-03-recommend-design/recommend-design.md#task-2-compare-the-simulated-designs).
 
 ## Check the requirements
 

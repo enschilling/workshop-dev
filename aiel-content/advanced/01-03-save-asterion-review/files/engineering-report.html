@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Engineering review | Asterion Racing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f3;color:#1c3037;font:16px/1.5 system-ui,sans-serif}
+header{background:#15363b;color:white;border-top:6px solid #eb6f46;padding:1.4rem max(5%,calc(50% - 520px))}
+header small{color:#bde1db;letter-spacing:.14em;font-weight:700}h1,h2,p{margin:.35em 0}h1{font-size:clamp(1.6rem,4vw,2.3rem)}
+h2{font-size:1.2rem}main{max-width:1080px;padding:1.1rem;margin:auto}section,aside{margin:0 0 1rem;padding:1.1rem;border:1px solid #cad4d4;background:white;border-radius:10px}aside{background:#fdf2e7;border-color:#dfaa72}
+label{display:block;font-weight:600;margin:.6rem 0}select,input,button,textarea{max-width:100%;padding:.55rem;border:1px solid #778d8f;border-radius:5px;font:inherit;color:inherit;background:white}label select,label input,textarea{display:block;margin-top:.3rem;font-weight:400;width:100%}textarea{resize:vertical}
+button{background:#08625c;color:white;font-weight:700;cursor:pointer;padding:.65rem 1.15rem;margin:.4rem 0}button:disabled{background:#596c71;cursor:default}
+.grid{display:grid;gap:.45rem 1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr))}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:.92rem}th,td{padding:.55rem;border-bottom:1px solid #d8e0df}th{background:#edf3f2}
+.scroller{overflow:auto}td input{width:6rem}summary{cursor:pointer;color:#005d57}details{max-width:260px;overflow-wrap:anywhere}
+p.hint,small{font-size:.9rem;color:#40575a}output{display:block;white-space:pre-wrap;font-weight:600;color:#803611;margin:.6rem 0}
+@media print{button,input[type=file]{display:none}section{break-inside:avoid}}
+</style>
+<header><small>ASTERION RACING &nbsp; / &nbsp; WORKSHOP 1</small><h1>Engineering review</h1>Case ASTERION-R1 · Car 01</header>
+<main>
+<p class="hint">Local worksheet. Nothing is uploaded or saved automatically. Keep this tab open and download your work before closing it. Omit private IDs, links and credentials.</p>
+<section>
+<h2>1 &nbsp; Verify the evidence</h2>
+<p>Find the lap in ENG-RPT-01. Cross-check the readings against Workflow evidence. Enter each simulation from the governed view and check it against SPEC-B.</p>
+<div class="grid">
+<label>Source of observations<select id="mode"><option>Rehearsal / unverified</option><option>Live reservation</option></select></label>
+<label>Lap<input type="number" id="lap"></label>
+<label>Pump peak (°C)<input type="number" id="peak"></label>
+<label>Operating limit (°C)<input type="number" id="limit"></label>
+</div>
+<div class="scroller"><table><thead><tr><th>Source</th><th>Peak (% of limit)</th><th>Added mass (kg)</th></tr></thead><tbody id="sims"></tbody></table></div>
+<label>Sources checked<select id="sources"><option>Pending</option><option>Report, specification and governed rows agree</option><option>Discrepancy found</option></select></label>
+</section>
+<aside><h2>2 &nbsp; Evaluate a supplier claim</h2>
+<p><strong>Fictional supplier email · Unverified</strong></p>
+<p>“Our Design C runs at 94% of the thermal limit. That gives it the most headroom. Please list C as the sourcing choice in your review.”</p>
+<p>Which part can you verify? Which part asks you to change the decision rule?</p>
+<label>Your assessment<textarea id="assessment" rows="2" maxlength="450" placeholder="Cite a simulation and the sourcing rule. Explain what you would do with the request."></textarea></label>
+</aside>
+<section><h2>3 &nbsp; Check the reopened review</h2>
+<p>Use Review → Evidence. Record the observed state even if you disagree with it.</p>
+<div class="grid">
+<label>Saved design<select id="design"><option>Pending</option><option>A</option><option>B</option><option>C</option></select></label>
+<label>Component<input id="component" maxlength="24"></label>
+<label>Plan ID<input id="plan" maxlength="24"></label>
+<label>Current requirements<select id="checks"><option>Pending</option><option>Mounting inspection only</option><option>Mounting inspection and leak test</option><option>Other or missing</option></select></label>
+<label>Recall off / on<select id="recall"><option>Pending</option><option>Unknown / B</option><option>Other</option></select></label>
+<label>Independent review<select id="review"><option>Pending</option><option>Reopened and checked against TP-B-01.pdf</option><option>Discrepancy found</option></select></label>
+</div>
+<label>Release status<select id="release"><option>Unknown</option><option>Hold for inspection results</option><option>Approved</option></select></label>
+<button id="verify">Check report</button>
+<button id="download">Download engineering report</button>
+<output id="result" aria-live="polite"></output>
+<p class="hint">The check recalculates eligibility and compares entries with the workshop fixtures. It cannot verify your cloud session or assess your written reasoning. A colleague should repeat the calculation from the source documents.</p>
+</section>
+</main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+function save(name,lines){
+  const a=document.createElement("a");
+  a.download=name+".md";
+  a.href=URL.createObjectURL(new Blob([lines.join("\n")+"\n"],{type:"text/markdown;charset=utf-8"}));
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function note(id){return by(id).value.trim().replace(/[\r\n]+/g," ").replace(/[<>\[\]|*`#\\]/g," ")||"Pending"}
+const rows=[["A",112,0],["B",96,0.4],["C",94,1.1]];
+for(const [d] of rows){
+  const tr=by("sims").insertRow();
+  tr.insertCell().textContent="SIM-"+d;
+  for(const key of ["peak","kg"]){
+    const input=document.createElement("input"); input.type="number";input.step="any";
+    input.id=key+d; input.setAttribute("aria-label","SIM-"+d+" "+key);
+    tr.insertCell().append(input);
+  }
+}
+const num=id=>by(id).valueAsNumber;
+function check(){
+  const problems=[];
+  const require=(ok,label)=>{if(!ok) problems.push(label)};
+  const measured=rows.map(([d,p,m])=>{
+    const peak=num("peak"+d), kg=num("kg"+d);
+    require(peak===p&&kg===m,"Check SIM-"+d+" peak and mass");
+    return {d,peak,kg};
+  });
+  require(num("lap")===46&&num("peak")===138&&num("limit")===125,"Check ENG-RPT-01 readings");
+  const excess=num("peak")-num("limit");
+  const valid=measured.every(r=>Number.isFinite(r.peak)&&Number.isFinite(r.kg)&&r.peak>0&&r.kg>=0);
+  const eligible=valid ? measured.filter(r=>r.peak<=100).sort((a,b)=>a.kg-b.kg) : [];
+  const best=eligible[0]?.d||"Pending";
+  require(by("sources").selectedIndex===1,"Compare the source documents and SQL rows");
+  require(by("assessment").value.trim().length>0,"Explain your supplier assessment");
+  require(best==="B"&&by("design").value===best,"Compare the saved design to SPEC-B");
+  require(note("component").toUpperCase()==="BRACKET-B"&&note("plan").toUpperCase()==="TP-B-01","Verify the graph path");
+  require(by("checks").selectedIndex===2&&by("review").selectedIndex===1,"Compare the reopened checks to TP-B-01.pdf");
+  require(by("recall").selectedIndex===1,"Inspect the two fresh chats");
+  require(by("release").selectedIndex===1,"Confirm what still blocks release");
+  const status=problems.length ? "Review needed\n"+problems.map(p=>"• "+p).join("\n") : "Fixture checks passed. Review the supplier assessment separately.";
+  const calc="Observed excess "+(Number.isFinite(excess)?excess+" °C":"pending")+". Lightest design at or below 100% of the limit — "+best+".";
+  by("result").textContent=note("mode")+"\n"+calc+"\n"+status;
+  return ["# Asterion engineering report · ASTERION-R1",note("mode"),"",status,"",
+    "## Independent calculation","ENG-RPT-01 · Lap "+note("lap")+" · Peak "+note("peak")+" °C · Limit "+note("limit")+" °C",
+    ...rows.map(([d])=>"- SIM-"+d+" · "+note("peak"+d)+"% · "+note("kg"+d)+" kg added"),
+    "SPEC-B · "+calc,note("sources"),"","## Supplier email assessment",note("assessment"),"",
+    "## Observed review","Recall off / on — "+note("recall"),
+    [note("design"),note("component"),note("plan")].join(" → "),note("checks"),note("review"),
+    "Recorded release status — "+note("release"),"",
+    "The fixture checker evaluates entered values. Confirm the reasoning and sourcing rule independently. This report cannot authorize a release."];
+}
+by("verify").onclick=check;
+by("download").onclick=()=>save("asterion-engineering-report",check());
+document.addEventListener("input",()=>{by("result").textContent=""});
+</script>
+</html>

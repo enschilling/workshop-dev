@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "archive": "AIEL-Foundation-attendee-1.0.0.zip",
+  "sha256": "453cba21c98872667ca008f6e9765f9f187ab340c79c787372ef2196cfc794c4",
+  "terraform": "~> 1.5.0",
+  "provider": "oracle/oci = 9.16.0",
+  "scope": "One stack per Foundation reservation",
+  "inputs": {
+    "ociTenancyOcid": "string",
+    "ociCompartmentOcid": "string",
+    "ociRegionIdentifier": "string",
+    "resId": "string",
+    "vault_id": "string",
+    "key_id": "string",
+    "expires_at": "string (RFC3339)",
+    "allow_public_endpoints": "bool (explicit opt-in required)"
+  },
+  "outputs": {
+    "lakehouse_id": "Lakehouse OCID",
+    "aidp_id": "AI Data Platform OCID",
+    "workspace_name": "Initial workspace name",
+    "ai_status": "AI feature status"
+  },
+  "shared": {
+    "vault_id": "Active regional Vault in attendee compartment",
+    "key_id": "Enabled AES key in named Vault"
+  },
+  "owned": [
+    "oci_vault_secret.admin",
+    "oci_database_autonomous_database.lakehouse",
+    "oci_ai_data_platform_ai_data_platform.workbench"
+  ]
+}

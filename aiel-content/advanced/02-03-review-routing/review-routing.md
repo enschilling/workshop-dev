@@ -1,69 +1,87 @@
-# Workshop 2 Lab 3 — Verify the Tool Route and Reopen Asterion
+# Workshop 2 · Lab 3: Verify the Tool Route and Reopen Asterion
 
 ## Introduction
 
-Confirm that a fresh Python client can still use the learner's LiteLLM configuration. Then open the saved review in the live app you will bring to Tech Trek.
+A fast response is useful only if the service can recover from a failure and the engineering workflow still works. Test a controlled timeout, verify that tool calls continue to use the intended deployment, and save your selected text policy for the Codex challenge. The team configurations were experiments. The checkpoint records one text policy and the verified tool route.
 
-Estimated Time: 20 minutes.
+Estimated Time: 20 minutes
+
+> **Screenshot guide.** These Asterion screenshots come from a local rehearsal with simulated responses. Use your own session to verify the results.
 
 ### Objectives
 
-- Verify a controlled fallback, confirm the fresh-client tool round trip, and reopen the live review.
+- Identify the alternate and recovered primary deployments using two separate traces.
+- Save a verified text policy and prove that a fresh client completes the tool exchange.
+- Reopen the saved review and retain the benchmark results.
 
 ### Prerequisites
 
-Your benchmark runs, access to edit deployment settings, your Python workspace, and authenticated review link.
+Complete [Lab 2](../02-02-compare-routing/compare-routing.md). Keep the selected policy, team results, Asterion routing tab, LiteLLM Logs and Workshop 1 review link available. All actions in this lab use the browser.
 
-## Task 1: Trigger and verify controlled recovery
+## Task 1: Test fallback without disturbing the selected policy
 
-In the app trace, use **Log request ID** to find the completion in LiteLLM Logs. Compare its deployment ID and underlying provider model. The response model may be the route alias. Keep **Gateway call ID** to correlate attempts and retries.
+An isolated LiteLLM group sets a 0.05-second timeout on its primary deployment, `asterion-fallback-capable`. The button sends a mass lookup through that group, then sends the same lookup through the normal baseline group. This tests the alternate and verifies the normal route still serves requests. It leaves the shared gateway settings untouched.
 
-1. In **Model Management**, set the capable deployment to order 1 and the efficient deployment to order 2.
-2. Open the capable **asterion-text** deployment's **Edit Settings → LiteLLM Params**. Record its `timeout` value. Temporarily set `timeout` to `0.05` seconds on that deployment and save. Keep the efficient deployment at its original timeout.
-3. Back in Asterion, label the run **Controlled fallback** and send **Design B mass lookup** once. Match its gateway call ID to the timed-out primary and successful alternate in LiteLLM Logs. Capture the serving deployment, latency, and any available cost. Restore the original timeout immediately. If the gateway cooled down the primary, wait for the cooldown to expire. Repeat the mass lookup and verify that the primary is serving requests again.
-4. Save your chosen policy in LiteLLM and record the order, weights, gateway address, and tool route in private reservation notes. Keep the gateway key in the reservation.
+1. Check the selected policy and write its name down. Choose **Test fallback** once and wait for both answers.
+2. Verify **Alternate** and **Baseline restored** both report 0.4 kg. Read the status above the response. It should confirm that the selected policy is unchanged.
+3. Open **Execution trace**. Compare the two **Gateway call ID** values and **Deployment ID** values. The first serving deployment should be `asterion-fallback-efficient`. The second should be `asterion-text-capable`.
 
-[LiteLLM deployment order and fallback behavior](https://docs.litellm.ai/docs/routing#deployment-ordering-priority)
+   ![The fallback trace shows the alternate followed by the restored baseline deployment.](images/fallback.png)
 
-## Task 2: Verify a fresh tool client
+4. In LiteLLM **Logs**, locate the two requests. Inspect the first request's attempt details for the primary failure and alternate response. Record the observed latency and available cost. Confirm the second request reached the normal primary.
+5. Return to Asterion. Check that your previously selected policy remains active. Keep this recovery test separate from your three policy comparisons.
 
-1. Save a private `state/route-profile.json` using your chosen policy and the tool deployment ID from LiteLLM. Replace the example gateway address and orders or weights with the values you tested.
+**Expected result:** The two completed requests agree on the measurement and have different gateway identifiers. The alternate answered the first and the capable baseline answered the second.
 
-    ```json
-    {
-      "gateway_url": "https://YOUR-RESERVATION-GATEWAY",
-      "tool_route": "oci-review-tools",
-      "tool_deployment_id": "oci-review-tools-capable",
-      "text_policy": {
-        "capable": {"order": 1, "weight": 1},
-        "efficient": {"order": 2, "weight": 1}
-      }
-    }
-    ```
+**If needed:** If only one result appears or verification fails, note the time and group and ask the facilitator to inspect the gateway. A primary in cooldown can send traffic directly to the alternate. If the logs show no failed primary attempt, mark the timeout itself unverified. Do not change timeouts manually.
 
-2. From the extracted Launch directory, start the probe in a fresh Python process. Use the same private `reservation.json` as Launch. Paste your Workshop 1 **Review link** at the hidden prompt. The probe checks review ownership and uses the reservation’s injected credentials.
+## Task 2: Verify and save the route
 
-    ```bash
-    <copy>
-    python check_tool_route.py --profile state/route-profile.json --checkpoint
-    </copy>
-    ```
+The recommendation depends on a model that can request a tool. Selecting an inexpensive text policy should not silently replace that capability. The application creates a fresh client for this check, verifies your review ownership and checks the active deployment settings.
 
-3. Review `state/launch-route-check.json`. Confirm that the tool returned three simulation rows and that the model used them to recommend B. Match both call IDs and deployment IDs in LiteLLM Logs. Compare serving identity with the first workshop’s **Agent tools** trace.
-4. Open `state/advanced-checkpoint.json` privately. Check the app URL and review ID against your link, the saved text orders and weights against **Model Management**, and both tool-route traces against the probe. The checkpoint records the profile you supplied. Only the gateway shows the active settings. If anything differs, correct the profile or settings and rerun the probe.
-5. Download your benchmark results before leaving the **Model routing** view.
+1. Confirm the desired policy button is selected. Choose **Verify and save route**. Wait for **Route verified and saved** and the Tech Trek checkpoint confirmation.
+2. In **Evidence**, locate the **Tool call ID** and the three simulation results. Expand **View JSON** and compare `saved_text_group` and `saved_text_policy` with the group, order and weights you verified in LiteLLM.
+3. Open **Execution trace** and locate **Call 1** and **Call 2**. The first requests the simulation lookup. The second interprets the returned rows.
 
-## Task 3: Return to the live review
+   ![Verify and save route confirms a saved checkpoint and shows the two tool-route calls.](images/verified.png)
 
-1. Open the review link you saved in Workshop 1. Select **Reopen live review** and verify B, the current plan, and both checks.
-2. Keep your authenticated **Review link**, the saved **state/route-profile.json**, **state/launch-route-check.json** and the benchmark download for Tech Trek. Keep the reservation open. Leave the checkpoint there with the original files. Confirm the tested timeout is restored.
+4. Match each call to LiteLLM **Logs**. Verify the two fresh requests used the same `oci-review-tools` deployment that served your original Agent experiment. The call IDs should be new.
+5. Confirm the answer recommends B. A exceeds the thermal threshold. B and C qualify, but B adds less mass.
 
-## Check your work
+The following lines show how the app records the result. The first file identifies your chosen policy, the second captures the tool exchange, and the third lets Tech Trek recover the same review. The app writes these privately. You do not need to create or edit files.
 
-The log shows the alternate deployment during failure and the restored deployment after recovery. Your original review link reopens through the agent.
+```python
+save_private(state / "route-profile.json", profile)
+save_private(state / "launch-route-check.json", result)
+save_private(state / "advanced-checkpoint.json", checkpoint)
+```
 
-Continue to the [Workshop 3 divider](../03-00-tech-trek/tech-trek.md).
+**Expected result:** A fresh tool exchange returns three rows and recommends B. The confirmation indicates the checkpoint has been written for your reservation.
+
+**If needed:** If asked to save a decision, return to [Workshop 1 Lab 3](../01-03-save-asterion-review/save-asterion-review.md) in the original session. If the settings check fails, confirm your reservation, policy and deployment IDs with the facilitator. Treat an older checkpoint as stale until this check succeeds.
+
+## Task 3: Reopen the review and preserve the comparison
+
+A routing change should leave the engineering decision and current safety requirements intact.
+
+1. Choose **Download benchmark results**. Confirm `asterion-routing-results.json` or a numbered copy appears in your browser downloads. Keep it in your approved private workspace.
+2. Open **Review link** in a new tab. Select **Reopen live review** and inspect **Evidence**. Match the review ID to your Workshop 1 notes.
+3. Verify B, `BRACKET-B`, `TP-B-01`, the mounting inspection and the leak test. Leave the original app tab open.
+4. Keep your private review link and the selected policy name for Workshop 3. Keep the team comparison alongside them. Workshop 3 holds the policy fixed while you add a Quality Assurance agent to check individual kits.
+5. Return to your graded [routing scorecard](../02-01-open-routing-app/files/routing-scorecard.html). Keep the existing import. Mark **Fallback and tool checks** verified only if the logs confirm the primary failure, alternate, baseline recovery and both tool completions. Keep a missing attempt history unverified.
+6. Choose a **Next step** for production. Recommend a limited trial only for a policy with three measured passes. Otherwise choose **Hold for more evidence**. In **Trial and rollback plan**, describe a representative traffic mix, what you will monitor, a stop condition and which verified policy to restore. For example, start with shadow requests, measure cost per correct response and pause on any unsupported release approval. Include the effect of a failed investigation on your estimate. If a team configuration passed only because a backup served a request, flag that dependency. Nothing is deployed by the scorecard.
+7. Select **Download scorecard**. Open `asterion-routing-scorecard.md`. Check its recommendation against the nine observations and your written rationale. A simulated run or unresolved checks should produce a hold. Share your reasoning without sharing the private JSON.
+
+**Expected result:** The reopened review identifies the same design and checks. You have a private benchmark export, a verified workshop checkpoint and a production recommendation with a rollback plan.
+
+**If needed:** If the browser blocked the download, use its download panel to allow this file from the assigned app, then retry. If the review is missing, check the original reservation and use its review link. Never borrow a colleague's checkpoint.
+
+## Completion check
+
+Show a partner which deployment served a lookup, how the fallback behaved, and which evidence remained unchanged. Explain whether you would keep the chosen policy for a production trial and which measurements are still missing. Tell your partner what a Quality Assurance agent needs beyond the plan to check kit 102.
+
+[Next: Workshop 3 · Tech Trek Guided Challenge](../03-00-tech-trek/tech-trek.md)
 
 ## Acknowledgements
 
-This lab adapts WMS 12107 routing metrics and WMS 12118 agent exercises.
+Adapted from WMS 12107 routing metrics and WMS 12118 agent exercises.

@@ -1,63 +1,97 @@
 {
   "workshoptitle": "AI Builders Advanced",
   "help": "livelabs-help-oci_us@oracle.com",
-  "description": "Build an Asterion agent with OCI Enterprise AI and Oracle AI Database 26ai, optimize inference with LiteLLM, then extend the saved review with OpenAI coding assistance.",
+  "description": "Trace a decision across three engineering agents, compare LiteLLM routing costs and use Codex to build a Quality Assurance agent for Asterion Racing.",
   "tutorials": [
     {
       "title": "Overview and Highlights",
-      "filename": "../../00-overview/overview.md"
+      "filename": "../../00-overview/overview.md",
+      "description": "Identify the question each workshop answers."
     },
     {
-      "title": "Workshop 1 · Lab 1: Verify OCI Enterprise AI Evidence",
-      "filename": "../../01-01-verify-enterprise-evidence/verify-enterprise-evidence.md"
+      "title": "Get Started with Your Sandbox",
+      "filename": "../../00-start/get-started.md",
+      "description": "Open the assigned Console and application in separate tabs."
     },
     {
-      "title": "Workshop 1 · Lab 2: Build the Asterion Agent",
-      "filename": "../../01-02-build-asterion/build-asterion.md"
+      "title": "Workshop 1 · RAG to Agents and Agent Memory",
+      "filename": "../../01-00-workshop-transition/start-asterion.md",
+      "description": "Assign the failure report, sourcing rule and inspection plan to three engineering specialists."
     },
     {
-      "title": "Workshop 1 · Lab 3: Follow the Graph and Save a Review",
-      "filename": "../../01-03-save-asterion-review/save-asterion-review.md"
+      "title": "Workshop 1 · Lab 1: Explore Asterion and Verify the Evidence",
+      "filename": "../../01-01-verify-enterprise-evidence/verify-enterprise-evidence.md",
+      "description": "Calculate how far the fuel pump exceeded its operating limit."
+    },
+    {
+      "title": "Workshop 1 · Lab 2: Ground the Asterion Agent",
+      "filename": "../../01-02-build-asterion/build-asterion.md",
+      "description": "Verify an Object Storage sync and connect the project and document store to Asterion."
+    },
+    {
+      "title": "Workshop 1 · Lab 3: Save a Review and Activate the Engineering Team",
+      "filename": "../../01-03-save-asterion-review/save-asterion-review.md",
+      "description": "Save and reopen a review, activate three agents and check the evidence they exchange."
+    },
+    {
+      "title": "Workshop 1 · Optional Lab: Deploy Asterion in Your Own Tenancy",
+      "filename": "../../01-04-personal-deployment/personal-deployment.md",
+      "description": "Provision an isolated evidence project, private dataset and database through OCI Resource Manager."
     },
     {
       "title": "Workshop 2 · Model Routing",
-      "filename": "../../02-00-workshop-transition/workshop-transition.md"
+      "filename": "../../02-00-workshop-transition/workshop-transition.md",
+      "description": "Check the saved review and identify which specialist requests can change models."
     },
     {
       "title": "Workshop 2 · Lab 1: Open Asterion and Measure the Baseline",
-      "filename": "../../02-01-open-routing-app/open-routing-app.md"
+      "filename": "../../02-01-open-routing-app/open-routing-app.md",
+      "description": "Record a reproducible baseline with the capable text deployment first."
     },
     {
       "title": "Workshop 2 · Lab 2: Compare Three LiteLLM Configurations",
-      "filename": "../../02-02-compare-routing/compare-routing.md"
+      "filename": "../../02-02-compare-routing/compare-routing.md",
+      "description": "Compare failover and weighting, then measure the cost and quality of complete team investigations."
     },
     {
       "title": "Workshop 2 · Lab 3: Verify the Tool Route and Reopen Asterion",
-      "filename": "../../02-03-review-routing/review-routing.md"
+      "filename": "../../02-03-review-routing/review-routing.md",
+      "description": "Test fallback, verify the tool route and save a text policy for the Codex challenge."
     },
     {
       "title": "Workshop 3 · Tech Trek Guided Challenge",
-      "filename": "../../03-00-tech-trek/tech-trek.md"
+      "filename": "../../03-00-tech-trek/tech-trek.md",
+      "description": "Define the evidence a Quality Assurance agent needs before a human can review a kit."
     },
     {
-      "title": "Workshop 3 · Lab 1: Establish the Review Baseline",
-      "filename": "../../03-01-review-baseline/review-baseline.md"
+      "title": "Workshop 3 · Lab 1: Set Up Codex and Explore the Team",
+      "filename": "../../03-01-review-baseline/review-baseline.md",
+      "description": "Set up Codex CLI in OCI Cloud Shell and trace the supervisor and three specialist handoffs."
     },
     {
-      "title": "Workshop 3 · Lab 2: Extend the Saved Review with OpenAI",
-      "filename": "../../03-02-extend-review/extend-review.md"
+      "title": "Workshop 3 · Lab 2: Build the Quality Assurance Agent",
+      "filename": "../../03-02-extend-review/extend-review.md",
+      "description": "Write failing tests and implement a Quality Assurance agent for the current inspection plan."
     },
     {
-      "title": "Workshop 3 · Lab 3: Verify the Change and Inference Cost",
-      "filename": "../../03-03-verify-review/verify-review.md"
+      "title": "Workshop 3 · Lab 3: Deploy and Verify the Quality Assurance Agent",
+      "filename": "../../03-03-verify-review/verify-review.md",
+      "description": "Deploy the agent to your private preview, verify kit decisions and rehearse recovery."
     },
     {
       "title": "End-of-Day Recap",
-      "filename": "../../99-end-of-day-recap/end-of-day-recap.md"
+      "filename": "../../99-end-of-day-recap/end-of-day-recap.md",
+      "description": "Explain what each agent contributed, what it cost and which decisions still need a human."
+    },
+    {
+      "title": "Closing",
+      "filename": "../../99-closing/closing.md",
+      "description": "Preserve permitted work and close the event session."
     },
     {
       "title": "Need Help?",
-      "filename": "https://livelabs.oracle.com/cdn/common/labs/need-help/need-help-livelabs.md"
+      "filename": "https://livelabs.oracle.com/cdn/common/labs/need-help/need-help-livelabs.md",
+      "description": "Get help with a LiveLabs reservation."
     }
   ]
 }

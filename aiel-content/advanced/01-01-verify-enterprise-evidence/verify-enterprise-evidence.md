@@ -1,54 +1,105 @@
-# Workshop 1 Lab 1 — Verify OCI Enterprise AI Evidence
+# Workshop 1 · Lab 1: Explore Asterion and Verify the Evidence
 
 ## Introduction
 
-In **Build AI Agents in Python with Oracle AI Database for RAG and Memory**, you build one Asterion engineering review app. Start by giving it a managed path to the private Asterion PDFs and a governed simulation view. The unstructured vector store handles document ingestion and search. The structured semantic store generates SQL from the view semantics, and Oracle AI Database supplies the rows. These same paths will remain fixed for the Workshop 2 model routing experiment. [OCI Generative AI vector stores](https://docs.oracle.com/en-us/iaas/Content/generative-ai/use-vector-store.htm)
+Before trusting a recommendation, identify what happened on the track. Then separate that observation from simulated performance. You'll inspect the app, find the source documents in Object Storage and confirm which OCI Generative AI project belongs to your reservation.
 
-Estimated Time: 20 minutes of the 75-minute workshop.
+Estimated Time: 15 minutes
+
+> **Screenshot guide.** The opening screen is from the private Phoenix rehearsal. Check the lap chart against your own evidence before running a request.
 
 ### Objectives
 
-- Verify the project, evidence bucket, and three indexed Asterion PDFs in your reservation.
-- Create a structured semantic store and confirm that its database connections and enrichment are ready for the app.
+- Calculate how far the fuel pump exceeded its operating limit.
+- Identify the report, specification and test plan supporting the review.
+- Locate your project OCID, evidence bucket and prepared structured data source.
 
 ### Prerequisites
 
-Open the assigned Sandbox. Use the supplied project and vector store details, Database Tools connections, and the facilitator’s finished reference app.
+Complete the [Workshop 1 preview](../01-00-workshop-transition/start-asterion.md). Have the assigned region, compartment, project name, evidence bucket and learner app URL from **View Login Info** or the facilitator's resource list. Keep your reservation notes private.
 
-## Task 1: Explore the finished app
+## Task 1: Read the lap before asking the model
 
-Spend the first five minutes in the facilitator's **Finished reference app**.
+The chart gives you an independent way to judge the model's answer later.
 
-1. Open **Agent journey**. Run **OCI Enterprise AI** and inspect its two evidence paths.
-2. Run **Saved review** using the facilitator's sample review link. Inspect the selected design, current test plan, and the two release checks.
+1. Open your Asterion app. Select **Agent journey**. Confirm **Car 01 · Lap 46** and the first stage **Enterprise**.
 
-## Task 2: Verify the Terraform resources
+   ![The Enterprise stage opens with a sourcing question, a Run experiment button and the code panel.](images/01-enterprise.png)
 
-Open the assigned region and the reservation compartment in the OCI Console. These resources are provisioned before class.
+2. Read **Try this request**. It asks which design should advance for sourcing. Before running it, inspect the peak and operating limit on the chart.
 
-1. In **Generative AI**, open **Projects** and find the project named for your Asterion reservation. Verify it is **Active** and keep the project OCID from the resource list.
-2. In **Object Storage**, open the reservation's private evidence bucket. Check that it contains `ENG-RPT-01.pdf`, `SPEC-B.pdf`, and `TP-B-01.pdf`. The report captures the pump event. The specification records the design comparison and sourcing rule. The test plan defines the checks required before engineering release.
-3. In **Generative AI → Vector stores**, open the unstructured evidence store from the resource list. Verify it is **Completed**, with three completed files. Check their names under **Files**, then match the store's `vs_` ID to the one supplied for Launch.
-4. If ingestion is still running, keep the resource IDs and ask the facilitator to check the existing ingestion. Use the reservation's prepared workspace once the three files are complete.
+   ![Car 01 pump reaches 138 degrees Celsius on lap 46 against a 125 degree limit](../02-01-open-routing-app/images/pump-lap-46.png)
 
-## Task 3: Create the structured semantic store
+3. Subtract the limit from the observed peak. Keep your result as a check on the Race Engineer’s evidence and the **Pump chart** request in Workshop 2.
+4. Under **Your build journey**, select **Code**, then **Full code**. Find the document and SQL branches. Managed document search supplies passages. A separate structured store translates a request into SQL for a governed view. The app validates the query and uses a database tool to retrieve measurements.
+5. Leave the experiment ready to run after the next lab's sync. If a banner says **Local preview · Simulated responses**, you are viewing a rehearsal. Use the assigned live app for verification against OCI.
 
-1. In **Generative AI → Vector stores**, select **Create vector store** in your reservation compartment.
-2. Enter `asterion-simulations-semantic` as the name. Choose **Structured data** and **OCI Database tool**.
-3. Enter the **Database Tools Enrichment connection OCID** and **Database Tools Query connection OCID** from your Sandbox Resource List. Select the assigned Asterion schema. Select **On create** for enrichment.
-4. Test both connections, then create the store. Wait until the store is **Active** and semantic enrichment is complete. The Asterion schema exposes `ASTERION_GOLD_SIMULATIONS` to the semantic store.
-5. Copy the full structured semantic store OCID from its details page. It begins with `ocid1.generativeaisemanticstore`. Keep it with the project OCID and unstructured vector store ID in your reservation notes.
+**Expected result:** The pump reached 138 °C against a 125 °C limit, an excess of 13 °C. The chart establishes a problem but contains no comparison of replacement parts.
 
-6. If enrichment is still pending when Lab 2 begins, use the facilitator's enriched recovery store for the same reservation schema. Record the store OCID you actually use.
+**If needed:** If the app opens a saved review instead of the journey, open the original app URL from your reservation. If **Enterprise** is already complete, keep the tab and ask the facilitator to check your starting state.
 
-[Oracle documentation for creating vector stores](https://docs.oracle.com/en-us/iaas/Content/generative-ai/create-vector-store.htm)
+## Task 2: Verify the private source files
 
-## Check your work
+A correct search on the wrong dataset can produce a convincing answer. Check the bucket before you connect it to search. Later you’ll trace each specialist’s conclusion back to one of these records or to a simulation row.
 
-You have an active project, three completed document files, and an enriched structured store. Keep both store IDs and the project OCID with your private Launch configuration.
+1. Open the OCI Console from the same reservation. In the region selector at the top, select the region shown in your resource list.
+2. Open the navigation menu. Select **Storage**, then **Buckets** under **Object Storage & Archive Storage**.
 
-Continue to [Lab 2](../01-02-build-asterion/build-asterion.md).
+   ![Follow Storage to Buckets in the Console navigation menu.](images/oci-open-buckets.gif)
+
+3. Under **Applied filters**, select **Compartment** and choose your reservation compartment. Open the bucket named in your resource list. Save its name in your private notes.
+4. Select **Objects**, clear any old name filter and open `evidence/`. Match all three filenames to the table. Leave `release/` and `workshop/` untouched.
+
+   ![On the Objects tab, open evidence to find the engineering report, specification and test plan.](images/oci-find-evidence.gif)
+
+   | Document | Question to ask |
+   |---|---|
+   | `ENG-RPT-01.pdf` | What did the sensors record, and when? |
+   | `SPEC-B.pdf` | Which thermal limit and mass rule govern sourcing? |
+   | `TP-B-01.pdf` | Which checks must be completed before release? |
+
+5. Open the actions menu for `ENG-RPT-01.pdf` and select **Download** if permitted. Compare the report to the chart. Repeat for `SPEC-B.pdf`. Find the rule that filters designs for eligibility before comparing mass.
+
+**Expected result:** The bucket contains three engineering PDFs. You can explain why telemetry alone cannot authorize sourcing or release.
+
+**If needed:** Check your region, compartment and object prefix. If a file is absent, ask the instructor to verify the supplied dataset. Leave bucket access private and avoid adding another copy.
+
+## Task 3: Match the project and the two evidence paths
+
+The app needs a project identifier and a document store identifier. Each identifies a different resource.
+
+1. Open the navigation menu. Choose **Analytics & AI** and locate **AI Services**. Select **Generative AI**.
+
+   ![Find Generative AI under AI Services in Analytics and AI.](images/oci-open-generative-ai.gif)
+
+2. Expand the service navigation if it is collapsed. Select **Projects** and recheck the **Compartment** filter. Open the assigned project and check that its state is **Active**.
+
+   ![Projects and Vector stores are separate entries in the Generative AI navigation.](images/oci-project-and-stores.png)
+
+3. On **Details**, select **Copy** beside **OCID**. Save the full value as **Project OCID** in your private notes. The configuration script uses it to identify the project.
+
+   ![On the project Details tab, Copy is beside the OCID under General information.](images/oci-project-ocid.png)
+
+4. Return to **Generative AI** using the back arrow in the service navigation. Select **Vector stores** and choose your assigned compartment. Compare **Store type** and **State**. The **Structured Data** store should be **Active**. The **Unstructured Data** store holds documents and may still be empty before Lab 2.
+
+   ![The two store types appear on separate rows. This example shows the document store after indexing.](images/oci-store-types.png)
+
+5. Open the structured store. Compare its OCID with your resource list, then select **Sync connector**. Locate **Querying connection id** and **Enrichment connection id**. Enrichment describes the approved view to the service. The querying connection reads the measurements. Leave both settings unchanged.
+
+   ![Sync connector shows separate querying and enrichment connections.](images/oci-structured-connector.png)
+
+6. If the page shows only **Active**, ask the facilitator to confirm enrichment for `ASTERION_GOLD_SIMULATIONS`. Lab 2 tests that view with a live question. Keep the structured store OCID separate from the document store ID beginning with `vs_`.
+
+**Expected result:** You have the project OCID and bucket name. You can identify which store handles simulation queries and which resource needs the PDFs.
+
+**If needed:** If enrichment is incomplete or the structured store is missing, give the facilitator the reservation name and status. Continue inspecting the documents while the facilitator checks the prepared connection. Avoid creating a second store.
+
+## Completion check
+
+State the lap and temperature excess. Show where you found the source files and confirm that your notes contain the bucket name and project OCID. These are the first two inputs for the connection script.
+
+[Next: Workshop 1 · Lab 2: Ground the Asterion Agent](../01-02-build-asterion/build-asterion.md)
 
 ## Acknowledgements
 
-This lab adapts the WMS 12107 Construction Engineering evidence and semantic-store exercises from Oracle LiveLabs.
+Adapted from WMS 12107 Construction Engineering evidence and semantic-store exercises. See [listing Object Storage objects](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingobjects_topic-To_list_objects_in_a_bucket.htm) and [using a vector store](https://docs.oracle.com/en-us/iaas/Content/generative-ai/use-vector-store.htm).

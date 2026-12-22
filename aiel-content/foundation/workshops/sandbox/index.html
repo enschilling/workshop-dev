@@ -78,6 +78,32 @@
             </div>
         </div>
     </footer>
+    <script>
+        // Keep relative links readable in the source and follow the LiveLabs
+        // table of contents when the same chapter is open in the Sandbox.
+        function wireChapterLinks() {
+            for (const link of document.querySelectorAll('#module-content a[href*=".md"]')) {
+                const url = new URL(link.href);
+                if (url.origin !== location.origin || !url.pathname.endsWith(".md")) continue;
+                const slug = url.pathname.split('/').pop().slice(0, -3);
+                const entry = document.getElementById('tut-' + slug);
+                const route = entry?.querySelector('a[href*="lab="]');
+                if (!route) continue;
+                const target = new URL(route.href);
+                if (url.hash) {
+                    const key = text => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+                    const section = Array.from(entry.querySelectorAll('a[href*="#"]'))
+                        .find(item => key(item.textContent) === key(url.hash));
+                    if (section) target.hash = new URL(section.href).hash;
+                }
+                link.href = target.href;
+                link.removeAttribute('target');
+            }
+        }
+        const chapters = new MutationObserver(wireChapterLinks);
+        chapters.observe(document.getElementById('container'), {childList: true, subtree: true});
+        wireChapterLinks();
+    </script>
 </body>
 
 </html>

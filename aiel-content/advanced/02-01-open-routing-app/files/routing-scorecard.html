@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Routing scorecard | Asterion Racing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f3;color:#1c3037;font:16px/1.5 system-ui,sans-serif}
+header{background:#15363b;color:white;border-top:6px solid #eb6f46;padding:1.4rem max(5%,calc(50% - 520px))}
+header small{color:#bde1db;letter-spacing:.14em;font-weight:700}h1,h2,p{margin:.35em 0}h1{font-size:clamp(1.6rem,4vw,2.3rem)}
+h2{font-size:1.2rem}main{max-width:1080px;padding:1.1rem;margin:auto}section,aside{margin:0 0 1rem;padding:1.1rem;border:1px solid #cad4d4;background:white;border-radius:10px}aside{background:#fdf2e7;border-color:#dfaa72}
+label{display:block;font-weight:600;margin:.6rem 0}select,input,button,textarea{max-width:100%;padding:.55rem;border:1px solid #778d8f;border-radius:5px;font:inherit;color:inherit;background:white}label select,label input,textarea{display:block;margin-top:.3rem;font-weight:400;width:100%}textarea{resize:vertical}
+button{background:#08625c;color:white;font-weight:700;cursor:pointer;padding:.65rem 1.15rem;margin:.4rem 0}button:disabled{background:#596c71;cursor:default}
+.grid{display:grid;gap:.45rem 1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr))}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:.92rem}th,td{padding:.55rem;border-bottom:1px solid #d8e0df}th{background:#edf3f2}
+.scroller{overflow:auto}td input{width:6rem}summary{cursor:pointer;color:#005d57}details{max-width:260px;overflow-wrap:anywhere}
+p.hint,small{font-size:.9rem;color:#40575a}output{display:block;white-space:pre-wrap;font-weight:600;color:#803611;margin:.6rem 0}
+@media print{button,input[type=file]{display:none}section{break-inside:avoid}}
+</style>
+<header><small>ASTERION RACING &nbsp; / &nbsp; WORKSHOP 2</small><h1>Routing scorecard</h1>Case ASTERION-R1 · Car 01</header>
+<main>
+<p class="hint">Local worksheet. Nothing is uploaded or saved automatically. Keep this tab open and download your work before closing it. Omit private IDs, links and credentials.</p>
+<section><h2>1 &nbsp; Import the benchmark</h2>
+<p>In Model routing choose Download benchmark results, then select the JSON file below. Reimporting replaces all nine ratings. Your decision notes stay in this tab.</p>
+<label>Benchmark JSON<input id="file" type="file" accept=".json,application/json"></label>
+<output id="loaded" aria-live="polite"></output>
+</section>
+<section><h2>2 &nbsp; Grade comparable requests</h2>
+<p>Expand a request to read the answer. Select Pass only if the answer is supported by its evidence and the actual deployment and retry history match Logs. Choose Fail for an incorrect answer or route. Leave unverified cases Pending.</p>
+<p class="hint">Chart · Lap 46, 138 °C vs 125 °C. Lookup · SIM-B adds 0.4 kg. Sourcing · A fails at 112%, B beats C by mass, and release still needs checks.</p>
+<div class="scroller"><table><thead><tr><th>Policy</th><th>Request / answer</th><th>Deployment</th><th>App ms</th><th>USD estimate</th><th>Retries / fallbacks</th><th>Grade</th></tr></thead><tbody id="cases"></tbody></table></div>
+<p class="hint">The first run for each pair is selected initially. Choose another run only for a documented repeat. Keep the extra weighted lookups separate. A dash means the value was unavailable.</p>
+<output id="summary" aria-live="polite"></output>
+</section>
+<section><h2>3 &nbsp; Recommend a production trial</h2>
+<div class="grid">
+<label>Next step<select id="choice"><option>Hold for more evidence</option><option>Fixed baseline</option><option>Efficient first</option><option>Weighted 1:3</option></select></label>
+<label>Fallback and tool checks<select id="recovery"><option>Pending</option><option>Verified in app and Logs</option><option>Failed or incomplete</option></select></label>
+<label>Usage and rates<select id="rates"><option>Pricing unverified</option><option>Usage and prices verified</option></select></label>
+</div>
+<label>Why this route or hold?<textarea id="reason" rows="2" maxlength="600" placeholder="Compare a measured result with a competing policy. Include a quality or cost tradeoff and any exclusions."></textarea></label>
+<label>Trial and rollback plan<textarea id="stop" rows="2" maxlength="600" placeholder="Define the next traffic sample, a failure threshold, and what the operator would restore."></textarea></label>
+<button id="download" disabled>Download scorecard</button>
+<output id="status" aria-live="polite"></output>
+</section>
+</main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+function save(name,lines){
+  const a=document.createElement("a");
+  a.download=name+".md";
+  a.href=URL.createObjectURL(new Blob([lines.join("\n")+"\n"],{type:"text/markdown;charset=utf-8"}));
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function note(id){return by(id).value.trim().replace(/[\r\n]+/g," ").replace(/[<>\[\]|*`#\\]/g," ")||"Pending"}
+const policies=[["fixed","Fixed baseline"],["efficient","Efficient first"],["weighted","Weighted 1:3"]];
+const prompts=["Pump chart","Design B mass lookup","Sourcing recommendation"];
+const money=x=>typeof x==="number"?x.toFixed(8):"—";
+const metric=x=>(typeof x==="number"||typeof x==="string"&&x.trim())&&Number.isFinite(+x)&&+x>=0?+x:null;
+const text=(parent,tag,value)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el};
+let records=[],simulated=false;
+function populate(runs){
+  const input=runs.filter(r=>r?.kind==="benchmark"&&prompts.includes(r.case)&&policies.some(([p])=>p===r.policy));
+  if(!input.length||input.some(r=>!Array.isArray(r.trace)||r.trace.length!==1||!r.trace[0]||typeof r.answer!=="string"))throw Error();
+  simulated=input.some(r=>r.trace[0].simulated===true||String(r.trace[0].gateway_call_id).startsWith("demo-"));
+  by("loaded").textContent=(simulated?"Simulated data present. Use only for rehearsal.":"Confirm the source in your live session.")+" "+input.length+" benchmark runs. Fallback and verification runs excluded.";
+  for(const [policy,label] of policies)for(const prompt of prompts){
+    const list=input.filter(r=>r.policy===policy&&r.case===prompt);
+    const tr=by("cases").insertRow();
+    tr.insertCell().textContent=label;
+    const cell=tr.insertCell();
+    if(!list.length){cell.textContent=prompt+" · missing";tr.insertCell().colSpan=5;continue}
+    const details=document.createElement("details");cell.append(details);
+    text(details,"summary",prompt);const answer=text(details,"p","");
+    const picker=text(cell,"select","");picker.setAttribute("aria-label",label+" "+prompt+" run");
+    list.forEach((_,i)=>picker.add(new Option("Run "+(i+1),i)));
+    picker.hidden=list.length===1;
+    const values=Array.from({length:4},()=>tr.insertCell());
+    const grade=text(tr.insertCell(),"select","");
+    grade.setAttribute("aria-label",label+" "+prompt+" grade");
+    for(const opt of ["Pending","Pass","Fail"])grade.add(new Option(opt));
+    const record={label,prompt,grade,picker};
+    records.push(record);
+    function render(){
+      const r=list[picker.selectedIndex],t=r.trace[0];
+      answer.textContent=r.answer;
+      grade.selectedIndex=0;
+      const deployment=/^asterion-(?:vision|text|efficient|weighted)-(?:capable|efficient)$/.test(t.deployment_id)?t.deployment_id:"Unverified";
+      const ms=metric(t.app_latency_ms),usd=metric(t.litellm_reported_usd);
+      const attempts=[metric(t.attempted_retries),metric(t.attempted_fallbacks)].map(x=>x??"—").join(" / ");
+      Object.assign(record,{deployment,ms,usd,attempts});
+      [deployment,ms??"—",money(usd),attempts].forEach((v,i)=>values[i].textContent=v);
+    }
+    picker.onchange=()=>{render(); summarize()};
+    render();
+  }
+  by("download").disabled=false;
+  summarize();
+}
+function summarize(){
+  const lines=policies.map(([,label])=>{
+    const group=records.filter(r=>r.label===label);
+    const passed=group.filter(r=>r.grade.value==="Pass").length;
+    const complete=group.length===3&&!simulated&&by("rates").selectedIndex===1&&group.every(r=>r.usd!==null);
+    return label+" · "+passed+"/3 passed · Three-request estimate "+(complete?"USD "+money(group.reduce((total,r)=>total+r.usd,0)):"unavailable");
+  });
+  by("summary").textContent=lines.join("\n");
+  const choice=by("choice").value, selected=records.filter(r=>r.label===choice);
+  const blockers=[];
+  if(simulated)blockers.push("simulated data");
+  if(records.length!==9||records.some(r=>r.grade.value==="Pending"))blockers.push("incomplete comparison");
+  if(by("recovery").selectedIndex!==1)blockers.push("recovery or tools unverified");
+  if(!by("reason").value.trim()||!by("stop").value.trim())blockers.push("missing rationale or rollback plan");
+  if(by("choice").selectedIndex&&selected.some(r=>r.grade.value!=="Pass"||r.deployment==="Unverified"||r.ms===null))blockers.push("selected policy lacks three measured passes");
+  const status=blockers.length?"Hold · "+blockers.join(", "):"Proposed next step · "+choice;
+  by("status").textContent=status;
+  return ["# Asterion routing scorecard",status,"Considered · "+choice,note("rates"),"Recovery · "+note("recovery"),"",...lines,"",
+    "| Policy | Request | Run | Deployment | App ms | USD estimate | Retries / fallbacks | Grade |","|---|---|---|---|---|---|---|---|",
+    ...records.map(r=>"| "+[r.label,r.prompt,r.picker.selectedIndex+1,r.deployment,r.ms??"—",money(r.usd),r.attempts,r.grade.value].join(" | ")+" |"),
+    "","## Tradeoffs",note("reason"),"","## Trial and rollback",note("stop"),"",
+    "Each row represents one request. Dashes mean unavailable. Price estimates exclude unknown charges. This sample does not establish a production percentile."];
+}
+by("file").onchange=async function(){
+  by("cases").replaceChildren();records=[];by("summary").textContent="";by("status").textContent="";by("download").disabled=true;
+  by("recovery").selectedIndex=by("rates").selectedIndex=by("choice").selectedIndex=0;
+  this.disabled=true;
+  try{
+    const file=this.files[0];
+    if(!file||file.size>10*1024*1024)throw Error();
+    populate(JSON.parse(await file.text()));
+  }catch{
+    by("loaded").textContent="Select an Asterion benchmark export up to 10 MB with at least one complete benchmark trace.";
+  }finally{this.disabled=false;this.value=""}
+};
+document.addEventListener("input",e=>{if(records.length&&e.target!==by("file"))summarize()});
+by("download").onclick=()=>save("asterion-routing-scorecard",summarize());
+</script>
+</html>

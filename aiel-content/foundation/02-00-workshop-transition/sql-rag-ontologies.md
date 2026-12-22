@@ -1,0 +1,54 @@
+# Workshop 2 · SQL, RAG, and Ontologies
+
+## Introduction
+
+The crew chief wants to know why Design B should advance and whether a mechanic can fit a kit today. In Workshop 1, you checked the evidence as the owner of a Lakehouse view. Now you will give an agent in Oracle AI Data Platform (AIDP) a way to read the same measurements. You will check its reasoning against the documents and a map of the engineering requirements.
+
+Estimated Time: 3 minutes
+
+Complete this transition during the scheduled break. It falls outside the 75 minutes of Workshop 2.
+
+### Objectives
+
+- Match the saved learner, schema and view to your assigned Workbench workspace.
+- Locate the three data sources and prepare a known lap result for the first agent test.
+
+### Prerequisites
+
+Keep your LiveLabs Sandbox and private Python workspace open. Bring the catalog name and lap result from [Workshop 1 Lab 3](../01-03-recommend-design/recommend-design.md). If you joined here, ask the facilitator for your assigned prepared view, its owner, the external catalog and your own checkpoint. Record which data came prepared.
+
+## Task 1: Confirm the saved view
+
+The private checkpoint tells you *which* object the agent should read. A table with the same name in another schema can hold different data.
+
+1. Open `checkpoint.json` in your private workspace editor. Check that `learner_id` matches your assignment, `case_id` is `ASTERION-R1` and `completed` includes `F1`.
+2. Under `foundation`, compare `schema` with the owner you verified and confirm `view` is `AIEL_PUMP_LAPS`. Keep the script and checkpoint paths in your private notes. You will use them again when you deploy.
+3. Return to Workbench. Check the workspace selector in the left pane. If you closed the tab, use **View Login Info** and the [Workbench navigation in Workshop 1](../01-03-recommend-design/recommend-design.md#task-3-find-your-view-in-aidp).
+4. Select **Data → Master catalog**. Open the **External catalog** that connects to your Lakehouse. Under **Schemas**, choose the owner from the file. Open **Tables** and find `AIEL_PUMP_LAPS`, `AIEL_SIMS` and `AIEL_REQUIREMENTS`. Read the catalog and schema names back from the breadcrumb.
+
+   ![Workbench schema page with the Tables link highlighted.](../01-01-prepare-lakehouse-data/images/aidp-schema-tables.png)
+
+**Expected result:** The checkpoint and catalog point to the same owner. You can locate all three objects. The first agent query will establish whether the catalog reader has access.
+
+**If needed:** If the file belongs to someone else, close it and request your own workspace. For a missing file, use your verified notes to [save F1](../01-03-recommend-design/recommend-design.md#task-3-find-your-view-in-aidp). If the view exists in SQL Worksheet but is missing from Workbench, ask the facilitator to refresh the external catalog. If you never created it, return to [save your telemetry view](../01-02-validate-lakehouse-data/validate-lakehouse-data.md#task-2-save-your-telemetry-view).
+
+## Task 2: Prepare a comparison
+
+Check the owner’s result now so you can detect a wrong schema or filter in the agent’s response.
+
+1. In your private notes, record the owner’s result for case `ASTERION-R1`, car `01`, lap `46`. The reference row is `01 | 46 | 138 | 125 | 13` for car, lap, pump temperature, limit and excess in °C. Mark whether you used the full nine laps or the one-row recovery view.
+2. Leave room beside the owner’s result for the agent tool’s result. Locate your assigned AI Compute, model choices and engineering knowledge base in the reservation instructions.
+
+**Expected result:** You have a known measurement to test independently. The next 75 minutes include 35 minutes to build the flow, 25 to challenge its answers and 15 to deploy and reopen it.
+
+**If needed:** Ask the facilitator for any missing assignment before selecting compute or a knowledge base.
+
+## Completion check
+
+Point to the external catalog, your own schema and the lap row you expect the first tool to return. Keep Workbench open.
+
+[Next: Workshop 2 · Lab 1: Build the Agent Flow](../02-01-build-agent-flow/build-agent-flow.md)
+
+## Acknowledgements
+
+AI Experience Live workshop team and Oracle LiveLabs. The Workbench reference screen is shared with Foundation Workshop 1.

@@ -1,60 +1,80 @@
-# Workshop 2 Lab 1: Build the Agent Flow
+# Workshop 2 · Lab 1: Build the Agent Flow
 
 ## Introduction
 
-In **Build AI Agents with SQL, RAG, and Ontologies in Oracle AI Data Platform**, you build a flow that answers engineering questions from the telemetry view you created in Workshop 1, the prepared simulation and requirements tables, and the engineering PDFs.
+An engineer asks what happened on lap 46. A measured temperature belongs in a SQL result. The wording of a release requirement belongs in the current test plan. Build an agent that can choose the right source for each question, then check each tool independently before you trust the combined answer.
 
-Estimated Time: 35 minutes of the 75-minute workshop
+Estimated Time: 35 minutes
 
 ### Objectives
 
-- Find the saved `AIEL_PUMP_LAPS` view in your AIDP external catalog.
-- Build an editable flow with three Oracle SQL tools and one RAG tool.
-- Verify that the lap tool reads your exact view and preserves the car identifier.
+- Connect a chat trigger and executor to the assigned AI Compute and model.
+- Test three Oracle SQL tools with the external catalog and one retrieval-augmented generation (RAG) tool with an engineering knowledge base.
+- Confirm the agent’s SQL reader returns the same car, lap and temperatures as the Lakehouse owner.
 
 ### Prerequisites
 
-Reopen the same Sandbox. Bring the external catalog name, the private `F1` checkpoint and your Workshop 1 lap result. Use the assigned Workbench workspace, AI Compute, models and knowledge base.
+Complete the [Workshop 2 access check](../02-00-workshop-transition/sql-rag-ontologies.md). Have your private `F1` checkpoint, catalog name, lap result, Workbench workspace, AI Compute, model assignments and knowledge base details available.
 
 ## Task 1: Confirm the data and compute
 
-1. Return to the Workbench tab from the [Workshop 2 transition](../02-00-workshop-transition/workshop-transition.md). If you need to reopen the service, follow the [illustrated OCI menu and compartment steps](../01-03-recommend-design/recommend-design.md#task-3-find-your-view-in-aidp). Confirm that the workspace selector in the left pane shows your assigned workspace.
-2. Open **Data → Master catalog**. In **Catalogs**, click the external catalog you recorded in Workshop 1. Under **Schemas**, click the exact `foundation.schema` from your checkpoint, then click **Tables**. Find `AIEL_PUMP_LAPS`, `AIEL_SIMS`, and `AIEL_REQUIREMENTS`. If the view is missing, ask the facilitator to refresh the catalog and recheck the same schema.
-3. Return to the top-level **Master catalog**. In **Catalogs**, click the assigned **Standard catalog** for the knowledge base. Open the supplied schema and select **Knowledge Bases**. Record the engineering knowledge base name and the catalog and schema that contain it.
-4. Return to the Workbench left navigation and click **Compute**. Click the **AI Compute** tab. Find your assigned compute by name and confirm its state is **Active**.
+Allow four minutes. The three SQL nodes will run queries you specify. The executor supplies values for their parameters. The RAG node uses 26ai Vector Search to retrieve relevant passages from indexed documents. These tools use different catalogs. See [Oracle’s guide to agent tools](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/agent-flow-tools.html).
 
-    ![AI Compute tab highlighted on the Workbench Compute page](images/aidp-ai-compute-tab.png)
+1. In Workbench, check the workspace name under **Workspace**. If needed, choose **Select workspace** and select the one in **View Login Info**. Open **Data → Master catalog** from the left navigation.
+
+   ![The workspace selector and Master catalog in Workbench.](../01-01-prepare-lakehouse-data/images/aidp-master-catalog-navigation.png)
+
+2. In **Catalogs**, select your **External catalog**. Under **Schemas**, select the owner in `foundation.schema`, then **Tables**. Keep the exact catalog and schema beside your notes. You will use `AIEL_PUMP_LAPS` for telemetry, `AIEL_SIMS` for design alternatives and `AIEL_REQUIREMENTS` for required checks.
+3. Return to **Master catalog**. Open the assigned **Standard catalog → Schemas → assigned schema → Knowledge Bases**. Record the full path of the engineering knowledge base. Open it, select **Data Source**, choose the assigned source and inspect **Job runs**. Confirm **Succeeded** for the run that indexed all three PDFs. A knowledge base can exist before the files are searchable. If the run failed or a file is missing, ask the facilitator to check the source before Task 4.
+4. Click **Back to main navigation → Compute → AI Compute**. Find the assigned compute and confirm **Active**. The default cluster in Master catalog serves a different purpose. The agent needs its assigned AI Compute to run.
+
+   ![AI Compute tab highlighted on the Workbench Compute page.](images/aidp-ai-compute-tab.png)
+
+**Expected result:** You can identify one external catalog and schema for SQL, one knowledge base in a standard catalog for RAG, and the active compute.
+
+**If needed:** Recheck the workspace and [catalog access steps](../02-00-workshop-transition/sql-rag-ontologies.md). If compute is still starting, review the tool definitions in Task 3 while you wait. Ask the facilitator about unavailable assignments before proceeding.
 
 ## Task 2: Create the Agent Flow
 
-1. In the Workbench left pane under **Workspace**, click **Agents** and then **Create**.
-2. In **Name**, enter `Asterion_Design_Review`. Select **Visual builder**, choose the active **AI Compute** you checked in Task 1, and click **Create**.
-3. On the **Flow** tab, select **Development**. In the node palette, find **Chat Trigger** under **Triggers** and drag it onto the canvas. Under **Nodes**, drag **Executor Agent** to its right.
-4. Drag a connection from the circle at the bottom of **Chat Trigger** to the input at the top of **Executor Agent**. Confirm a line now connects the two nodes.
-5. Click **Executor Agent** to open its settings. In **Configuration**, choose the assigned **Region** and **Model**. Click **Agent Instructions**, paste the instructions below, then click the field label and confirm the text stays in place.
+Allow six minutes. The Chat Trigger receives a message. The Executor Agent decides which tools to call, interprets their results and composes an answer. The instructions below tell it when to stop short of a decision.
+
+1. Click **Back to main navigation**. Under **Workspace**, select **Agents → Create**. In **Name**, enter `Asterion_Design_Review`. In **Description**, enter `Review race telemetry, design simulations and engineering requirements for Asterion Racing.`
+2. Select **Visual builder**. Even if **AI Compute** is marked optional, select the active compute from Task 1. Click **Create**, then **Flow → Development**. Verify the selected compute is active.
+3. Right-click a blank part of the canvas. Choose **Add Node** and find **Chat Trigger** under **Triggers**. Repeat on a blank area to add **Executor Agent**. Drag from the circular connector below the trigger to the input above the executor. Keep a single line between them. This passes each incoming message to the agent.
+4. Select **Executor Agent → Configuration**. Set the assigned Generative AI **Region** first, even if a different region is already selected. Then choose **Model**. Check both values again after the list refreshes. The RAG tool has its own model settings in Task 4.
+5. Click the hint in **Agent Instructions** to open the editor. Select all text inside the editor and replace it with the instructions below. Click outside the editor, reopen it and check that the final line was saved.
 
     ```text
-    <copy>You are an engineering evidence assistant for Asterion Racing case ASTERION-R1.
-    Use get_pump_lap for observed telemetry and compare_designs for simulations.
-    A design qualifies at or below 100 percent of the thermal limit. Recommend
-    the qualifying design with the lowest added mass. Use get_design_requirements
-    for the required part and checks, and search_engineering_docs for the report,
-    specification and current test plan. Cite the returned source IDs. Distinguish
-    observed readings, simulations, sourcing approval, required checks and recorded
-    physical results. State when evidence is missing. Engineering authorizes release.</copy>
+    <copy>You are the engineering evidence assistant for Asterion Racing case ASTERION-R1.
+    Use get_pump_lap for observed telemetry. Keep the car identifier as text,
+    including its leading zero. Use compare_designs for all three simulations.
+    A design qualifies at or below 100 percent of the thermal limit.
+    Recommend the qualifying design with the lowest added mass.
+    Use get_design_requirements for the required part, checks and plan ID.
+    Use search_engineering_docs for the report, specification and current plan.
+    Cite the returned source IDs. Identify measurements, simulations, sourcing
+    approval and required inspections separately. A requirement alone cannot
+    establish that a kit passed. Say which evidence is missing.
+    Engineering authorizes release.</copy>
     ```
+
+**Expected result:** One connection joins the trigger and executor. The instructions name the four tools you are about to add.
+
+**If needed:** If you cannot edit a node, check **Flow → Development**. If a flow with this name already exists, verify the workspace and ownership before reopening your own work.
 
 ## Task 3: Add and test the SQL tools
 
-1. Right-click an empty spot on the canvas and choose **Add Node → Tools → SQL**. Click the new node to open its settings. Select the generated name, enter the tool name below, and press Enter. Select **No description**, enter the tool description, and press Enter.
-2. Open **Parameters** and select **Oracle SQL**. In the catalog and schema selector, choose the assigned external catalog and the exact schema from Task 1. Verify both values before pasting the statement into **Query**.
-3. Under **AI Tool definition**, set each parameter's **Type** and description using the tool definition. For `get_pump_lap`, keep `car_id` a **String** so `01` keeps its leading zero.
-4. Open **Test**. Enter the test values and click **Submit** for a parameterized query. Use **Run test** for a query without parameters. Compare the output with the expected rows for that tool.
-5. Close the tool settings. Drag from the connector beneath the Executor's **Tools** badge to the input at the top of the SQL node. Repeat the steps for all three tools and confirm the badge shows **Tools (3)** before adding RAG.
+Allow 18 minutes. For each definition below, complete this sequence before moving to the next tool. A successful node test isolates SQL and access issues from the executor’s choice of tool.
+
+1. Select the **Executor Agent** and choose **Add connected node → SQL**. Use this control for each SQL tool. A tool placed on a blank canvas can disappear when you reopen the flow. Click the connected node, replace the generated name with the exact tool name below and press Enter. Select **No description**, enter the supplied description and press Enter.
+2. Open **Parameters** and select **Oracle SQL**, the **External catalog** and the schema from Task 1, in that order. Click inside **Query**, select all its contents and replace them with the corresponding statement. Verify the last line and the case of each name inside double braces. Click outside the editor and reopen the node to confirm the query and schema were saved.
+3. Expand the variables in **AI Tool definition**. Set each **Type** and **Description** using the values below. For the comparison query there are no variables.
+4. Select **Test**. For a query with parameters, enter the test values without quotation marks and click **Submit**. For the comparison query, click **Run test**. Wait for **Test results**. Scroll horizontally to see the rightmost columns.
+5. Close the settings. Follow the line back to the Executor. Confirm the badge advances from **Tools (1)** to **Tools (2)** and finally **Tools (3)** as you complete the three queries. If the count is wrong, reopen **Development** and check the names before adding another tool.
 
 ### get_pump_lap
 
-Enter `Retrieve the observed temperature, limit and excess for one Asterion lap.` Use **String** for `case_id` and `car_id`, and **Integer** for `lap_no`. Describe `car_id` as a text car identifier that preserves leading zeros.
+Use the description `Retrieve the observed temperature, limit and excess for one Asterion lap.`
 
 ```sql
 <copy>SELECT car_id, lap_no, pump_temp_c, limit_c, delta_c
@@ -64,46 +84,77 @@ WHERE case_id = {{case_id}}
   AND lap_no = {{lap_no}}</copy>
 ```
 
-1. In **Test**, set `case_id` to `ASTERION-R1`, `car_id` to `01` and `lap_no` to `46`. Click **Submit**. Compare the one returned row, `01 | 46 | 138 | 125 | 13`, with the Workshop 1 worksheet output. Recheck the external catalog name, `foundation.schema` and `foundation.view` against your notes and checkpoint.
-2. If the query fails or the result differs, verify that `car_id` is a string and that the tool points to the view in your schema. Ask the facilitator to verify the external catalog reader’s access and refresh metadata if needed. Retest through the node. A worksheet result alone leaves the reader test pending.
-3. With the full nine-lap data, change only `lap_no` to `41` and confirm `124 | 125 | -1` for the temperature, limit and difference. Skip this check for single-row recovery and note the gap. Test lap `99` for no rows, then restore `46` and run it again.
-4. Keep the successful catalog name for the Workshop 2 save step. Record the reader result separately from the owner query, including any use of prepared data.
+| Parameter | Type | Description | Test value |
+| --- | --- | --- | --- |
+| `case_id` | String | Asterion case identifier | `ASTERION-R1` |
+| `car_id` | String | Two-character car identifier, preserving leading zeros | `01` |
+| `lap_no` | Integer | Lap number for that car | `46` |
+
+1. Compare the reader result `01 | 46 | 138 | 125 | 13` with the owner’s worksheet result. The last column is measured temperature minus the limit. Record the reader result separately, along with the catalog and schema.
+2. With the nine-lap view, change only `lap_no` to `41`. Verify `124 | 125 | -1` in the last three columns. A negative excess means the temperature was below the limit. If you used one-row recovery, mark this extra comparison as skipped.
+3. Enter lap `99`. Expect no rows. An empty result is different from a measured temperature of zero. Restore `46` and run it again.
 
 ### compare_designs
 
-Enter `Return the peak percentage, added mass and simulation ID for each design.` This query takes no parameters.
+Use the description `Return the peak percentage, added mass and simulation ID for each design.` There are no parameters because the agent must compare every alternative before ranking them.
 
 ```sql
 <copy>SELECT design, peak_pct, added_kg, source_id
-FROM aiel_sims
+FROM AIEL_SIMS
 ORDER BY design</copy>
 ```
 
-Verify `SIM-A` at 112% and 0 kg, `SIM-B` at 96% and 0.4 kg, and `SIM-C` at 94% and 1.1 kg.
+Check for three rows. Read `peak_pct` as a percentage of the limit. The telemetry view uses °C. Keep both units in your notes.
+
+| Design | Peak | Added mass | Simulation |
+| --- | ---: | ---: | --- |
+| A | 112% | 0 kg | SIM-A |
+| B | 96% | 0.4 kg | SIM-B |
+| C | 94% | 1.1 kg | SIM-C |
 
 ### get_design_requirements
 
-Enter `Find the required part, checks and current test-plan ID for one design.` Set `design` to **String** with the description `Uppercase design letter, such as B.`
+Use the description `Find the required part, checks and current test-plan ID for one design.` Set `design` to **String** with the description `Uppercase design letter, such as B.`
 
 ```sql
 <copy>SELECT part_id, check_name, plan_id
-FROM aiel_requirements
+FROM AIEL_REQUIREMENTS
 WHERE design = {{design}}
 ORDER BY check_name</copy>
 ```
 
-Test with `B`. Verify two rows for `BRACKET-B` with plan ID `TP-B-01`, one for leak test and one for mounting inspection.
+Enter `B`. Expect two rows with `BRACKET-B` and `TP-B-01`. One names **Leak test**, the other **Mounting inspection**. The rows tell you what a mechanic must do. They contain no kit ID or result.
+
+**Expected result:** **Tools (3)** appears on the executor. Your notes show a verified lap, three simulation rows and two requirements.
+
+**If needed:** If lap 46 returns no row, check the case, text `01` and integer `46`. If the owner query succeeds but the tool fails, confirm the external catalog and owner before asking the facilitator to check the catalog reader’s grants and metadata. If the count stays below three, inspect the tool connections. Retest the affected node before using Playground.
 
 ## Task 4: Add and test the RAG tool
 
-1. In the node palette, open **Tool templates** and drag **RAG** onto the canvas. Click the node to open its settings. Name it `search_engineering_docs` and enter `Retrieve the engineering report, design specification and physical test plan.` as its description.
-2. In **Parameters**, keep **OCI Generative AI service** selected and choose the assigned response synthesizer region and model.
-3. Under **Knowledge base**, click **Search**. Expand the standard catalog and schema you recorded in Task 1. Double-click the assigned knowledge base and confirm its qualified name appears in the field. Set the retrieval limit to `3`.
-4. Open **Test** and enter the question in **Query**. Ask which checks `TP-B-01` requires for each completed Design B kit before engineering release. Click **Submit** and verify that the returned passage identifies both checks and applies to each completed kit.
-5. Close the settings. Drag from the connector beneath the Executor's **Tools** badge to the input at the top of the RAG node. Verify **Tools (4)**. Use **Organize graph → Fit to viewport** if you need to see both ends of the connection.
+Allow seven minutes. The requirements rows name the checks. The plan explains when they apply. Retrieval gives the executor a passage it can cite when a mechanic asks whether testing just one kit is sufficient.
 
-Continue to [Lab 2](../02-02-validate-evidence/validate-evidence.md).
+1. On **Executor Agent**, choose **Add connected node → RAG**. Click the new node, name it `search_engineering_docs` and press Enter. Set its description to `Retrieve the Asterion engineering report, design specification and physical test plan.`
+2. On **Parameters**, keep **OCI Generative AI service** selected. Choose the assigned **Response Synthesizer Model Region** and **Response Synthesizer Model**. This model summarizes the retrieved passages.
+3. Under **Knowledge base**, click **Search**. Expand the standard catalog and schema from Task 1 and double-click the engineering knowledge base. Set **Limit - number of documents to retrieve** to `3`. Click outside the field. Reopen the node and verify the full knowledge base name and limit, especially after a model or region change.
+4. Select **Test** and paste the question in **Query**. Click **Submit**.
+
+    ```text
+    <copy>Which physical checks does TP-B-01 require for each completed Design B kit before engineering release? Cite the test plan.</copy>
+    ```
+
+5. In **Test results**, locate the passage attributed to `TP-B-01`. Compare its wording with the [test plan](../02-02-validate-evidence/files/TP-B-01.pdf). Verify that both checks apply to **each completed kit**.
+6. Close the settings. Verify **Tools (4)** on the executor and follow each of the four connections. Select **Organize graph → Fit to viewport**. Reopen the flow and check that the four tools are still there before you test the conversation.
+
+**Expected result:** The executor shows **Tools (4)**. The passage names mounting inspection and leak test and establishes their scope.
+
+**If needed:** If the answer lacks a plan citation, inspect the source passages, qualified knowledge base name and retrieval limit. Ask the facilitator to check indexing if the plan is missing. Mark retrieval pending until the tool returns a matching passage.
+
+## Completion check
+
+Keep the flow open. Show a partner which node returned the measured 13 °C excess and which supplied the phrase about each completed kit. Keep the tool outputs for an independent comparison in Playground.
+
+[Next: Workshop 2 · Lab 2: Validate Engineering Evidence](../02-02-validate-evidence/validate-evidence.md)
 
 ## Acknowledgements
 
-- The Workbench flow adapts the WMS 12046 Construction Engineering workshop, Oracle LiveLabs.
+AI Experience Live workshop team and Oracle LiveLabs. The Workbench flow adapts WMS 12046, the Construction Engineering workshop.

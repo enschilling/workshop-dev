@@ -1,59 +1,41 @@
-# Workshop 3 — Engineer Your AI Solution for Enterprise Deployment with OpenAI
+# Workshop 3 · Tech Trek Guided Challenge
 
 ## Introduction
 
-The sourcing engineer has two questions. “Where did the extra 0.4 kg come from?” and “What happens if we can’t check the inspection plan?” Choose one question and improve the saved Asterion review. Use OpenAI for coding assistance. OCI Generative AI and Oracle AI Database 26ai continue to serve the agent.
+The Race Engineer located the lap 46 failure. The Design Engineer chose B. The Manufacturing Engineer found a plan calling for two inspections. A supplier says the assembly can ship today. Has anyone seen both inspection results?
 
-Estimated Time: 8 minutes, including the briefing and workspace check. This starts the 75-minute Tech Trek.
+You have 75 minutes to investigate the existing team with Codex, add a Quality Assurance agent and demonstrate the decision you would hand to a release engineer. The last five minutes include the track recap and closing.
+
+Estimated Time: 3 minutes
 
 ### Objectives
 
-- Open an editable copy of the review under your own learner identity.
-- State one improvement and one behavior that must stay the same.
+- Explain the gap between a required inspection and evidence that it passed.
+- Define what a fourth specialist can request, recommend and leave to a human.
 
 ### Prerequisites
 
-Basic Python and JavaScript familiarity, your assigned Sandbox, a terminal and editor, and the event’s OpenAI coding workspace. The facilitator supplies the prepared files and runtime.
+Have your private review link and verified route profile, or an individual prepared review. Locate your individual OpenAI trial invitation, OCI Cloud Shell with public networking and the authenticated **Tech Trek workspace** and **Tech Trek preview** in your reservation.
 
-## Task 1: Open the right review
+## Task 1: Set the decision boundary
 
-1. Open the **Tech Trek workspace** in your reservation. Keep your original app tab open. In the terminal, open the extracted `asterion-launch` directory containing `check_tool_route.py`, `state/route-profile.json` and `tech-trek/trek.py`. Use this directory for all commands.
-2. **Continuing from Workshop 2?** Keep your tested tool trace and saved route profile. Run the command below and paste your private **Review link** at the hidden prompt. The app checks the review against your learner identity.
+A supplier may have every reason to ship quickly. An engineer needs evidence for the exact assembly and plan version.
 
-    ```bash
-    <copy>
-    python tech-trek/trek.py bind
-    </copy>
-    ```
+1. Revisit your saved review. Identify the simulation for B and read the current requirements. The mounting inspection and leak test are separate checks. Write down what proof you would need to sign off on each.
+2. Consider KIT-102. The mounting inspection passed and the supplier asks for a waiver. Predict what should happen if the leak result is missing. Compare that with a recorded failure.
+3. Assign the investigation to **Quality Assurance**. It can ask Design for the selected simulation, ask Manufacturing for the plan and inspect synthetic assembly records. A human retains release authority even when every check passes.
+4. Keep the original app open. Use Codex CLI only in **OCI Cloud Shell** with synthetic data. You will manually transfer two reviewed files into your **Tech Trek workspace**. The QA agent runs in your private preview browser after its tests pass.
 
-3. **Joining directly?** Skip the bind command. Use your assigned **Prepared review** workspace. It already has a saved decision, a tested route profile and a seed trace in `state/trek-seed.json`. You can start at the review without completing the earlier stages.
-4. In either case, start the review server in terminal one. Leave it running. Open **Tech Trek preview** from your reservation and look for **Reservation · Saved review** and **Reopen live review**. Use a second terminal in the same directory for tests.
+**Expected result:** You can name the missing evidence, who should supply it and who makes the release decision.
 
-    ```bash
-    <copy>
-    python tech-trek/trek.py serve
-    </copy>
-    ```
+**If needed:** Ask whether the words “perform a leak test” tell you the test passed. Direct entrants should confirm they have a prepared review in their own reservation.
 
-If you continued from Workshop 2 and lost the link, paste the `review_id` from your private `state/advanced-checkpoint.json` at the same bind prompt. To reopen the review in a browser, append `?review=` and that ID to the recorded app URL. This opens the saved review only. Keep the original tab for journey progress and routing history.
+## Completion check
 
-If you have neither link nor checkpoint, recover the review in [Workshop 1 Lab 3](../01-03-save-asterion-review/save-asterion-review.md). Recover a missing profile in [Workshop 2 Lab 3](../02-03-review-routing/review-routing.md). For a missing starter or a direct-entry problem, ask the facilitator to restore your assigned workspace. Use only your own identity and records.
+Allow 17 minutes for setup and the guided code tour, 22 for the build and 28 for deployment and verification including a five-minute demo. Save Links and Alert for optional practice after the challenge.
 
-## Task 2: Choose one improvement
-
-| Choose | What the engineer should be able to do |
-| --- | --- |
-| Source links | Open the simulation behind the mass claim and the passage behind the required checks. |
-| Missing-plan alert | Distinguish an absent plan from a failed lookup and see the checks return after recovery. |
-
-Open the event’s OpenAI workspace. Keep private review URLs, traces, credentials and reservation files out of prompts. If access fails, request a review patch from the facilitator and record that substitution.
-
-## Check your work
-
-You can open your preview and editor. Tell a partner which change you chose and why the saved decision must survive it.
-
-Continue to [Lab 1](../03-01-review-baseline/review-baseline.md).
+[Next: Workshop 3 · Lab 1: Set Up Codex and Explore the Team](../03-01-review-baseline/review-baseline.md)
 
 ## Acknowledgements
 
-This challenge builds on the Asterion Racing agent and routing workshops and the LiveLabs Vibe Coding exercise.
+AI Experience Live · Advanced Tech Trek, based on the Asterion saved review.

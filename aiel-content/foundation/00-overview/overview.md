@@ -1,54 +1,55 @@
-# AI Builders Foundation
+# Overview and Highlights
 
 ## Introduction
 
-Welcome to AI Experience Live. We’re glad you’re here. Oracle brings AI Experience to cities around the world so builders can try the technology hands-on and compare approaches with other teams. Today, we’ll work through one case together: an engineering review for Asterion Racing. [Oracle AI Experience](https://www.oracle.com/artificial-intelligence/ai-experience/) · [Oracle AI Experience in Europe](https://www.oracle.com/europe/artificial-intelligence/ai-experience/)
+Welcome to AI Builders Foundation at [Oracle AI Experience Live](https://www.oracle.com/artificial-intelligence/ai-experience/). Both Asterion Racing cars reduced power. Engineering has one week to recommend a fuel-pump design for sourcing. When the crew asks which completed kits still need attention, can you trace the answer all the way back to the inspection records?
 
-Both Asterion Racing cars reduced power. Engineering has one week to respond. You’ll use the Asterion Racing app to investigate the fuel-pump evidence, recommend a design for sourcing and identify the checks required before release. Finally, you’ll check which results the crew has actually recorded.
+You’ll use one LiveLabs Sandbox for three workshops. You’ll carry a Lakehouse view into a visual agent, then extend the investigation with an OpenAI-assisted check of inspection records. This track is for builders who can read a basic SQL query. You can complete it independently of the Advanced track.
 
-Use one assigned Sandbox throughout the day. The Lakehouse view you create in Workshop 1 stays in your schema for Workshop 2.
+Estimated Time: 2 minutes
 
-Estimated Time: 5 minutes for the overview and access check during the welcome. The three 75-minute workshops total 225 minutes, including the closing activity. Allow 230 minutes with the welcome, plus event breaks.
+The welcome and access check take five minutes. Allow 230 minutes in all, including three 75-minute workshops and the closing activity, plus scheduled breaks.
 
 ### Objectives
 
-- Identify what you will build in each workshop and what you will carry into Tech Trek.
-- Open the assigned Sandbox and locate the Lakehouse, Workbench, and your private workspace.
+- Locate the app, assigned identity, learner schema, Workbench workspace and private checkpoint location.
+- Identify which evidence supports a sourcing recommendation and which evidence the crew needs before release.
+- Identify the work you will save and reuse at each transition.
 
 ### Prerequisites
 
-Basic SQL familiarity. Have your assigned LiveLabs Sandbox details ready.
+Bring your LiveLabs Sandbox reservation and a browser. You should recognize `SELECT`, `FROM` and `WHERE` in a SQL query. The facilitator will identify your assigned resources and the OpenAI coding assistant for Tech Trek.
 
-## One engineering case across the builder tracks
+## Task 1: Follow the evidence through the day
 
-In Foundation, the Asterion Racing app takes you from the race dashboard to Oracle Autonomous AI Lakehouse. You prepare the telemetry and save a queryable view. Then you use Oracle AI Data Platform (AIDP) to build a visual agent flow. Its SQL tool reads your exact Lakehouse view through the external catalog, and its document tool uses an AIDP knowledge base backed by 26ai Vector Search. The flow ties the lap, simulation comparison, and current test plan together. [AIDP agent tools](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/agent-flow-tools.html)
+You will use the same case at three different decision points.
 
-Both tracks use case `ASTERION-R1`, the supplied observation for car `01` on lap 46, the same three simulations and the same engineering documents. Foundation adds eight synthetic laps to test the data transformation. The Advanced team builds a Python agent that saves an engineering review, then uses LiteLLM to measure model routing in its own app. You can compare sourcing decisions and plan citations across tracks. Stay in your assigned Foundation app and Sandbox.
+1. Find the three sessions below. Identify where a measurement becomes a recommendation.
+2. Locate the transition and the two artifacts you need to carry into Workshop 2.
 
-## Today's agenda
+### Today's agenda
 
-| Event | What you will do |
-| --- | --- |
-| Welcome and Sandbox access | Open Asterion Racing and locate the Lakehouse, AIDP Workbench and private Python workspace. |
-| Workshop 1 · 75 minutes | **Prepare and Explore Data with SQL and AI in Oracle AI Lakehouse.** Preview the finished agent, open the Asterion dashboard, transform Iceberg telemetry, save `AIEL_PUMP_LAPS` in your schema, and use SQL and report evidence to recommend a design. |
-| Break and workshop transition | Keep the same reservation. Use the [Workshop 2 divider](../02-00-workshop-transition/workshop-transition.md) to confirm your view is visible in AIDP. |
-| Workshop 2 · 75 minutes | **Build AI Agents with SQL, RAG, and Ontologies in Oracle AI Data Platform.** Build a four-tool flow, trace its evidence, and compare the prepared ontology and Deep Insights results against SQL. Deploy the flow, reopen it, and verify the saved endpoint. |
-| Workshop 3 · Tech Trek · 75 minutes | **Extend Your AI Solution with Enterprise Data and OpenAI.** Choose a Lakehouse view or a read-only AIDP tool. Verify missing and failed checks and test a late result. [Enter the guided challenge](../03-00-workshop-transition/workshop-transition.md). |
-| End-of-day recap · included in Workshop 3 | Review the evidence from all three workshops and confirm what you saved. |
+| Session | Time | What you will take forward |
+| --- | --- | --- |
+| Welcome and access | 5 minutes | Your Sandbox, Asterion Racing dashboard and assigned workspaces |
+| Workshop 1 · Prepare and Explore Data with SQL and AI | 75 minutes | A telemetry view in Oracle AI Lakehouse, your sourcing recommendation and a saved `F1` checkpoint |
+| Break and transition | 3 minutes within the scheduled break | [Find the same view](../02-00-workshop-transition/sql-rag-ontologies.md) in the external catalog |
+| Workshop 2 · SQL, RAG, and Ontologies | 75 minutes | An Oracle AI Data Platform (AIDP) agent and its tool traces. Save the editable flow link and chat endpoint with `F2`, then test the saved endpoint. |
+| Workshop 3 · Tech Trek Guided Challenge | 75 minutes | A readiness view or a read-only SQL tool, the original and late results, and proof of reset. The last five minutes include the [recap and closing](../99-end-of-day-recap/end-of-day-recap.md). |
 
-Follow the event agenda for local start times and breaks.
+Follow the event agenda for start times and breaks. Keep your reservation active through the closing activity.
 
-## Get started
 
-1. Open **View Login Info** for your assigned LiveLabs Sandbox. If you need help accessing it, follow the [LiveLabs sign-in guide](https://livelabs.oracle.com/cdn/common/labs/cloud-login/cloud-login-livelabs2.md).
-2. Under the Asterion Racing entry, click **Open Link**. Check that you can see **AI Lakehouse Workflow** and **Open Operations Dashboard**. Keep the app open. Leave the reservation active through the end of the day.
-3. Return to **View Login Info**. Locate the assigned OCI region, compartment, Lakehouse database, database login, learner schema and Workbench workspace. Find the external catalog name and the assigned AI profiles in your reservation details or facilitator instructions.
-4. Open the assigned private Python workspace. Locate the facilitator-provided `handoff.py`, your learner ID and the private path for `checkpoint.json`. You’ll use the same file to save your view in Workshop 1 and your flow and endpoint in Workshop 2.
+**Expected result:** You can name the view and checkpoint that connect the first two workshops.
 
-## Check your work
+**If needed:** If you join after the welcome, ask your facilitator which starting artifacts are prepared for you.
 
-You can open Asterion Racing, identify your assigned schema and find your private workspace. Start the [Workshop 1 introduction and finished-agent preview](../01-00-workshop-transition/workshop-transition.md).
+## Completion check
+
+Identify which workshop checks the difference between a required inspection and a recorded result.
+
+[Next: Get Started with Your Sandbox](../00-start/get-started.md)
 
 ## Acknowledgements
 
-- AI Experience Live workshop team, Oracle LiveLabs and the Asterion Racing LiveStack contributors.
+AI Experience Live workshop team, Oracle LiveLabs and the Asterion Racing LiveStack contributors. See also [Oracle AI Experience in Europe](https://www.oracle.com/europe/artificial-intelligence/ai-experience/).

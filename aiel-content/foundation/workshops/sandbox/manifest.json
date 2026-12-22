@@ -5,63 +5,88 @@
   "tutorials": [
     {
       "title": "Overview and Highlights",
-      "filename": "../../00-overview/overview.md"
+      "filename": "../../00-overview/overview.md",
+      "description": "Follow the incident from telemetry to human review."
+    },
+    {
+      "title": "Get Started with Your Sandbox",
+      "filename": "../../00-start/get-started.md",
+      "description": "Check your reservation and prepare a private evidence record."
     },
     {
       "title": "Workshop 1 · Prepare and Explore Data with SQL and AI",
-      "filename": "../../01-00-workshop-transition/workshop-transition.md"
+      "filename": "../../01-00-workshop-transition/prepare-and-explore.md",
+      "description": "Explore the finished agent before building its data source."
     },
     {
       "title": "Workshop 1 · Lab 1: Explore Asterion Racing and Transform Iceberg Data",
-      "filename": "../../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md"
+      "filename": "../../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md",
+      "description": "Verify the nine-lap input and run the Iceberg transformation."
     },
     {
       "title": "Workshop 1 · Lab 2: Prepare and Validate Data with AI Assist",
-      "filename": "../../01-02-validate-lakehouse-data/validate-lakehouse-data.md"
+      "filename": "../../01-02-validate-lakehouse-data/validate-lakehouse-data.md",
+      "description": "Create the telemetry view and verify positive and negative differences."
     },
     {
       "title": "Workshop 1 · Lab 3: Investigate Engineering Evidence and Recommend a Design",
-      "filename": "../../01-03-recommend-design/recommend-design.md"
+      "filename": "../../01-03-recommend-design/recommend-design.md",
+      "description": "Compare design evidence and save the first checkpoint."
     },
     {
       "title": "Workshop 2 · SQL, RAG, and Ontologies",
-      "filename": "../../02-00-workshop-transition/workshop-transition.md"
+      "filename": "../../02-00-workshop-transition/sql-rag-ontologies.md",
+      "description": "During the break, confirm that Workbench can see the saved view."
     },
     {
       "title": "Workshop 2 · Lab 1: Build the Agent Flow",
-      "filename": "../../02-01-build-agent-flow/build-agent-flow.md"
+      "filename": "../../02-01-build-agent-flow/build-agent-flow.md",
+      "description": "Connect three SQL tools and a document search tool."
     },
     {
       "title": "Workshop 2 · Lab 2: Validate Engineering Evidence",
-      "filename": "../../02-02-validate-evidence/validate-evidence.md"
+      "filename": "../../02-02-validate-evidence/validate-evidence.md",
+      "description": "Compare agent answers with the ontology, plan and Deep Insights."
     },
     {
       "title": "Workshop 2 · Lab 3: Deploy and Reopen the Agent",
-      "filename": "../../02-03-deploy-agent/deploy-agent.md"
+      "filename": "../../02-03-deploy-agent/deploy-agent.md",
+      "description": "Deploy the flow, save the second checkpoint and test the endpoint."
     },
     {
       "title": "Workshop 3 · Tech Trek Guided Challenge",
-      "filename": "../../03-00-workshop-transition/workshop-transition.md"
+      "filename": "../../03-00-workshop-transition/tech-trek.md",
+      "description": "Choose the SQL view or agent tool challenge."
     },
     {
       "title": "Workshop 3 · Lab 1: Inspect the Pre-Release Ledger",
-      "filename": "../../03-01-inspect-prerelease-ledger/inspect-prerelease-ledger.md"
+      "filename": "../../03-01-inspect-prerelease-ledger/inspect-prerelease-ledger.md",
+      "description": "Inspect kit requirements and recorded inspections."
     },
     {
       "title": "Workshop 3 · Lab 2: Build a Readiness Check",
-      "filename": "../../03-02-build-readiness-check/build-readiness-check.md"
+      "filename": "../../03-02-build-readiness-check/build-readiness-check.md",
+      "description": "Find missing inspections without losing recorded failures."
     },
     {
       "title": "Workshop 3 · Lab 3: Verify and Reset",
-      "filename": "../../03-03-verify-and-reset/verify-and-reset.md"
+      "filename": "../../03-03-verify-and-reset/verify-and-reset.md",
+      "description": "Compare the original, late and restored results."
     },
     {
       "title": "End-of-Day Recap",
-      "filename": "../../99-end-of-day-recap/end-of-day-recap.md"
+      "filename": "../../99-end-of-day-recap/end-of-day-recap.md",
+      "description": "Connect the saved evidence to the human decision."
+    },
+    {
+      "title": "Closing",
+      "filename": "../../99-closing/closing.md",
+      "description": "Review one takeaway and close the Sandbox session."
     },
     {
       "title": "Need Help?",
-      "filename": "https://livelabs.oracle.com/cdn/common/labs/need-help/need-help-livelabs.md"
+      "filename": "https://livelabs.oracle.com/cdn/common/labs/need-help/need-help-livelabs.md",
+      "description": "Get help with the Oracle LiveLabs environment."
     }
   ]
 }

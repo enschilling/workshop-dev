@@ -1,10 +1,10 @@
-# Workshop 1 Lab 2: Prepare and Validate Data with AI Assist
+# Workshop 1 · Lab 2: Prepare and Validate Data with AI Assist
 
 ## Introduction
 
 The race engineer wants to know how far the pump was above or below its limit on each lap. Use AI Assist to draft the calculation, review the SQL and save a view that your AIDP agent can query later.
 
-Estimated Time: 12 minutes of Workshop 1.
+Estimated Time: 12 minutes
 
 ### Objectives
 
@@ -18,26 +18,36 @@ Use the same schema and SQL worksheet from [Lab 1](../01-01-prepare-lakehouse-da
 
 ## Task 1: Review the AI Assist expression
 
-1. In Asterion, expand **Catalog**, click **Data Catalog** and select **Open Data Studio**. Sign in with the same database user and open **Catalog**. Search for `AIEL_PUMP_SOURCE`. Match the schema to your worksheet result before opening the table.
+Allow four minutes. Define the sign of the difference before you ask for SQL. A positive number should alert the engineer to a lap above the limit. A negative number should show how much margin remained.
+
+1. Return to your Lakehouse details page in OCI. Open **Database Actions** and locate **Data Studio**. Sign in as your assigned database user and open **Catalog**. Search for `AIEL_PUMP_SOURCE`. Compare the owner with the worksheet login before opening the table.
 2. Open **View Details**. Inspect the columns and preview a row. Check that `CAR_ID` is text and that `PUMP_TEMP_C` and `LIMIT_C` are numeric. Which value would you subtract to get a positive result for an overheated pump?
-3. Choose **AI Assist** for the table. In **Table AI Assist**, click **Add Step**, choose **Add or Replace** and enter the prompt below. Click **Ask AI**. Choose **New Column** and name it `DELTA_C`. If your version offers **AI Assistant** for selected catalog objects, select the table and use the same prompt to generate a query.
+3. Choose **AI Assist** for the table. In **Table AI Assist**, click **Add Step**, choose **Add or Replace** and enter the prompt below. If asked for a profile, use the pump profile assigned to your Sandbox. The self-contained edition names it `AIEL_PUMP_PROFILE`. The simulation profile in Lab 3 reads a different table.
 
     ```text
     <copy>Keep every row and all seven columns of AIEL_PUMP_SOURCE. Add DELTA_C as pump temperature in degrees Celsius minus the operating limit in degrees Celsius. Keep CAR_ID as text.</copy>
     ```
 
-4. Inspect the SQL expression and preview. Look for `PUMP_TEMP_C - LIMIT_C`. A filter, absolute value or reversed subtraction changes the meaning. Leave the source table unchanged. If AI Assist is unavailable, record that you used the reviewed SQL below. [Table AI Assist guide](https://docs.oracle.com/en/cloud/paas/autonomous-database/data-studio-classic/table-ai-augment-data.html)
+4. Click **Ask AI**. Choose **New Column** and enter `DELTA_C`. If your interface offers **AI Assistant** for selected catalog objects, select only `AIEL_PUMP_SOURCE` and use the same prompt to generate a query.
+5. Inspect the generated expression and preview without saving changes to the source table. Find `PUMP_TEMP_C - LIMIT_C`. Check whether the draft filters out rows, uses an absolute value or converts `CAR_ID` to a number. Each of those changes would lose information the agent needs.
+6. Check the arithmetic against the supplied incident. A reversed subtraction produces `−13`, which would tell an engineer that the pump still had room below the limit. Record the correction you would make if the draft differs.
+
+**Expected result:** You can identify all seven source columns and one derived column. The intended difference for lap 46 is `+13` and the car ID stays `01`.
+
+**If needed:** If the draft is wrong, ask AI Assist to preserve every row and subtract the limit from the temperature. If the feature or profile is unavailable, record that the AI step is pending and continue with the reviewed SQL in Task 2. See the [Table AI Assist guide](https://docs.oracle.com/en/cloud/paas/autonomous-database/data-studio-classic/table-ai-augment-data.html).
 
 ## Task 2: Save your telemetry view
 
-1. In your worksheet, check for an existing view before creating one.
+Allow three minutes. A view gives your Workshop 2 tool a stable name for the reviewed calculation. Each query reads the current source rows, so changes to those rows can affect later results.
+
+1. Return to the SQL worksheet you used in Lab 1. Confirm your assigned login is still active. Replace the earlier contents with this query. Click **Run Script** and look under **Script Output** for an existing view.
 
     ```sql
     <copy>SELECT USER AS view_owner, view_name
     FROM user_views WHERE view_name = 'AIEL_PUMP_LAPS';</copy>
     ```
 
-2. If there are no rows, compare the generated expression to the reviewed definition and run this block once. If the view already exists, leave it in place and continue to the checks.
+2. If you see your assigned owner and `AIEL_PUMP_LAPS`, leave that view in place and proceed to Task 3. If there are no rows, compare the draft with the definition below. Replace the worksheet text with this block and click **Run Script** once.
 
     ```sql
     <copy>CREATE VIEW aiel_pump_laps AS
@@ -46,9 +56,15 @@ Use the same schema and SQL worksheet from [Lab 1](../01-01-prepare-lakehouse-da
     FROM aiel_pump_source;</copy>
     ```
 
+**Expected result:** The worksheet confirms creation of the view, or the lookup already returned your existing view. The source table remains unchanged.
+
+**If needed:** If the name is already in use but the view lookup was empty, or creation fails, record the error and recheck your [worksheet identity](../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md#task-2-run-the-iceberg-transform). Ask the facilitator to resolve the conflict in your assigned schema. Keep existing objects intact.
+
 ## Task 3: Verify the owner and both temperature differences
 
-1. Predict the sign of `DELTA_C` on lap 41. Run the following checks. Verify the view belongs to you, depends on your schema’s `AIEL_PUMP_SOURCE` and retains all nine laps.
+Allow five minutes. The agent will query the view through a separate catalog connection. Establish the answer you get as the owner first, so you can tell a calculation problem from a reader access problem.
+
+1. Predict the sign of `DELTA_C` on lap 41, when the reading was 124 °C against a 125 °C limit. Replace the worksheet contents with the two queries below and click **Run Script**.
 
     ```sql
     <copy>SELECT USER AS view_owner, name AS view_name, referenced_owner, referenced_name
@@ -62,20 +78,25 @@ Use the same schema and SQL worksheet from [Lab 1](../01-01-prepare-lakehouse-da
     ORDER BY lap_no;</copy>
     ```
 
-2. Find these two rows. A view that returns only overheated laps would still pass the incident check. Lap 41 catches that mistake.
+2. In the first result, match `VIEW_OWNER` and `REFERENCED_OWNER` to your assigned schema. Check that `AIEL_PUMP_LAPS` depends on `AIEL_PUMP_SOURCE`. Write down the exact owner for your Workshop 2 connection.
+3. In the second result, locate laps 41 through 49 and compare these two rows. A view that returns only overheated laps would still pass the incident check. Lap 41 catches that mistake.
 
     | Car | Lap | Pump °C | Limit °C | Delta °C |
     | --- | ---: | ---: | ---: | ---: |
     | `01` | 41 | 124 | 125 | −1 |
     | `01` | 46 | 138 | 125 | 13 |
 
-    If the dependency is missing or the owner differs, pause and ask the facilitator to inspect the view. If you used the single recovery row, mark the nine-lap and lap-41 checks as pending.
+4. Change only the second query by adding `AND lap_no = 99` immediately before `ORDER BY`. Click **Run Script**. The first result should still identify your source. The second should return no rows. This distinguishes a missing lap from a recorded temperature difference of zero. Remove the extra condition before leaving the worksheet.
 
-## Check your work
+**Expected result:** Your own view reads your source. The full data gives nine rows, including `−1` on lap 41 and `13` on lap 46. The missing lap yields no reading.
+
+**If needed:** For a single recovered row, verify lap 46 and record the absent nine-lap and lap-41 checks as pending. If a dependency is missing, the owner differs or the sign is wrong, compare the output with the [Lab 1 target](../01-01-prepare-lakehouse-data/prepare-lakehouse-data.md#task-2-run-the-iceberg-transform). Ask the facilitator to inspect the definition before changing an existing view.
+
+## Completion check
 
 You can identify the owner of `AIEL_PUMP_LAPS` and explain why a negative difference matters. Confirm that lap 46 reproduces the preview’s 13 °C excess. Keep the worksheet open for the final owner check.
 
-Continue to [Lab 3: Investigate Engineering Evidence and Recommend a Design](../01-03-recommend-design/recommend-design.md).
+[Next: Workshop 1 · Lab 3: Investigate Engineering Evidence and Recommend a Design](../01-03-recommend-design/recommend-design.md)
 
 ## Acknowledgements
 
