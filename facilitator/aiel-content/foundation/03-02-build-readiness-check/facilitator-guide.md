@@ -72,7 +72,7 @@ LEFT JOIN aiel3_results r
 WHERE k.design_id = :design
 ```
 
-The exact expected set is in the [verification chapter](../03-03-verify-and-reset/verify-and-reset.md#task-1-verify-the-original-result). The late snapshot changes only KIT-B-02 mounting inspection. Reset by restoring the original source in the learner view or tool and rerunning. No ledger DML is needed. For another learner, use a separate editable scope or the event operator’s prepared starter.
+The exact expected set is in the [verification chapter](../../../../aiel-content/foundation/03-03-verify-and-reset/verify-and-reset.md#task-1-verify-the-original-result). The late snapshot changes only KIT-B-02 mounting inspection. Reset by restoring the original source in the learner view or tool and rerunning. No ledger DML is needed. For another learner, use a separate editable scope or the event operator’s prepared starter.
 
 ## Review the demonstration
 

@@ -1,0 +1,357 @@
+{
+  "name": "aiel-advanced",
+  "version": "3.0.0",
+  "interface": "One ORM stack per attendee. Keep the same stack and reservation ID for every phase.",
+  "terraform": "~> 1.5.0",
+  "provider": "oracle/oci 9.16.0",
+  "inputs": {
+    "enable_database_tools": {
+      "type": "bool",
+      "description": "Provision both private Database Tools connections after database users are ready.",
+      "default": false
+    },
+    "dbtools_endpoint_service_id": {
+      "type": "string",
+      "description": "Regional Oracle Database Tools endpoint service OCID.",
+      "default": ""
+    },
+    "enable_semantic_store": {
+      "type": "bool",
+      "description": "Enable after verifying the two DB Tools identities and the ASTERION_GOLD_SIMULATIONS grants.",
+      "default": false
+    },
+    "vault_id": {
+      "type": "string",
+      "description": "Foundation Vault OCID for this allocation."
+    },
+    "key_id": {
+      "type": "string",
+      "description": "Foundation AES key OCID used to protect generated secrets."
+    },
+    "operator_ip": {
+      "type": "string",
+      "description": "Current single public egress IPv4 of the authorized operator, without CIDR suffix.",
+      "default": ""
+    },
+    "operator_subnet_cidr": {
+      "type": "string",
+      "description": "Unused /28 for the seat Database Tools endpoint and optional Bastion."
+    },
+    "operator_public_key": {
+      "type": "string",
+      "description": "Short-lived operator SSH public key. Empty keeps the forwarding session closed.",
+      "default": ""
+    },
+    "existing_service_gateway_id": {
+      "type": "string",
+      "description": "Approved existing VCN gateway for all regional Oracle services. Empty creates one for this isolated rehearsal VCN.",
+      "default": ""
+    },
+    "ociTenancyOcid": {
+      "type": "string",
+      "description": "Tenancy verified by the controller and ORM execution principal."
+    },
+    "ociCompartmentOcid": {
+      "type": "string",
+      "description": "Approved seat compartment."
+    },
+    "ociRegionIdentifier": {
+      "type": "string",
+      "description": "Canonical approved region."
+    },
+    "resId": {
+      "type": "string",
+      "description": "Unique lowercase reservation slug."
+    },
+    "expires_at": {
+      "type": "string",
+      "description": "UTC expiry used by the WMS reconciler."
+    },
+    "inventory_verified": {
+      "type": "bool",
+      "description": "Controller assertion after inventory, IAM, ownership and capacity preflight.",
+      "default": false
+    },
+    "delivery_mode": {
+      "type": "string",
+      "description": "Use evidence for the private seat database, credentials and staged ingestion. Event adds the app, gateway, handoff and learner VM.",
+      "default": "evidence"
+    },
+    "ociPrivateSubnetOcid": {
+      "type": "string",
+      "description": "Private VCN subnet for the seat."
+    },
+    "database_nsg_id": {
+      "type": "string",
+      "description": "Preapproved database network security group."
+    },
+    "database_ecpus": {
+      "type": "number",
+      "description": "Provisioned ECPUs for a new 26ai database.",
+      "default": 2
+    },
+    "database_storage_gb": {
+      "type": "number",
+      "description": "Provisioned storage GB for a new 26ai database.",
+      "default": 20
+    },
+    "availability_domain": {
+      "type": "string",
+      "description": "Availability domain for both nodes and private File Storage.",
+      "default": ""
+    },
+    "resUserPublicKey": {
+      "type": "string",
+      "description": "Reservation user OpenSSH public key on the isolated learner VM only.",
+      "default": ""
+    },
+    "stock_image_id": {
+      "type": "string",
+      "description": "Optional regional Oracle Linux 9 x86_64 platform image pin. Otherwise freeze newest compatible release at first apply.",
+      "default": ""
+    },
+    "app_nsg_id": {
+      "type": "string",
+      "description": "Approved network group for the app and gateway node.",
+      "default": ""
+    },
+    "vps_nsg_id": {
+      "type": "string",
+      "description": "Approved network group for the learner node.",
+      "default": ""
+    },
+    "fss_nsg_id": {
+      "type": "string",
+      "description": "Approved group for the private checkpoint mount target.",
+      "default": ""
+    },
+    "app_ip": {
+      "type": "string",
+      "description": "Reserved seat app private IPv4 address.",
+      "default": ""
+    },
+    "vps_ip": {
+      "type": "string",
+      "description": "Reserved learner VPS private IPv4 address.",
+      "default": ""
+    },
+    "fss_ip": {
+      "type": "string",
+      "description": "Reserved mount target IPv4 address.",
+      "default": ""
+    },
+    "shape": {
+      "type": "string",
+      "description": "Approved x86_64 flexible VM shape.",
+      "default": "VM.Standard.E5.Flex"
+    },
+    "app_ocpus": {
+      "type": "number",
+      "description": "App VM OCPUs.",
+      "default": 2
+    },
+    "app_memory_gb": {
+      "type": "number",
+      "description": "App VM RAM in GB.",
+      "default": 16
+    },
+    "vps_ocpus": {
+      "type": "number",
+      "description": "VPS OCPUs.",
+      "default": 1
+    },
+    "vps_memory_gb": {
+      "type": "number",
+      "description": "VPS RAM in GB.",
+      "default": 8
+    },
+    "app_url": {
+      "type": "string",
+      "description": "Authenticated HTTPS app URL for this seat.",
+      "default": ""
+    },
+    "gateway_url": {
+      "type": "string",
+      "description": "Authenticated HTTPS LiteLLM endpoint accepting the seat API key.",
+      "default": ""
+    },
+    "vps_url": {
+      "type": "string",
+      "description": "Authenticated WMS browser terminal URL for the VPS.",
+      "default": ""
+    },
+    "preview_url": {
+      "type": "string",
+      "description": "Authenticated WMS HTTPS preview of Tech Trek on the VPS.",
+      "default": ""
+    },
+    "schema_name": {
+      "type": "string",
+      "description": "Isolated learner schema for 26ai and the governed view.",
+      "default": ""
+    },
+    "mcp_user": {
+      "type": "string",
+      "description": "Bounded Database MCP principal.",
+      "default": ""
+    },
+    "capable_model": {
+      "type": "string",
+      "description": "Verified OCI model with tool and image support, prefixed oci/.",
+      "default": ""
+    },
+    "efficient_model": {
+      "type": "string",
+      "description": "Verified text model prefixed oci/.",
+      "default": ""
+    },
+    "gateway_budget_usd": {
+      "type": "number",
+      "description": "LiteLLM budget in USD split 75% app and 25% learner tool key, subject to model cost support.",
+      "default": 2
+    },
+    "identity_region": {
+      "type": "string",
+      "description": "OCI IAM home region"
+    },
+    "connector_id": {
+      "type": "string",
+      "description": "Seat document connector OCID to bind to the three PDFs only",
+      "default": ""
+    },
+    "renew_operator_session": {
+      "type": "bool",
+      "default": false,
+      "description": "Open a second short-lived forwarding session after changing the operator address."
+    },
+    "enable_semantic_policy": {
+      "type": "bool",
+      "default": false,
+      "description": "Grant the assigned semantic store scoped database and inference service access after approval."
+    },
+    "isolated_vm_policies": {
+      "type": "bool",
+      "default": false,
+      "description": "Enable scoped app and VPS service permissions exclusively in a dedicated attendee compartment. Never enable in a shared compartment."
+    }
+  },
+  "required": [
+    "vault_id",
+    "key_id",
+    "operator_subnet_cidr",
+    "ociTenancyOcid",
+    "ociCompartmentOcid",
+    "ociRegionIdentifier",
+    "resId",
+    "expires_at",
+    "ociPrivateSubnetOcid",
+    "database_nsg_id",
+    "inventory_verified",
+    "identity_region"
+  ],
+  "event_add": [
+    "availability_domain",
+    "resUserPublicKey",
+    "app_nsg_id",
+    "vps_nsg_id",
+    "fss_nsg_id",
+    "app_ip",
+    "vps_ip",
+    "fss_ip",
+    "app_url",
+    "gateway_url",
+    "vps_url",
+    "preview_url",
+    "capable_model",
+    "efficient_model",
+    "enable_database_tools",
+    "dbtools_endpoint_service_id",
+    "enable_semantic_store"
+  ],
+  "outputs": [
+    "app_loc",
+    "bucket",
+    "config_object",
+    "database_id",
+    "database_ownership",
+    "database_private_endpoint",
+    "evidence_prefix",
+    "expires_at",
+    "gateway_secret_ids",
+    "litellm_ui",
+    "memory_store_id",
+    "namespace",
+    "project_id",
+    "rehearsal_admin_secret_id",
+    "rehearsal_bastion_id",
+    "rehearsal_connection_ids",
+    "rehearsal_database_host",
+    "rehearsal_database_id",
+    "rehearsal_database_ip",
+    "rehearsal_semantic_store_id",
+    "rehearsal_session_ssh",
+    "rehearsal_tls_dsn",
+    "rehearsal_tls_profiles",
+    "rehearsal_user_secret_ids",
+    "rehearsal_users",
+    "release_sha256",
+    "seat_instances",
+    "stock_image_id",
+    "tech_trek_preview",
+    "vps_terminal"
+  ],
+  "shared_references": [
+    "private VCN, seat subnet, role security groups, authenticated ingress and routing",
+    "Vault, AES encryption key and scoped IAM policies for secret consumers",
+    "stock Oracle Linux 9 platform image, OCI APIs, package repositories",
+    "regional Database Tools endpoint service",
+    "authenticated terminal, loopback preview tunnel and expiry reconciler"
+  ],
+  "bootstrap": {
+    "release": "assets/release.zip uploaded to private evidence bucket at release/asterion-launch.zip, verified by SHA-256 on both nodes",
+    "codex": "OCI Cloud Shell only. Check public network access and individual trial device login. Transfer only qa-agent.mjs and qa.test.mjs through the workspace editor for the Quality Assurance challenge. Test with work.py qa and verify the saved review independently.",
+    "vps": "Python 3.12, OCI CLI 3.99.0, Node 24.24.0 Linux x64 for the private preview and tests",
+    "vps_session": "Only the seat read-only database account and tool-only virtual key. Grant CREATE SESSION and the required object SELECT and EXECUTE privileges only. Exclude schema owner, administrative accounts, DDL and DML.",
+    "gateway": "Distinct generated seeds become application and tool-only virtual keys at startup. Each key has a 24-hour lifetime and 20 requests per minute. Budget split is 75% application and 25% learner.",
+    "ingress": "Allow private app port 8080 and gateway API port 8081 only from authenticated ingress. Forward VPS loopback 8830 to preview over a private tunnel.",
+    "scripts": "bootstrap.sh installs the common runtime, mounts NFS and verifies the release. Then run install-app.sh or install-vps.sh for the selected role.",
+    "litellm_ui": "Operator-only HTTP loopback /ui/ via a separate private tunnel forwarding port 4000 to app loopback port 4000.",
+    "readiness": "Require successful cloud-init, /etc/asterion/ready and live service checks before opening ingress.",
+    "operator": "By default the operator IP and key are empty. Supplying an approved IPv4 allows a dedicated Bastion. Adding the operator public key opens one 30-minute database forwarding session. Clear both inputs after use.",
+    "secrets": "OCI Vault independently generates the administrator password, five database passwords and seven gateway credentials. Only secret OCIDs enter state. Grant VPS access only to the two trek secrets.",
+    "database_access": "Retain a unique operator_subnet_cidr for the private Database Tools service endpoint. A shared VCN needs an approved existing_service_gateway_id. Leave it empty only for an isolated VCN without a gateway.",
+    "permissions": "After validating the connections and creating the semantic store, plan enable_semantic_policy separately. Keep isolated_vm_policies off in shared compartments. The vector, semantic read and SQL generation permissions for the app cannot isolate other seats by ID."
+  },
+  "blocked_until": [
+    "approved allocation, user identities, cost limits and teardown ownership",
+    "SQL account creation, grants, governed view, MCP registration and data preload verified",
+    "document vector store sync, private database connections and semantic enrichment validated",
+    "live two-seat isolation tests and teardown verification"
+  ],
+  "stages": [
+    {
+      "delivery_mode": "evidence",
+      "enable_database_tools": false,
+      "enable_semantic_store": false,
+      "purpose": "Provision the private database, generated credentials, project, bucket and evidence."
+    },
+    {
+      "delivery_mode": "evidence",
+      "enable_database_tools": true,
+      "enable_semantic_store": false,
+      "purpose": "After scoped SQL account and schema bootstrap, supply dbtools_endpoint_service_id and validate both private connections."
+    },
+    {
+      "delivery_mode": "evidence",
+      "enable_database_tools": true,
+      "enable_semantic_store": true,
+      "purpose": "Retain both connections and create the seat semantic store. Verify enrichment and the governed view."
+    },
+    {
+      "delivery_mode": "event",
+      "enable_database_tools": true,
+      "enable_semantic_store": true,
+      "purpose": "Retain database, credentials and stores. Add the private application, LiteLLM gateway, learner VM and File Storage."
+    }
+  ]
+}

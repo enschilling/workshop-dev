@@ -1,0 +1,12 @@
+.terraform/
+*.tfstate*
+*.tfvars
+*.tfvars.json
+*.tfplan
+*.pem
+*.key
+*.p12
+wallet*/
+__pycache__/
+.venv*/
+foundation/workshop1/*.zip

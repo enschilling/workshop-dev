@@ -1,6 +1,6 @@
 # Foundation attendee stack 1.0.0
 
-Use [the Resource Manager upload](files/AIEL-Foundation-attendee-1.0.0.zip) for a single AI Builders Foundation reservation. The [input and output manifest](files/attendee-manifest.json) includes its checksum. Do not upload the content archive as a stack.
+Use [the Resource Manager upload](../../../terraform/aiel-content/foundation/AIEL-Foundation-attendee-1.0.0.zip) for a single AI Builders Foundation reservation. The [input and output manifest](../../../terraform/aiel-content/foundation/attendee-manifest.json) includes its checksum. Do not upload the content archive as a stack.
 
 ## Before planning
 
@@ -19,7 +19,7 @@ Use [the Resource Manager upload](files/AIEL-Foundation-attendee-1.0.0.zip) for 
 
 ## Foundation app and data
 
-Use the [operator setup kit](files/Asterion-Foundation-Setup.zip) after the three-resource attendee stack. Read `OPERATOR.md` before generating the reservation-specific Resource Manager archive. The [learner app](files/Asterion-Foundation-App.zip) includes the dashboard, checkpoint writer and SQL mapping. Start it in a private single-user workspace. Verify the pump and simulation profiles before handing off.
+Use the [operator instructions](setup/OPERATOR.md) after the three-resource attendee stack. Read `OPERATOR.md` before generating the reservation-specific Resource Manager archive. The [learner app](../../../aiel-content/foundation/00-start/files/Asterion-Foundation-App.zip) includes the dashboard, checkpoint writer and SQL mapping. Start it in a private single-user workspace. Verify the pump and simulation profiles before handing off.
 
 The supplied coolant laps are a separate demo. Only the pump reading at lap 46 is supplied incident evidence. The remaining eight pump rows are labeled synthetic.
 

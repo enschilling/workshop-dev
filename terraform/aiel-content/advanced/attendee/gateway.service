@@ -1,0 +1,17 @@
+[Unit]
+Description=Prepare isolated gateway and reservation checkpoint storage
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+RequiresMountsFor=/mnt/asterion
+
+[Service]
+Type=oneshot
+RemainAfterExit=true
+WorkingDirectory=/opt/asterion/gateway
+ExecStart=/opt/asterion/venv/bin/python /usr/local/sbin/asterion-gateway
+TimeoutStartSec=900
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -20,7 +20,7 @@ Bring the event reservation and sign-in instructions from your facilitator. Read
 Collect the resource names now so that you can distinguish your assignment from similar names in the console.
 
 1. Sign in to LiveLabs using your reservation. Select **View Login Info**. If you need help, follow the [LiveLabs sign-in guide](https://livelabs.oracle.com/cdn/common/labs/cloud-login/cloud-login-livelabs2.md). Keep the guide and reservation in separate tabs.
-2. Find **Asterion Racing** and select **Open Link**. For the self-contained edition, open the assigned private workspace address and verify **Lakehouse connected** and **Operations Dashboard**. Leave the app open for Workshop 1.
+2. Find **Asterion Racing** and select **Open Link**. For the self-contained edition, use the [Foundation app ZIP](files/Asterion-Foundation-App.zip) in your private workspace if the app is not already installed. Follow its `README.md`, then open the assigned private workspace address and verify **Lakehouse connected** and **Operations Dashboard**. Leave the app open for Workshop 1.
 3. Return to **View Login Info**. Match your assigned region and compartment to the facilitator's instructions. Locate the Lakehouse database name, assigned database user, learner schema and AIDP Workbench workspace. Find the external catalog name and AI profile names in the reservation or the facilitator's instructions.
 4. Open the assigned private Python workspace. Locate `handoff.py` and your learner ID. Record the private location for `checkpoint.json`. The first save happens in Workshop 1. If the file already exists, confirm the learner ID with the facilitator before writing to it.
 

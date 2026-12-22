@@ -1,0 +1,8 @@
+# Match the reviewed ORM archives byte for byte across Windows and Linux.
+advanced/attendee/** -text
+advanced/personal/** -text
+advanced/shared/** -text
+foundation/attendee/** -text
+foundation/workshop1/orm/** -text
+*.zip binary
+*.pdf binary

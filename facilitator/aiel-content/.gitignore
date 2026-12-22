@@ -1,0 +1,8 @@
+__pycache__/
+.venv*/
+*.pem
+*.key
+*.p12
+wallet*/
+checkpoint*.json
+.env

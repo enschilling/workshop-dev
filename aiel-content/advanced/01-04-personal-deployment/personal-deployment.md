@@ -28,8 +28,8 @@ Allow additional time for permissions, networking, provisioning and indexing. Th
 
 A local browser can exercise the workflow without reaching any live services. Check your installation before incurring cloud charges.
 
-1. Download the [complete sample app](../01-02-build-asterion/files/asterion-launch.zip) and [Resource Manager package](files/asterion-orm.zip). Extract only the sample app into a private working directory. Keep the Resource Manager ZIP intact.
-2. Open the extracted `asterion-launch` directory. Find `personal.py`, `reservation.example.json`, `requirements.txt`, `journey/` and `assets/`. Open `OPERATE.md` and read the operator requirements.
+1. Download the [complete sample app](../01-02-build-asterion/files/asterion-launch.zip) and get the separate `asterion-orm.zip` from the personal deployment download supplied by your facilitator. Use the personal stack only. You can finish the local preview while waiting for the stack download. Extract only the sample app into a private working directory. Keep the Resource Manager ZIP intact.
+2. Open the extracted `asterion-launch` directory. Find `personal.py`, `reservation.example.json`, `requirements.txt`, `journey/` and `assets/`. Read the sample app’s `README.md` before starting your local preview.
 3. Open a terminal in this directory. Create and activate a virtual environment using the block for your laptop.
 
    **macOS or Linux**
@@ -97,7 +97,7 @@ Resource Manager tracks the cloud resources it creates. Check the plan before co
 
 The app uses database vectors, graph relationships and learner-scoped memory alongside managed search. Uploading the PDFs to a bucket does not initialize these database objects.
 
-1. Have the database owner prepare a dedicated schema with the table, view, graph, embedding and memory privileges listed in `OPERATE.md`. Obtain a reachable TLS connection string and an approved credential source. Keep the database administrator account out of the application.
+1. Have the database owner prepare a dedicated schema with the table, view, graph, embedding and memory privileges in the separate operator runbook supplied to your database owner. Obtain a reachable TLS connection string and an approved credential source. Keep the database administrator account out of the application.
 2. In the activated virtual environment, use your approved secret injector to populate `AIEL_DB_USER`, `AIEL_DB_PASSWORD` and `AIEL_DB_DSN` for this session. Replace `my-asterion-01` with your stack's `resId` and `AIEL_EXAMPLE` with its `memory_store_id` output. Keep these values and the embedding settings for your personal configuration.
 
    **macOS or Linux**
@@ -145,7 +145,7 @@ The Resource Manager archive leaves the managed document store and connector to 
 3. Under **Data sync connectors**, open the connector and verify **Data Bucket → Object Prefix** is `evidence/`. Select **Data Sync → Data Sync Jobs → Perform Data Sync** and name the job. Choose **Perform** once. Open the successful job to check for failures, then verify three completed entries on the store’s **Files** tab as in [Lab 2](../01-02-build-asterion/build-asterion.md). Check filenames in your bucket.
 4. For the structured store request, use **Structured data** and the approved Database Tools enrichment and querying connections. Test both. Limit access to the governed simulation view and request enrichment on creation. Record the semantic store OCID after enrichment succeeds.
 5. Have the operator verify the private [database MCP server](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/use-mcp-server.html) is enabled and the registered tool returns only the three approved rows. Test server authentication separately from running the underlying SQL.
-6. Have the operator verify the HTTPS LiteLLM endpoint, model access, text policies, vision and tool routes in `OPERATE.md`. Obtain references to the approved Vault secrets for the gateway, database and MCP credentials.
+6. Have the operator verify the HTTPS LiteLLM endpoint, model access, text policies, vision and tool routes in the operator runbook. Obtain references to the approved Vault secrets for the gateway, database and MCP credentials.
 
 **Expected result:** You have a project OCID, a document store ID, a separate semantic store OCID, working model routes and secret references. Your laptop can reach the private services.
 

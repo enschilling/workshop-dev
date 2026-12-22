@@ -1,0 +1,20 @@
+[Unit]
+Description=Asterion seat web app
+After=network-online.target asterion-gateway.service
+Requires=asterion-gateway.service
+RequiresMountsFor=/mnt/asterion
+
+[Service]
+User=asterion
+Group=asterion
+WorkingDirectory=/opt/asterion
+ExecStart=/opt/asterion/venv/bin/python /usr/local/sbin/asterion-service
+Restart=on-failure
+RestartSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/mnt/asterion
+
+[Install]
+WantedBy=multi-user.target
