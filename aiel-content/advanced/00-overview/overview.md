@@ -41,4 +41,8 @@ Explain the difference between choosing a design and clearing a completed kit fo
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 AI Experience Live · AI Builders Advanced. Adapted from Oracle LiveLabs WMS 12107, WMS 12118 and the Asterion Racing case.

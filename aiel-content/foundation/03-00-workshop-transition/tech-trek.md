@@ -56,4 +56,8 @@ Tell a partner which route you chose, where the incoming evidence lives and whic
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 AI Experience Live workshop team and Oracle LiveLabs.

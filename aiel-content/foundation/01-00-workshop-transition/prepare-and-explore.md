@@ -49,5 +49,9 @@ Start a private note with the case, car ID, lap number, temperature difference a
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 - Asterion Racing LiveStack contributors, [Foundation event path and sample app](https://github.com/ley-sylvester/livestack/tree/livestack-dev/ailakehouse-racing).
 - AI Experience Live workshop team and Oracle LiveLabs.

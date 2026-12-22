@@ -181,4 +181,8 @@ Point to the report passage, the SQL rows and the two gateway calls. Explain why
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 Adapted from WMS 12107 Launch and WMS 12118 Zero to Hero Chat. Console captures by the Asterion workshop team. See Oracle's [vector store sync and job review](https://docs.oracle.com/en-us/iaas/Content/generative-ai/sync-data-vector-store.htm).

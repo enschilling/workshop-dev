@@ -118,4 +118,8 @@ For the live event, continue directly to Workshop 2. The [optional personal depl
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 Adapted from Oracle LiveLabs WMS 12118 Python agent and memory exercises.

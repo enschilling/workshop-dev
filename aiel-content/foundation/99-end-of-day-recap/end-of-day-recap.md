@@ -56,4 +56,8 @@ Point to the check that changed with the late result and the failure that remain
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 AI Experience Live workshop team and Oracle LiveLabs.

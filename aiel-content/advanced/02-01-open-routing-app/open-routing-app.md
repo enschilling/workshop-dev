@@ -72,4 +72,8 @@ Pick one text response. Show the matching call ID and serving deployment in the 
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 Adapted from the WMS 12107 reference app and inference benchmark.

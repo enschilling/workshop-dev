@@ -48,4 +48,8 @@ Compare your approved plan to the change and its test. Show the test that preven
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 AI Experience Live · Foundation and Advanced teams, with Oracle LiveLabs agent and model routing exercises.

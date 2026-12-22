@@ -33,4 +33,8 @@ Name the source behind one claim and the test that protects it. Before a product
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 Oracle LiveLabs and the AI Experience Live workshop team.

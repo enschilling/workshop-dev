@@ -130,4 +130,8 @@ Explain why changing `order` can shift both text cases to one deployment and why
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 Adapted from the Oracle LiveLabs WMS 12107 model routing exercises.

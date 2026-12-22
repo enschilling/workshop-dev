@@ -193,4 +193,8 @@ Identify which resources belonged to the stack and which were external. Confirm 
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 Adapted from Oracle LiveLabs WMS 12107 and WMS 12118. See [creating a Resource Manager stack](https://docs.oracle.com/en-us/iaas/Content/ResourceManager/Tasks/create-stack-local.htm), [applying a reviewed plan](https://docs.oracle.com/en-us/iaas/Content/ResourceManager/Tasks/create-job-apply.htm), [creating a vector store](https://docs.oracle.com/en-us/iaas/Content/generative-ai/create-vector-store.htm), [data sync](https://docs.oracle.com/en-us/iaas/Content/generative-ai/sync-data-vector-store.htm) and [Resource Manager teardown](https://docs.oracle.com/en-us/iaas/Content/ResourceManager/Tasks/create-job-destroy.htm).

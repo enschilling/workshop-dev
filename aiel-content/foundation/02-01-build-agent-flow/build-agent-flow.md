@@ -147,7 +147,7 @@ Allow seven minutes. The requirements rows name the checks. The plan explains wh
 
 **Expected result:** The executor shows **Tools (4)**. The passage names mounting inspection and leak test and establishes their scope.
 
-**If needed:** If the answer lacks a plan citation, inspect the source passages, qualified knowledge base name and retrieval limit. Ask the facilitator to check indexing if the plan is missing. Mark retrieval pending until the tool returns a matching passage.
+**If needed:** If the answer lacks a plan citation, inspect the source passages, qualified knowledge base name and retrieval limit. If **Test** returns an internal server error, wait for the flow to save, reopen it from **Agents**, verify those settings and repeat the same question. Ask the facilitator to check indexing if the plan is missing. Mark retrieval pending until the tool returns a matching passage.
 
 ## Completion check
 
@@ -156,5 +156,9 @@ Keep the flow open. Show a partner which node returned the measured 13 °C exces
 [Next: Workshop 2 · Lab 2: Validate Engineering Evidence](../02-02-validate-evidence/validate-evidence.md)
 
 ## Acknowledgements
+
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
 
 AI Experience Live workshop team and Oracle LiveLabs. The Workbench flow adapts WMS 12046, the Construction Engineering workshop.

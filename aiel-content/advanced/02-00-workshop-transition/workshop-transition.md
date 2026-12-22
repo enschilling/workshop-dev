@@ -42,4 +42,8 @@ Name the two routes you will leave unchanged. Keep your app tab and LiteLLM Logs
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 This transition connects the WMS 12118 agent journey and WMS 12107 routing exercises.

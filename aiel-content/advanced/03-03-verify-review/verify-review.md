@@ -190,4 +190,8 @@ Keep your reviewed diff, test report and before/after measurements. Identify any
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 This exercise extends the Asterion saved review and the LiteLLM routing checks from Workshops 1 and 2.

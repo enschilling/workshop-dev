@@ -139,4 +139,8 @@ Show the initial failure and passing test. Explain what you checked before appro
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 The plan, edit and test sequence adapts the Oracle LiveLabs Vibe Coding workshop for Asterion.

@@ -26,7 +26,7 @@ Allow eight minutes. The [deployment settings](https://docs.oracle.com/en/cloud/
 
    ![Details tab highlighted beside Flow on the Workbench agent page.](images/aidp-flow-details-tab.png)
 
-4. Copy **Chat endpoint URL** from **Details** into your private notes. Select the Chat endpoint ending in `/chat`. Return to **Flow → Development** and copy the Workbench address from the browser address bar. Label them separately.
+4. Copy **Chat endpoint URL** from **Details** into your private notes. Select the Chat endpoint ending in `/chat`. Return to **Flow → Development** and inspect the address bar. For the editable link, select only the HTTPS address through the routing fields `agentkey`, `pageid` and `wsid`. Stop before the first `#`. The fragment can contain a live sign-in token. Never copy it into your notes, terminal or checkpoint. If you see other parameters or cannot isolate the routing fields, ask the facilitator for a clean link. Label the two addresses separately.
 
    | Checkpoint field | Value to save | Used by |
    | --- | --- | --- |
@@ -93,5 +93,9 @@ Confirm you can find both saved addresses and name the purpose of each. Keep the
 [Next: Workshop 3 · Tech Trek Guided Challenge](../03-00-workshop-transition/tech-trek.md)
 
 ## Acknowledgements
+
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
 
 AI Experience Live workshop team and Oracle LiveLabs. The Workbench deployment sequence adapts WMS 12046, the Construction Engineering workshop.

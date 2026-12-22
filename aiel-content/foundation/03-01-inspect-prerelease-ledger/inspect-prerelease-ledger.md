@@ -74,4 +74,8 @@ Save the three counts and your missing pair in your private notes. Explain how a
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 AI Experience Live workshop team and Oracle LiveLabs. The sample ledger comes from the AIEL Foundation developer kit.

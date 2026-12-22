@@ -102,4 +102,8 @@ State the lap and temperature excess. Show where you found the source files and 
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 Adapted from WMS 12107 Construction Engineering evidence and semantic-store exercises. See [listing Object Storage objects](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingobjects_topic-To_list_objects_in_a_bucket.htm) and [using a vector store](https://docs.oracle.com/en-us/iaas/Content/generative-ai/use-vector-store.htm).

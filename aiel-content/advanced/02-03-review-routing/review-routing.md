@@ -84,4 +84,8 @@ Show a partner which deployment served a lookup, how the fallback behaved, and w
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 Adapted from WMS 12107 routing metrics and WMS 12118 agent exercises.

@@ -138,4 +138,8 @@ Point to the two join keys and the expression that handles missing results. Keep
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 AI Experience Live workshop team and Oracle LiveLabs. The ledger is adapted from the AIEL Foundation developer kit.

@@ -45,4 +45,8 @@ Explain to a partner which evidence you would need to choose a design and which 
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 Oracle LiveLabs and the AI Experience Live workshop team. The Asterion journey draws on WMS 12118 Zero to Hero Chat and WMS 12107.

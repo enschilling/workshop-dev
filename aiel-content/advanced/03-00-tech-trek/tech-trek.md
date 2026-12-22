@@ -38,4 +38,8 @@ Allow 17 minutes for setup and the guided code tour, 22 for the build and 28 for
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 AI Experience Live · Advanced Tech Trek, based on the Asterion saved review.

@@ -52,7 +52,7 @@ Allow ten minutes. You tested each node separately. Now check whether the execut
 
 **Expected result:** The measured excess is 13 °C. Design B is 0.7 kg lighter than the other qualifying design. Sourcing approval and a list of required inspections leave a particular kit’s status unknown.
 
-**If needed:** If a call is absent, check the tool name, description and connection in **Development**. Retest the individual node using [Lab 1](../02-01-build-agent-flow/build-agent-flow.md), then return to **Playground** and send the same prompt. If a PDF is your only source, mark the document retrieval check pending.
+**If needed:** If a call is absent, check the tool name, description and connection in **Development**. Retest the individual node using [Lab 1](../02-01-build-agent-flow/build-agent-flow.md), then return to **Playground** and send the same prompt. If the agent promises a lookup and stops, ask it to use `search_engineering_docs` for `ENG-RPT-01` and cite the pressure, flow and effect on both cars. Ask `get_design_requirements` for the exact Design B part and plan IDs if they are missing. Verify the new trace and record that a follow-up was needed. If a PDF is your only source, mark the document retrieval check pending.
 
 ## Task 2: Trace the prepared ontology
 
@@ -135,5 +135,9 @@ Point to the lap trace, the three simulations, the two requirements and the plan
 [Next: Workshop 2 · Lab 3: Deploy and Reopen the Agent](../02-03-deploy-agent/deploy-agent.md)
 
 ## Acknowledgements
+
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
 
 AI Experience Live workshop team and Oracle LiveLabs. The Asterion engineering documents and simulation data provide the reference answers.

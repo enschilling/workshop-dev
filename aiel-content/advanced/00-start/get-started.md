@@ -52,4 +52,8 @@ You can find the assigned region, app and gateway logs without leaving your rese
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 Oracle LiveLabs Sandbox and AI Experience Live delivery teams.

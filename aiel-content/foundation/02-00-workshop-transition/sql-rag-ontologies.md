@@ -51,4 +51,8 @@ Point to the external catalog, your own schema and the lap row you expect the fi
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 AI Experience Live workshop team and Oracle LiveLabs. The Workbench reference screen is shared with Foundation Workshop 1.

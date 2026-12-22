@@ -52,4 +52,8 @@ Identify which workshop checks the difference between a required inspection and 
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 AI Experience Live workshop team, Oracle LiveLabs and the Asterion Racing LiveStack contributors. See also [Oracle AI Experience in Europe](https://www.oracle.com/europe/artificial-intelligence/ai-experience/).

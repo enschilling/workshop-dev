@@ -175,4 +175,8 @@ Identify the Cloud Shell folder for code, the **Checks** terminal for live verif
 
 ## Acknowledgements
 
+- **Author** — Oracle Lab Experience Team
+- **Contributors** — Oracle Technical Engagement Services Team
+- **Last Updated By/Date** — Eli Schilling, December 2026
+
 AI Experience Live · Asterion workshop team. Setup follows Oracle Cloud Shell and OpenAI Codex CLI documentation. Cloud Shell captures by the Asterion workshop team.
