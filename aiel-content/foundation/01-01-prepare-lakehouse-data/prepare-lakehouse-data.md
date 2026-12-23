@@ -2,13 +2,13 @@
 
 ## Introduction
 
-Use the dashboard to spot high coolant temperatures in the demo race. Then switch to the fuel-pump incident, inspect nine Iceberg records and transform them into a Lakehouse table.
+Explore demand and inventory in the Asterion sample app. Return to the fuel-pump investigation, inspect nine Iceberg records, and run the prepared transformation into a Lakehouse table.
 
 Estimated Time: 23 minutes
 
 ### Objectives
 
-- Distinguish the demo coolant laps from the incident’s fuel-pump measurements.
+- Identify a supply signal on the dashboard and locate the separate lap-46 fuel-pump observation.
 - Identify the supplied incident row among the synthetic context rows.
 - Run the fuel-pump mapping and verify the target keys and measurements.
 
@@ -16,24 +16,24 @@ Estimated Time: 23 minutes
 
 Complete the [Workshop 1 preview](../01-00-workshop-transition/prepare-and-explore.md). You need basic SQL familiarity, the assigned Asterion Racing app and the Lakehouse login for the same Sandbox.
 
-## Task 1: Open the race investigation
+## Task 1: Explore the dashboard and open the race investigation
 
-Allow five minutes. Before you query the pump data, use the dashboard to identify which system the chart monitors and how it marks time.
+Allow five minutes. Use the dashboard to see what sourcing teams monitor, then find the observation that the SQL exercises will verify.
 
-1. In **View Login Info**, open **Asterion Racing**. For the self-contained edition, use the private workspace address supplied by the facilitator. Check for **Lakehouse connected** in the header. **Preview** lets you inspect the demo readings without running database steps.
-2. Expand **Serve Data → Operations Dashboard**. Follow car C07 from lap 11 through lap 14. Find the first point above 108 °C and the highest reading. Check both against the **Cooling telemetry** table. A temperature alone cannot tell you whether the car reduced power.
-3. Use the dashboard to explain why the team opened an investigation. Then switch to the fuel-pump question. Keep these two measurements separate throughout the lab.
+1. Return to the **Asterion Racing** tab opened in [Get Started](../00-start/get-started.md#task-1-open-the-assigned-sandbox). On **Engineering Operations**, confirm the **Fuel-pump investigation** heading and the line **ASTERION-R1 / Car 01 / Lap 46**.
+2. In the left navigation, expand **Engineering Data** and select **Supply Operations Dashboard**. The page opens on **Command Center**.
 
-    | Evidence | How to locate a reading | Operating limit |
-    | --- | --- | --- |
-    | Dashboard coolant | DEMO-R1, C07 or C12, laps 11–14 | 108 °C |
-    | Foundation fuel pump | Case `ASTERION-R1`, car `01`, race lap | 125 °C |
+    ![Engineering Data expanded in the hosted Asterion app with Supply Operations Dashboard visible](images/asterion-engineering-data-menu.png)
 
-    Car C07 first crossed its limit on lap 12 and reached 116 °C on lap 13. Switch to `ASTERION-R1` and use the **pump** limit for the remainder of the exercise.
+3. On **Market Demand Activity**, select **24h**. Find **Demand Signals** and **Demand Spike Alerts** in the chart legend. Scroll to **Watched Products** and read the **Inventory** status on any row, such as **READY** or **WATCH**. The displayed values can vary.
 
-**Expected result:** You can point to the coolant reading on the dashboard and explain why the pump question needs a separate lap record.
+    ![Market Demand Activity on the Supply Operations Dashboard with 24h selected and the two demand series in the legend](images/asterion-market-demand-24h.png)
 
-**If needed:** If the dashboard is unavailable, use the table above to choose the pump limit. Mark the dashboard observation as pending and open your assigned worksheet through the OCI Console.
+4. In the left navigation, select **Engineering Operations**. Find **Lap 46 observation** for car **01**. This is the engineering measurement you will verify in SQL.
+
+**Expected result:** You saw the dashboard's demand and inventory signals and found the lap-46 pump observation for the same case you will query.
+
+**If needed:** In the self-contained edition, open **Serve Data → Operations Dashboard** and inspect the demo coolant chart. The Foundation SQL exercise still uses **ASTERION-R1**, car **01**, lap **46**, and the fuel-pump limit of **125 °C**. If the app is unavailable, use the assigned worksheet and leave the dashboard observation pending.
 
 ## Task 2: Run the Iceberg transform
 
@@ -41,7 +41,7 @@ Allow 18 minutes. First establish which rows you can read from Iceberg. Then com
 
 ### Open your SQL worksheet
 
-1. Return to **View Login Info**. Note your region, compartment, database name and assigned database user. In the Asterion app, expand **AI Lakehouse tools**, choose **SQL Developer Web**, then click **Open SQL Developer Web**. Sign in with your assigned database user. If the worksheet opens, continue at step 5.
+1. Return to **View Login Info**. Note your region, compartment, database name and assigned database user. In the hosted app, expand **AI Lakehouse Tools** and select **SQL Developer Web**. It opens in a new tab. If your app displays an **Open SQL Developer Web** button, select it. Sign in with your assigned database user. If the worksheet opens, continue at step 5.
 2. If the link is unavailable, open the OCI Console from the same reservation. Select the assigned **Region** in the header. Open the navigation menu and select **Oracle AI Database**, then **Autonomous AI Database**.
 
     ![OCI navigation with Oracle AI Database and Autonomous AI Database highlighted](images/oci-autonomous-ai-database-menu.png)
@@ -76,14 +76,11 @@ Allow 18 minutes. First establish which rows you can read from Iceberg. Then com
 
 ### Inspect and run the prepared mapping
 
-8. Return to the Asterion tab. Expand **Process → Transform Iceberg Data**. The self-contained app executes the mapping directly in your Lakehouse session. **Open Data Transforms** is an optional link for environments with a separate project.
-9. Expand **Inspect mapping**. Find `MERGE INTO` and read the target name aloud. The `USING` block defines which source rows are eligible for the merge.
-
-    If your facilitator supplied the visual project instead, open **Data Transforms → Projects → asterion_medallion → Data Flows**. Select **standardize_fuel_pump_laps → Actions → Edit**. Inspect the source, target and mapping on the canvas.
-
-10. Verify that the source is `BRONZE_FUEL_PUMP_ICEBERG` and the target is `AIEL_PUMP_SOURCE` in the assigned schema. Check the case and car filters. They exclude other races and cars even when lap numbers overlap.
-11. Inspect the mapping. Find the three keys `CASE_ID`, `CAR_ID` and `LAP_NO`. The mapping trims both identifiers, uppercases the case ID and keeps the car ID as text. It copies the numeric measurements. Match `PUMP_TEMP_C`, `LIMIT_C`, `PRESSURE_BAR` and `FLOW_LPH` to the corresponding target columns. The source retains `EVIDENCE_ORIGIN`. The three keys and four measurements make up the target.
-12. Click **Run fuel-pump transform** once. Wait for **9 laps verified**. The app checks the count, lap sequence and incident before it commits. If using the visual project, select **Validate → Execute** and wait for the job to succeed. Run only the route you selected. [Oracle Data Transforms execution guide](https://docs.oracle.com/en/database/data-integration/data-transforms/using/validate-and-execute-data-flow.html)
+8. Return to the Asterion tab. Expand **Process** and select **Transform Iceberg Data**. In the hosted app, click **Open Data Transforms**. In your assigned environment, open **Projects → asterion_medallion → Data Flows**, then open **standardize_fuel_pump_laps → Actions → Edit**. If your facilitator assigned a different project or flow name, use that name. In the self-contained edition, stay on **Transform Iceberg Data** and expand **Inspect mapping**.
+9. In the prepared mapping, identify the Iceberg source and Lakehouse target. Confirm that the source is **BRONZE_FUEL_PUMP_ICEBERG** and the target is **AIEL_PUMP_SOURCE** in your assigned schema.
+10. Locate the key fields **CASE_ID**, **CAR_ID**, and **LAP_NO**. Confirm car **01** is carried as text. These three fields let the flow match each lap when it runs again.
+11. Find the mapped pump measurements for temperature, limit, pressure, and flow. You will check the values in the worksheet after the run.
+12. In Data Transforms, select **Validate**, then **Execute**, and wait for the job to succeed. In the self-contained edition, select **Run fuel-pump transform** and wait for **9 laps verified**. Use the route assigned to your reservation. [Oracle Data Transforms execution guide](https://docs.oracle.com/en/database/data-integration/data-transforms/using/validate-and-execute-data-flow.html)
 13. Return to SQL Worksheet, replace the earlier SQL and click **Run Script** for this block. Compare the lap-46 row with the source. The first result should show **9 rows and 9 distinct laps** for this case and car. The three keys let the flow update the same records on a rerun.
 
     ```sql

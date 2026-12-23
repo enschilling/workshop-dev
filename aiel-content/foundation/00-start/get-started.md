@@ -20,13 +20,16 @@ Bring the event reservation and sign-in instructions from your facilitator. Read
 Collect the resource names now so that you can distinguish your assignment from similar names in the console.
 
 1. Sign in to LiveLabs using your reservation. Select **View Login Info**. If you need help, follow the [LiveLabs sign-in guide](https://livelabs.oracle.com/cdn/common/labs/cloud-login/cloud-login-livelabs2.md). Keep the guide and reservation in separate tabs.
-2. Find **Asterion Racing** and select **Open Link**. For the self-contained edition, use the [Foundation app ZIP](files/Asterion-Foundation-App.zip) in your private workspace if the app is not already installed. Follow its `README.md`, then open the assigned private workspace address and verify **Lakehouse connected** and **Operations Dashboard**. Leave the app open for Workshop 1.
+2. Find **Asterion Racing** and select **Open Link**. The hosted app opens on **Engineering Operations**. Check for **Fuel-pump investigation** and the case line **ASTERION-R1 / Car 01 / Lap 46**. Leave this tab open for Workshop 1.
+
+    ![Asterion Racing Engineering Operations landing panel with the Fuel-pump investigation case line](images/asterion-engineering-operations.png)
+
 3. Return to **View Login Info**. Match your assigned region and compartment to the facilitator's instructions. Locate the Lakehouse database name, assigned database user, learner schema and AIDP Workbench workspace. Find the external catalog name and AI profile names in the reservation or the facilitator's instructions.
 4. Open the assigned private Python workspace. Locate `handoff.py` and your learner ID. Record the private location for `checkpoint.json`. The first save happens in Workshop 1. If the file already exists, confirm the learner ID with the facilitator before writing to it.
 
 **Expected result:** You can switch between your own Asterion app, reservation and private workspace. You know where to find your assignments when you need them.
 
-**If needed:** If the app fails to open, allow the reservation link to open a new tab and retry. If a resource or identity differs, ask the facilitator to confirm your seat. Keep passwords, endpoint URLs and checkpoint contents private.
+**If needed:** Allow the reservation link to open a new tab and retry. If your facilitator assigned the self-contained edition, open the prepared private workspace address and check for **Lakehouse connected** and **Operations Dashboard**. Your facilitator can use the [Foundation app ZIP](files/Asterion-Foundation-App.zip) to restore that edition. If a resource or identity differs, confirm your seat with the facilitator. Keep passwords, private workspace addresses and checkpoint contents private.
 
 ## Task 2: Prepare an evidence record
 
