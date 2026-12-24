@@ -6,7 +6,7 @@ A question alone gives the model no access to the team's documents. First, synch
 
 Estimated Time: 30 minutes
 
-> **Screenshot guide.** The RAG and Workflow evidence screens come from a private Phoenix run. Other Asterion examples use simulated responses. Check the records in your own session. Model wording varies.
+> **Screenshot guide.** The RAG and Workflow evidence screens come from a private Phoenix run, before the shared racing banner was added. Other Asterion examples use simulated responses. Check the records in your own session. Model wording varies.
 
 ### Objectives
 

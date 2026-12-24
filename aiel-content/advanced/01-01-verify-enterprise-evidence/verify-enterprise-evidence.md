@@ -6,7 +6,7 @@ Before trusting a recommendation, identify what happened on the track. Then sepa
 
 Estimated Time: 15 minutes
 
-> **Screenshot guide.** The opening screen is from the private Phoenix rehearsal. Check the lap chart against your own evidence before running a request.
+> **Screenshot guide.** The opening screen is from the private Phoenix rehearsal, before the shared racing banner was added. Check the lap chart against your own evidence before running a request.
 
 ### Objectives
 

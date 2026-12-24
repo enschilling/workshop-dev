@@ -112,6 +112,14 @@ The mechanic asks whether kit 102 is ready to fit. You have a saved design and a
 
 Explain which of the following facts came from measurements, memory and the current plan respectively. B adds 0.4 kg. The team chose B. The team must perform a mounting inspection and a leak test. Show where the team checked the choice and explain why a fourth specialist would need kit records.
 
+### Optional exploration after the session
+
+Open **Explore the Lakehouse** below the racing banner. Clear **Show eight synthetic laps** and check which observation remains. Restore the practice laps and open **Trace the calculation from Iceberg to SQL**. Why does the difference on lap 41 have the opposite sign from lap 46?
+
+![The read-only Lakehouse explorer highlights the supplied lap and labels the eight synthetic laps.](images/lakehouse.png)
+
+Once **Model routing** is available, you can also expand **Compare the three simulation records**. Match the source IDs to your saved evidence. These are local examples from the Foundation case. Opening them makes no model calls and leaves your review and routing results unchanged. Collapse the explorer when finished.
+
 For the live event, continue directly to Workshop 2. The [optional personal deployment lab](../01-04-personal-deployment/personal-deployment.md) is for later use outside the 75-minute session.
 
 [Next: Workshop 2 · Model Routing](../02-00-workshop-transition/workshop-transition.md)
