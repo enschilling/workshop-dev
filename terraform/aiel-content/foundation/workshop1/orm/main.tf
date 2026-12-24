@@ -18,6 +18,7 @@ locals {
   name      = "aiel-fdn-${local.suffix}-ice"
   tags      = { owner = "aiel-foundation", allocation = var.resId, expires_at = var.expires_at }
   principal = "request.principal.type='autonomousdatabase', request.principal.id='${var.database_id}'"
+  event_csv = "${path.module}/fuel_pump_telemetry.csv"
   assets    = fileset("${path.module}/ice", "bronze/fuel_pump_telemetry/**")
 }
 
@@ -32,6 +33,10 @@ resource "oci_objectstorage_bucket" "ice" {
   access_type    = "NoPublicAccess"
   freeform_tags  = local.tags
   lifecycle {
+    precondition {
+      condition     = try(filesha256(local.event_csv), "") == "2d0d37ec4a25357413da602d8f941f797b7c540373b6a7702cd4df6caea689d3"
+      error_message = "Build the seat archive from the approved Asterion event CSV."
+    }
     precondition {
       condition     = var.ociRegionIdentifier == "us-phoenix-1" && data.oci_database_autonomous_database.assigned.compartment_id == var.ociCompartmentOcid && data.oci_database_autonomous_database.assigned.freeform_tags["reservation"] == var.resId && data.oci_database_autonomous_database.assigned.display_name == "aiel-fdn-${local.suffix}" && length(local.assets) == 5
       error_message = "Check seat, region and Iceberg snapshot."
@@ -57,4 +62,9 @@ resource "oci_identity_policy" "seat" {
     "Allow any-user to read objects in compartment id ${var.ociCompartmentOcid} where all {${local.principal}, target.bucket.name='${oci_objectstorage_bucket.ice.name}'}",
     "Allow any-user to use generative-ai-chat in compartment id ${var.ociCompartmentOcid} where all {${local.principal}, request.region='phx'}"
   ]
+}
+
+output "telemetry_sha256" {
+  description = "Source CSV digest for the nine Foundation event laps"
+  value       = filesha256(local.event_csv)
 }

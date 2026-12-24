@@ -6,7 +6,10 @@ import oracledb
 import install
 
 def discover(archive, namespace, bucket):
+    install.expected_rows()
     with zipfile.ZipFile(archive) as z:
+        if z.read(install.CSV.name) != install.CSV.read_bytes():
+            raise ValueError('Snapshot CSV differs from the workshop release')
         name,=[n for n in z.namelist() if '/00001-' in n and n.endswith('.metadata.json')]
         if not name.startswith('ice/bronze/fuel_pump_telemetry/metadata/'):
             raise ValueError('Wrong snapshot')

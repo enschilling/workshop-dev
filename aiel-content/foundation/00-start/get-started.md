@@ -25,11 +25,11 @@ Collect the resource names now so that you can distinguish your assignment from 
     ![Asterion Racing Engineering Operations landing panel with the Fuel-pump investigation case line](images/asterion-engineering-operations.png)
 
 3. Return to **View Login Info**. Match your assigned region and compartment to the facilitator's instructions. Locate the Lakehouse database name, assigned database user, learner schema and AIDP Workbench workspace. Find the external catalog name and AI profile names in the reservation or the facilitator's instructions.
-4. Open the assigned private Python workspace. Locate `handoff.py` and your learner ID. Record the private location for `checkpoint.json`. The first save happens in Workshop 1. If the file already exists, confirm the learner ID with the facilitator before writing to it.
+4. Open your assigned private workspace. Find the folder containing `handoff.py`, `save_f1.py` and your assignment file. Keep this folder open. Your evidence record will be saved here as `checkpoint.json`. Keep private links, credentials and checkpoint contents out of shared notes.
 
 **Expected result:** You can switch between your own Asterion app, reservation and private workspace. You know where to find your assignments when you need them.
 
-**If needed:** Allow the reservation link to open a new tab and retry. If your facilitator assigned the self-contained edition, open the prepared private workspace address and check for **Lakehouse connected** and **Operations Dashboard**. Your facilitator can use the [Foundation app ZIP](files/Asterion-Foundation-App.zip) to restore that edition. If a resource or identity differs, confirm your seat with the facilitator. Keep passwords, private workspace addresses and checkpoint contents private.
+**If needed:** Allow new tabs and reopen the reservation link. If you see another case, a missing assignment or someone else’s checkpoint, ask the facilitator to confirm your seat before continuing.
 
 ## Task 2: Prepare an evidence record
 

@@ -32,7 +32,7 @@ You will use the same case at three different decision points.
 | Session | Time | What you will take forward |
 | --- | --- | --- |
 | Welcome and access | 5 minutes | Your Sandbox, Asterion Racing dashboard and assigned workspaces |
-| Workshop 1 · Prepare and Explore Data with SQL and AI | 75 minutes | A telemetry view in Oracle AI Lakehouse, your sourcing recommendation and a saved `F1` checkpoint |
+| Workshop 1 · Prepare and Explore Data with SQL and AI | 75 minutes | Your verified `AIEL_PUMP_LAPS` view in Oracle AI Lakehouse, a sourcing recommendation and `F1` with the view owner and name |
 | Break and transition | 3 minutes within the scheduled break | [Find the same view](../02-00-workshop-transition/sql-rag-ontologies.md) in the external catalog |
 | Workshop 2 · SQL, RAG, and Ontologies | 75 minutes | An Oracle AI Data Platform (AIDP) agent and its tool traces. Save the editable flow link and chat endpoint with `F2`, then test the saved endpoint. |
 | Workshop 3 · Tech Trek Guided Challenge | 75 minutes | A readiness view or a read-only SQL tool, the original and late results, and proof of reset. The last five minutes include the [recap and closing](../99-end-of-day-recap/end-of-day-recap.md). |

@@ -2,13 +2,13 @@
 
 ## Introduction
 
-Explore demand and inventory in the Asterion sample app. Return to the fuel-pump investigation, inspect nine Iceberg records, and run the prepared transformation into a Lakehouse table.
+Asterion’s supply team needs to know which design to source. Start with the incident the engineers must explain. Then follow the measurements from an Apache Iceberg table into a Lakehouse table that you can use for analysis.
 
 Estimated Time: 23 minutes
 
 ### Objectives
 
-- Identify a supply signal on the dashboard and locate the separate lap-46 fuel-pump observation.
+- Distinguish the dashboard’s supply signals from the fuel-pump measurement on lap 46.
 - Identify the supplied incident row among the synthetic context rows.
 - Run the fuel-pump mapping and verify the target keys and measurements.
 
@@ -18,22 +18,22 @@ Complete the [Workshop 1 preview](../01-00-workshop-transition/prepare-and-explo
 
 ## Task 1: Explore the dashboard and open the race investigation
 
-Allow five minutes. Use the dashboard to see what sourcing teams monitor, then find the observation that the SQL exercises will verify.
+Allow five minutes. The finished agent used a temperature measurement. Which screen could you use to verify it?
 
 1. Return to the **Asterion Racing** tab opened in [Get Started](../00-start/get-started.md#task-1-open-the-assigned-sandbox). On **Engineering Operations**, confirm the **Fuel-pump investigation** heading and the line **ASTERION-R1 / Car 01 / Lap 46**.
 2. In the left navigation, expand **Engineering Data** and select **Supply Operations Dashboard**. The page opens on **Command Center**.
 
     ![Engineering Data expanded in the hosted Asterion app with Supply Operations Dashboard visible](images/asterion-engineering-data-menu.png)
 
-3. On **Market Demand Activity**, select **24h**. Find **Demand Signals** and **Demand Spike Alerts** in the chart legend. Scroll to **Watched Products** and read the **Inventory** status on any row, such as **READY** or **WATCH**. The displayed values can vary.
+3. On **Market Demand Activity**, select **24h**. Read the legend. Demand and spike alerts help the supply team plan purchases. Can either tell you the temperature of a pump on a specific lap?
 
     ![Market Demand Activity on the Supply Operations Dashboard with 24h selected and the two demand series in the legend](images/asterion-market-demand-24h.png)
 
-4. In the left navigation, select **Engineering Operations**. Find **Lap 46 observation** for car **01**. This is the engineering measurement you will verify in SQL.
+4. Select **Engineering Operations** and find **Lap 46 observation**. In your notes, record the pump reading and operating limit in °C for car `01`. Compare them with the AIDP preview. If you see a chart of coolant by elapsed minute, return to the pump case. The two sensors use different limits and time scales.
 
-**Expected result:** You saw the dashboard's demand and inventory signals and found the lap-46 pump observation for the same case you will query.
+**Expected result:** You can point to the measurement for `ASTERION-R1`, car `01`, lap `46` and explain why a demand chart cannot verify it.
 
-**If needed:** In the self-contained edition, open **Serve Data → Operations Dashboard** and inspect the demo coolant chart. The Foundation SQL exercise still uses **ASTERION-R1**, car **01**, lap **46**, and the fuel-pump limit of **125 °C**. If the app is unavailable, use the assigned worksheet and leave the dashboard observation pending.
+**If needed:** Reopen the Asterion link in your reservation. If the case is unavailable, use the worksheet check below and record the app observation as pending.
 
 ## Task 2: Run the Iceberg transform
 
@@ -72,15 +72,16 @@ Allow 18 minutes. First establish which rows you can read from Iceberg. Then com
 
     Locate the only `KIT_SUPPLIED` entry in `EVIDENCE_ORIGIN`. Record lap **46**, 138 °C, the 125 °C limit, 3.2 bar and 74 L/h. Save the source label in your notes because the mapping omits that field. The eight `SYNTHETIC_CONTEXT` rows help test the transformation. Use only the supplied observation to describe the incident. Keep this worksheet tab open.
 
-    If the query returns no rows, check the signed-in user, case ID and quoted car ID before opening the mapping. If the source is unavailable, follow the recovery guidance at the end of this task.
+    If a row is missing, a lap repeats or pressure or flow is blank, confirm the schema and the quoted car ID. Ask the facilitator to check the input before running the flow. Leave any missing measurements unknown.
 
 ### Inspect and run the prepared mapping
 
-8. Return to the Asterion tab. Expand **Process** and select **Transform Iceberg Data**. In the hosted app, click **Open Data Transforms**. In your assigned environment, open **Projects → asterion_medallion → Data Flows**, then open **standardize_fuel_pump_laps → Actions → Edit**. If your facilitator assigned a different project or flow name, use that name. In the self-contained edition, stay on **Transform Iceberg Data** and expand **Inspect mapping**.
+8. In Asterion, open **Process → Transform Iceberg Data → Open Data Transforms**. Open **Projects → asterion_medallion → Data Flows**. On **standardize_fuel_pump_laps**, choose **Actions → Edit**. This flow standardizes the case ID and trims spaces while preserving the text car ID. If the launch page describes cooling designs, use only the pump flow named here. If the flow is missing, pause and ask the facilitator for the assigned link.
+
 9. In the prepared mapping, identify the Iceberg source and Lakehouse target. Confirm that the source is **BRONZE_FUEL_PUMP_ICEBERG** and the target is **AIEL_PUMP_SOURCE** in your assigned schema.
 10. Locate the key fields **CASE_ID**, **CAR_ID**, and **LAP_NO**. Confirm car **01** is carried as text. These three fields let the flow match each lap when it runs again.
 11. Find the mapped pump measurements for temperature, limit, pressure, and flow. You will check the values in the worksheet after the run.
-12. In Data Transforms, select **Validate**, then **Execute**, and wait for the job to succeed. In the self-contained edition, select **Run fuel-pump transform** and wait for **9 laps verified**. Use the route assigned to your reservation. [Oracle Data Transforms execution guide](https://docs.oracle.com/en/database/data-integration/data-transforms/using/validate-and-execute-data-flow.html)
+12. Select **Validate**, resolve any connection warning with your facilitator, then select **Execute** once. Open the job status and wait for success. On a fresh target the nine records are new. On a rerun the three keys let the mapping match existing rows. Check the table even if the job succeeds. [Data Transforms execution guide](https://docs.oracle.com/en/database/data-integration/data-transforms/using/validate-and-execute-data-flow.html)
 13. Return to SQL Worksheet, replace the earlier SQL and click **Run Script** for this block. Compare the lap-46 row with the source. The first result should show **9 rows and 9 distinct laps** for this case and car. The three keys let the flow update the same records on a rerun.
 
     ```sql
@@ -98,7 +99,7 @@ Allow 18 minutes. First establish which rows you can read from Iceberg. Then com
 
 **Expected result:** The first result is `9 | 9 | 41 | 49`. The second contains one row for `ASTERION-R1`, `01`, lap `46`, with 138 °C, 125 °C, 3.2 bar and 74 L/h.
 
-**If needed:** If the app displays an error, record the code and check the target before trying again. If you selected the visual route, confirm the job has stopped with your facilitator. Use the [SQL recovery mapping](sql-reference.md#sql-transform) only if the nine source rows are readable and the target belongs to you. If the source is unavailable, ask the facilitator for the supplied incident row in your schema. Repeat step 13 and label your notes **SQL recovery** or **Prepared row**. A single row supports the incident query only.
+**If needed:** If the job fails or the flow is unavailable, record the code and check the target before trying again. Confirm the job has stopped with your facilitator. Use the [SQL recovery mapping](sql-reference.md#sql-transform) only if the nine source rows are readable and the target belongs to you. If the source is unavailable, ask the facilitator for the supplied incident row in your schema. Repeat step 13 and label your notes **SQL recovery** or **Prepared row**. A single row supports the incident query only.
 
 ## Completion check
 

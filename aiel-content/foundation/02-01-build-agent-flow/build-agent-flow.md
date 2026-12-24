@@ -20,11 +20,8 @@ Complete the [Workshop 2 access check](../02-00-workshop-transition/sql-rag-onto
 
 Allow four minutes. The three SQL nodes will run queries you specify. The executor supplies values for their parameters. The RAG node uses 26ai Vector Search to retrieve relevant passages from indexed documents. These tools use different catalogs. See [Oracle’s guide to agent tools](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/agent-flow-tools.html).
 
-1. In Workbench, check the workspace name under **Workspace**. If needed, choose **Select workspace** and select the one in **View Login Info**. Open **Data → Master catalog** from the left navigation.
-
-   ![The workspace selector and Master catalog in Workbench.](../01-01-prepare-lakehouse-data/images/aidp-master-catalog-navigation.png)
-
-2. In **Catalogs**, select your **External catalog**. Under **Schemas**, select the owner in `foundation.schema`, then **Tables**. Keep the exact catalog and schema beside your notes. You will use `AIEL_PUMP_LAPS` for telemetry, `AIEL_SIMS` for design alternatives and `AIEL_REQUIREMENTS` for required checks.
+1. Resume the **Tables** page from the [Workshop 2 transition](../02-00-workshop-transition/sql-rag-ontologies.md#task-1-confirm-the-saved-view). Check the workspace, catalog and schema against your notes.
+2. Match each object to its purpose. Use `AIEL_PUMP_LAPS` for telemetry, `AIEL_SIMS` for alternatives and `AIEL_REQUIREMENTS` for required checks. Keep the catalog name and owner handy for the SQL tools.
 3. Return to **Master catalog**. Open the assigned **Standard catalog → Schemas → assigned schema → Knowledge Bases**. Record the full path of the engineering knowledge base. Open it, select **Data Source**, choose the assigned source and inspect **Job runs**. Confirm **Succeeded** for the run that indexed all three PDFs. A knowledge base can exist before the files are searchable. If the run failed or a file is missing, ask the facilitator to check the source before Task 4.
 4. Click **Back to main navigation → Compute → AI Compute**. Find the assigned compute and confirm **Active**. The default cluster in Master catalog serves a different purpose. The agent needs its assigned AI Compute to run.
 

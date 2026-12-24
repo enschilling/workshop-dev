@@ -10,8 +10,12 @@ Estimated Time: 5 minutes
 
 ### Objectives
 
-- Identify the inputs and result of the agent’s lap query.
-- Distinguish a measured value from a requirement cited in a test plan.
+By the end of Workshop 1, you will be able to do the following.
+
+- Trace a supplied incident through a prepared Iceberg transformation and distinguish it from synthetic practice data.
+- Check an AI-generated calculation and create a Lakehouse view that preserves positive, negative and missing results.
+- Use the report and three simulations to defend a sourcing decision and explain what remains unknown.
+- Inspect a database agent’s requirements call and save the view that your own AIDP agent will query in Workshop 2.
 
 ### Prerequisites
 
@@ -37,7 +41,7 @@ This five-minute demonstration is part of Workshop 1’s 75 minutes. You’ll co
 
 ## Completion check
 
-Start a private note with the case, car ID, lap number, temperature difference and the name of the tool. Leave space for the schema, view and catalog you’ll record later. Keep this note with your reservation through Workshop 2.
+In your **observed lap** note, record the case, car ID, lap number, temperature difference and the name of the tool. Leave space for the view owner and name you’ll save in Lab 3. Keep this note with your reservation through Workshop 2.
 
 | Next in Workshop 1 | What you’ll produce | Time |
 | --- | --- | ---: |

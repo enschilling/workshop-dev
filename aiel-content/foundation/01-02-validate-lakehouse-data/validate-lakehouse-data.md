@@ -20,9 +20,9 @@ Use the same schema and SQL worksheet from [Lab 1](../01-01-prepare-lakehouse-da
 
 Allow four minutes. Define the sign of the difference before you ask for SQL. A positive number should alert the engineer to a lap above the limit. A negative number should show how much margin remained.
 
-1. Return to your Lakehouse details page in OCI. Open **Database Actions** and locate **Data Studio**. Sign in as your assigned database user and open **Catalog**. Search for `AIEL_PUMP_SOURCE`. Compare the owner with the worksheet login before opening the table.
+1. In Asterion open **Catalog → Data Catalog → Open Data Studio**, or open the assigned Data Studio link in your reservation. Sign in with the same database user as your worksheet. In **Catalog**, search for `AIEL_PUMP_SOURCE`. Match its owner to your login before opening the table. If you came through OCI, **Database Actions → Data Studio** on your Lakehouse details page opens the same tool.
 2. Open **View Details**. Inspect the columns and preview a row. Check that `CAR_ID` is text and that `PUMP_TEMP_C` and `LIMIT_C` are numeric. Which value would you subtract to get a positive result for an overheated pump?
-3. Choose **AI Assist** for the table. In **Table AI Assist**, click **Add Step**, choose **Add or Replace** and enter the prompt below. If asked for a profile, use the pump profile assigned to your Sandbox. The self-contained edition names it `AIEL_PUMP_PROFILE`. The simulation profile in Lab 3 reads a different table.
+3. Choose **AI Assist** for the table. In **Table AI Assist**, click **Add Step**, choose **Add or Replace** and enter the prompt below. If asked for a profile, use the pump profile assigned to your Sandbox. Look for the profile assigned to `AIEL_PUMP_SOURCE`, typically `AIEL_PUMP_PROFILE`. The simulation profile in Lab 3 reads a different table.
 
     ```text
     <copy>Keep every row and all seven columns of AIEL_PUMP_SOURCE. Add DELTA_C as pump temperature in degrees Celsius minus the operating limit in degrees Celsius. Keep CAR_ID as text.</copy>
@@ -86,7 +86,15 @@ Allow five minutes. The agent will query the view through a separate catalog con
     | `01` | 41 | 124 | 125 | −1 |
     | `01` | 46 | 138 | 125 | 13 |
 
-4. Change only the second query by adding `AND lap_no = 99` immediately before `ORDER BY`. Click **Run Script**. The first result should still identify your source. The second should return no rows. This distinguishes a missing lap from a recorded temperature difference of zero. Remove the extra condition before leaving the worksheet.
+4. What should the view return for a lap the sensor never recorded? Replace the worksheet contents with this check and select **Run Script**.
+
+    ```sql
+    <copy>SELECT car_id, lap_no, pump_temp_c, limit_c, delta_c
+    FROM aiel_pump_laps
+    WHERE case_id = 'ASTERION-R1' AND car_id = '01' AND lap_no = 99;</copy>
+    ```
+
+5. Check that the query returned no rows. A recorded difference of zero would mean the pump was exactly at its limit. An absent lap gives you no reading to compare. In Workshop 2 you’ll check whether the agent preserves this distinction.
 
 **Expected result:** Your own view reads your source. The full data gives nine rows, including `−1` on lap 41 and `13` on lap 46. The missing lap yields no reading.
 

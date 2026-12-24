@@ -19,7 +19,7 @@ Use [the Resource Manager upload](../../../terraform/aiel-content/foundation/AIE
 
 ## Foundation app and data
 
-Use the [operator instructions](setup/OPERATOR.md) after the three-resource attendee stack. Read `OPERATOR.md` before generating the reservation-specific Resource Manager archive. The [learner app](../../../aiel-content/foundation/00-start/files/Asterion-Foundation-App.zip) includes the dashboard, checkpoint writer and SQL mapping. Start it in a private single-user workspace. Verify the pump and simulation profiles before handing off.
+Use the [operator instructions](setup/OPERATOR.md) after the three-resource attendee stack. Read `OPERATOR.md` before generating the reservation-specific Resource Manager archive. Use the hosted Asterion Racing app, stage the private F1/F2 workspace and confirm the visual pump flow and assigned AI profiles before class. The [recovery ZIP](setup/recovery/Asterion-Foundation-App.zip) is for facilitator use only. The hosted app and Data Transforms project must be supplied separately.
 
 The supplied coolant laps are a separate demo. Only the pump reading at lap 46 is supplied incident evidence. The remaining eight pump rows are labeled synthetic.
 

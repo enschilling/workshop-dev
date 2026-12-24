@@ -1,10 +1,24 @@
 """Generate one private Iceberg v2 table offline. No object-store credentials required."""
 from pathlib import Path
-import argparse, json, re, tempfile
+import argparse, csv, hashlib, re
 import pyarrow as pa
 from pyiceberg.catalog.memory import InMemoryCatalog
 from pyiceberg.io.pyarrow import PyArrowFileIO, PyArrowFile
 from pyarrow.fs import LocalFileSystem
+
+CSV = Path(__file__).with_name('fuel_pump_telemetry.csv')
+CSV_SHA256 = '2d0d37ec4a25357413da602d8f941f797b7c540373b6a7702cd4df6caea689d3'
+
+def event_rows():
+    if hashlib.sha256(CSV.read_bytes()).hexdigest() != CSV_SHA256:
+        raise ValueError('Unexpected Asterion event CSV revision')
+    with CSV.open(encoding='utf8', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    for row in rows:
+        for key in ('lap_no', 'pump_temp_c', 'limit_c', 'flow_lph'):
+            row[key] = int(row[key])
+        row['pressure_bar'] = float(row['pressure_bar'])
+    return rows
 
 class StageIO(PyArrowFileIO):
     def new_output(self, location):
@@ -28,10 +42,7 @@ def build(folder, namespace, bucket):
     arrow = pa.schema([('case_id',pa.string()),('car_id',pa.string()),('lap_no',pa.int32()),
                        ('pump_temp_c',pa.int32()),('limit_c',pa.int32()),('pressure_bar',pa.float64()),
                        ('flow_lph',pa.int32()),('evidence_origin',pa.string())])
-    rows = [('ASTERION-R1','01',46,138,125,3.2,74,'KIT_SUPPLIED') if i==46 else
-            (' asterion-r1 ','01 ',i,124 if i==41 else 120+i%9,125,None,None,'SYNTHETIC_CONTEXT')
-            for i in range(41,50)]
-    source = pa.Table.from_pylist([dict(zip(arrow.names,row)) for row in rows],schema=arrow)
+    source = pa.Table.from_pylist(event_rows(), schema=arrow)
     catalog = InMemoryCatalog('local',**{'py-io-impl':StageIO.__module__+'.StageIO'})
     catalog.create_namespace('bronze')
     key='bronze.fuel_pump_telemetry'

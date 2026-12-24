@@ -34,7 +34,7 @@ Allow eight minutes. The [deployment settings](https://docs.oracle.com/en/cloud/
    | `flow_ref` | Editable Workbench flow address | You, when adding a tool in Tech Trek |
    | `endpoint` | Unsigned HTTPS Chat endpoint from **Details** | The authenticated Python client |
 
-5. Open `checkpoint.json` in your private Python workspace. Check your own `learner_id`, case `ASTERION-R1`, `F1` in `completed`, your schema and `AIEL_PUMP_LAPS`. If you used notes, [save F1 first](../01-03-recommend-design/recommend-design.md#task-3-find-your-view-in-aidp). Keep passwords, tokens and keys in the assigned credential store or OCI profile.
+5. Open `checkpoint.json` in your private Python workspace. Check your own `learner_id`, case `ASTERION-R1`, `F1` in `completed`, your schema and `AIEL_PUMP_LAPS`. If you used notes, [save F1 first](../01-03-recommend-design/recommend-design.md#task-3-save-your-workshop-2-handoff). Keep passwords, tokens and keys in the assigned credential store or OCI profile.
 6. Open the workspace terminal. In the command below, replace `HANDOFF_SCRIPT_PATH` with the path to `handoff.py`, `PRIVATE_CHECKPOINT_PATH` with the path to your existing file and `LEARNER_ID` with your assigned ID. Replace the three uppercase values after the equals signs using the table. Keep the field names and surrounding quotes. Run the command once.
 
     ```bash

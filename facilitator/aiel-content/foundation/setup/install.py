@@ -1,11 +1,33 @@
 """Initialize a new Foundation schema. Run as the assigned schema, never ADMIN."""
-import json, re, pathlib
+import csv, hashlib, json, re, pathlib
 HERE=pathlib.Path(__file__).resolve().parent
 
 def script(cur,name):
     for sql in (HERE/name).read_text(encoding='utf8').split(';'):
         if sql.strip():
             cur.execute(sql.strip())
+
+CSV = HERE.parents[3] / 'terraform/aiel-content/foundation/workshop1/fuel_pump_telemetry.csv'
+
+def expected_rows():
+    if hashlib.sha256(CSV.read_bytes()).hexdigest() != '2d0d37ec4a25357413da602d8f941f797b7c540373b6a7702cd4df6caea689d3':
+        raise RuntimeError('Unexpected Foundation CSV revision')
+    with CSV.open(encoding='utf8', newline='') as stream:
+        return [(r['case_id'], r['car_id'], int(r['lap_no']), int(r['pump_temp_c']),
+                 int(r['limit_c']), float(r['pressure_bar']), int(r['flow_lph']),
+                 r['evidence_origin']) for r in csv.DictReader(stream)]
+
+def verify_telemetry(cur):
+    expected = expected_rows()
+    sample = cur.execute('''select case_id, car_id, lap_no, pump_temp_c, limit_c,
+                            pressure_bar, flow_lph, evidence_origin
+                            from bronze_fuel_pump_iceberg order by lap_no''').fetchall()
+    if len(sample) != len(expected):
+        raise RuntimeError('Expected exactly nine Iceberg laps')
+    for row, wanted in zip(sample, expected):
+        if tuple(row) != wanted:
+            raise RuntimeError(f'Iceberg evidence mismatch at lap {wanted[2]}')
+    print('Verified all nine event laps and measurements', flush=True)
 
 def source(db,metadata):
     cur=db.cursor()
@@ -19,10 +41,7 @@ def source(db,metadata):
     cur.execute("""begin dbms_cloud.create_external_table(
       table_name=>'BRONZE_FUEL_PUMP_ICEBERG',credential_name=>'OCI$RESOURCE_PRINCIPAL',
       file_uri_list=>:uri, format=>:options); end;""",uri=metadata,options=json.dumps({'access_protocol':{'protocol_type':'iceberg'},'logdir':owner+'_LOG'}))
-    sample=cur.execute("select * from bronze_fuel_pump_iceberg order by lap_no").fetchall()
-    if len(sample)!=9 or tuple(sample[5])!=('ASTERION-R1','01',46,138,125,3.2,74,'KIT_SUPPLIED'):
-        raise RuntimeError("Iceberg evidence mismatch")
-    print('Verified Iceberg incident, nine laps',flush=True)
+    verify_telemetry(cur)
 
 def install(db, source_owner, compartment, model):
     cur=db.cursor()
@@ -36,8 +55,7 @@ def install(db, source_owner, compartment, model):
         case_id varchar2(40) path '$.CASE_ID',car_id varchar2(8) path '$.CAR_ID',lap_no number path '$.LAP_NO',
         pump_temp_c number path '$.PUMP_TEMP_C',limit_c number path '$.LIMIT_C',pressure_bar number path '$.PRESSURE_BAR',
         flow_lph number path '$.FLOW_LPH', evidence_origin varchar2(30) path '$.EVIDENCE_ORIGIN')) jt""")
-    if cur.execute("select count(*) from bronze_fuel_pump_iceberg").fetchone()[0]!=9:
-        raise ValueError('Read through the ingestion owner failed')
+    verify_telemetry(cur)
     script(cur,'seed.sql')
     db.commit()
     profile={'provider':'oci','credential_name':'OCI$RESOURCE_PRINCIPAL','region':'us-phoenix-1',

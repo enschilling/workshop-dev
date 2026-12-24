@@ -76,4 +76,4 @@ WHERE design = 'B'
 ORDER BY check_name;</copy>
 ```
 
-Expect two rows for `BRACKET-B` under `TP-B-01`. This confirms the required checks in SQL. Leave the agent trace unverified and continue to [Lab 3, Task 3](../01-03-recommend-design/recommend-design.md#task-3-find-your-view-in-aidp).
+Expect two rows for `BRACKET-B` under `TP-B-01`. This confirms the required checks in SQL. Leave the agent trace unverified and continue to [Lab 3, Task 3](../01-03-recommend-design/recommend-design.md#task-3-save-your-workshop-2-handoff).
